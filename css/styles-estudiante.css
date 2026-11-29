@@ -1,0 +1,435 @@
+/* ==========================================================
+   EduCitas · Estilos de las pantallas del estudiante
+   Se usa junto con styles.css (header, footer, botones base)
+   ========================================================== */
+
+/* ---------- Componentes compartidos ---------- */
+.page-head {
+  margin-bottom: 32px;
+}
+
+.page-head h1 {
+  margin-bottom: 8px;
+}
+
+.btn--outline {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: var(--panel);
+}
+
+.btn--auto {
+  width: auto;
+  padding: 14px 40px;
+}
+
+/* Barra de progreso: el avance se pasa con style="--value: 40%" */
+.progress {
+  height: 6px;
+  background: #e2e2e2;
+}
+
+.progress::before {
+  content: "";
+  display: block;
+  width: var(--value, 0%);
+  height: 100%;
+  background: #777;
+}
+
+.box {
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+
+
+/* ==========================================================
+   Perfil del estudiante
+   ========================================================== */
+.profile-section {
+  margin-bottom: 48px;
+}
+
+.profile-section h2 {
+  margin-bottom: 20px;
+}
+
+/* ---------- Mis cursos ---------- */
+.my-course {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.my-course .course {
+  pointer-events: none;
+}
+
+.my-course-progress {
+  max-width: 380px;
+  padding-top: 16px;
+}
+
+.my-course-progress small {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.my-course-progress h3 {
+  margin: 36px 0 24px;
+  font-size: 20px;
+}
+
+/* ---------- Horario ---------- */
+.class-item h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.class-item p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ---------- Terminados y resultados ---------- */
+.profile-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.profile-columns .box {
+  min-height: 232px;
+  padding: 24px 20px;
+}
+
+.checklist,
+.score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score-list {
+  gap: 30px;
+  font-weight: 600;
+}
+
+
+/* ==========================================================
+   Lección
+   ========================================================== */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- Barra lateral ---------- */
+.lesson-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 896px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.lesson-sidebar h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.lesson-progress {
+  padding: 4px 0 0;
+  background: #fff;
+}
+
+.lesson-progress small {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.lesson-module {
+  margin-top: 36px;
+}
+
+.lesson-module h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.lesson-module ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.legend {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend span + span {
+  margin-left: 8px;
+}
+
+/* ---------- Contenido principal ---------- */
+.viewer {
+  display: grid;
+  place-items: center;
+  min-height: 620px;
+  background: var(--ph);
+  border: 1px solid var(--line);
+  font-size: 48px;
+  line-height: 1.6;
+  text-align: center;
+  color: #999;
+}
+
+.download-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.download-bar .btn {
+  width: 220px;
+}
+
+.lesson-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 52px;
+}
+
+.lesson-actions .btn {
+  width: 100%;
+}
+
+.lesson-hint {
+  margin: 28px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+
+/* ==========================================================
+   Evaluación (una pregunta a la vez)
+   ========================================================== */
+.quiz-card {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px;
+  border: 1px solid var(--line);
+}
+
+.quiz-card strong {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.quiz-card h2 {
+  margin: 36px 0 32px;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.quiz-option:has(input:checked) {
+  background: #eee;
+}
+
+.quiz-option input {
+  accent-color: var(--ink);
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.quiz-footer small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quiz-footer .btn {
+  width: 220px;
+}
+
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.quiz-note {
+  max-width: 880px;
+  margin: 28px auto 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+
+/* ==========================================================
+   Resultado del quiz
+   ========================================================== */
+.score-box {
+  display: grid;
+  grid-template-columns: 392px 1fr;
+  align-items: start;
+  margin-bottom: 56px;
+  padding: 28px;
+  background: #efefef;
+  border: 1px solid var(--line);
+}
+
+.score-box .score {
+  margin: 0 0 24px;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.score-box .status {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.score-box h2 {
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+
+.score-box p {
+  margin: 0;
+  max-width: 780px;
+  line-height: 1.6;
+}
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 56px;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback-item {
+  padding: 14px 20px;
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+
+.feedback-item h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.feedback-item p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Pregunta respondida mal */
+.feedback-item.is-wrong {
+  background: #ececec;
+}
+
+.result-actions {
+  display: flex;
+  gap: 24px;
+}
+
+.result-actions .btn {
+  width: 220px;
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .my-course,
+  .profile-columns,
+  .lesson-layout,
+  .score-box {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .lesson-sidebar {
+    min-height: 0;
+  }
+
+  .viewer {
+    min-height: 320px;
+    font-size: 32px;
+  }
+
+  .lesson-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .download-bar,
+  .quiz-footer,
+  .result-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .download-bar .btn,
+  .quiz-footer .btn,
+  .result-actions .btn {
+    width: 100%;
+  }
+
+  .quiz-card {
+    padding: 24px;
+  }
+}

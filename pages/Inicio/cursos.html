@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos · EduCitas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="header">
+    <a class="logo" href="../../inicio.html">EduCitas</a>
+
+    <nav class="nav">
+      <a href="../Inicio/cursos.html">Cursos</a>
+      <a href="#">Acerca de</a>
+    </nav>
+
+    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <div class="container cat">
+      <div class="crumb">Cursos</div>
+      <h1>Cursos</h1>
+      <p class="lead">Explora cursos y aprende con el acompañamiento de nuestros tutores.</p>
+
+      <!-- Filtros -->
+      <div class="filters">
+        <label for="materia">Buscar curso</label>
+
+        <div class="row">
+          <select id="materia">
+            <option value="">Seleccionar materia</option>
+            <option>Ciencias naturales</option>
+            <option>Matemáticas</option>
+            <option>Lengua</option>
+            <option>Historia</option>
+          </select>
+
+          <input id="q" type="text" placeholder="Escribe el nombre de un curso" aria-label="Nombre del curso">
+
+          <span class="count" id="count">6 cursos</span>
+        </div>
+      </div>
+
+      <!-- Tarjetas de cursos -->
+      <div class="grid" id="grid">
+        <a class="course" href="../Inicio/curso.html" data-m="Ciencias naturales">
+          <div class="ph">X</div>
+          <h3>Prevención de riesgos naturales</h3>
+          <p>Tutor: Ana Torres</p>
+          <p class="meta">Ciencias naturales · 5 módulos</p>
+        </a>
+
+        <a class="course" href="../Inicio/curso.html" data-m="Matemáticas">
+          <div class="ph">X</div>
+          <h3>Álgebra desde cero</h3>
+          <p>Tutor: Luis Mendoza</p>
+          <p class="meta">Matemáticas · 5 módulos</p>
+        </a>
+
+        <a class="course" href="../Inicio/curso.html" data-m="Lengua">
+          <div class="ph">X</div>
+          <h3>Lectura y escritura académica</h3>
+          <p>Tutor: Marta Ruiz</p>
+          <p class="meta">Lengua · 5 módulos</p>
+        </a>
+
+        <a class="course" href="../Inicio/curso.html" data-m="Ciencias naturales">
+          <div class="ph">X</div>
+          <h3>Ecosistemas y biodiversidad</h3>
+          <p>Tutor: Ana Torres</p>
+          <p class="meta">Ciencias naturales · 5 módulos</p>
+        </a>
+
+        <a class="course" href="../Inicio/curso.html" data-m="Matemáticas">
+          <div class="ph">X</div>
+          <h3>Geometría en la vida diaria</h3>
+          <p>Tutor: Luis Mendoza</p>
+          <p class="meta">Matemáticas · 5 módulos</p>
+        </a>
+
+        <a class="course" href="../Inicio/curso.html" data-m="Historia">
+          <div class="ph">X</div>
+          <h3>Historia de América Latina</h3>
+          <p>Tutor: Diego Silva</p>
+          <p class="meta">Historia · 5 módulos</p>
+        </a>
+      </div>
+
+      <!-- Estado vacío (se muestra solo si el filtro no encuentra cursos) -->
+      <div class="empty" id="empty" hidden>
+        <h3>Sin resultados</h3>
+        <p>Prueba otra materia o limpia los filtros para ver todos los cursos.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="footer">
+    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+
+    <div class="links">
+      <a href="#">Ayuda</a>·
+      <a href="#">Privacidad</a>·
+      <span>© 2026 EduCitas</span>
+    </div>
+  </footer>
+
+  <script>
+    const materia = document.getElementById('materia');
+    const buscador = document.getElementById('q');
+    const tarjetas = document.querySelectorAll('.course');
+
+    // Muestra solo los cursos que coinciden con la materia y el texto escrito
+    function filtrar() {
+      const texto = buscador.value.trim().toLowerCase();
+      let visibles = 0;
+
+      tarjetas.forEach(function (tarjeta) {
+        const titulo = tarjeta.querySelector('h3').textContent.toLowerCase();
+        const coincideMateria = !materia.value || tarjeta.dataset.m === materia.value;
+        const coincideTexto = titulo.includes(texto);
+        const mostrar = coincideMateria && coincideTexto;
+
+        tarjeta.hidden = !mostrar;
+        if (mostrar) visibles++;
+      });
+
+      document.getElementById('count').textContent = visibles + (visibles === 1 ? ' curso' : ' cursos');
+      document.getElementById('empty').hidden = visibles > 0;
+    }
+
+    materia.addEventListener('change', filtrar);
+    buscador.addEventListener('input', filtrar);
+  </script>
+
+</body>
+
+</html>

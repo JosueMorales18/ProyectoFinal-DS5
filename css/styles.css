@@ -1,0 +1,774 @@
+/* ==========================================================
+   EduCitas · Estilos base y compartidos
+   Medidas tomadas del wireframe (lienzo de 1440px)
+   ========================================================== */
+
+/* ---------- Variables y reset ---------- */
+:root {
+  --ink: #333;
+  --muted: #666;
+  --soft: #777;
+  --line: #c8c8c8;
+  --panel: #f4f4f4;
+  --field: #fafafa;
+  --ph: #e8e8e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font: 400 16px/1.25 Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================================
+   Encabezado y pie de página
+   ========================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  height: 88px;
+  padding: 0 98px 0 80px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nav {
+  display: flex;
+  gap: 81px;
+  margin: 0 192px 0 auto;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.auth {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 86px;
+  padding: 0 180px 0 80px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.footer .links {
+  display: flex;
+  gap: 12px;
+}
+
+
+/* ==========================================================
+   Tipografía de página
+   ========================================================== */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 38px 80px 86px;
+}
+
+.container.cat {
+  padding-bottom: 32px;
+}
+
+.container h1 {
+  margin: 16px 0 0;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 600;
+}
+
+.crumb {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lead {
+  margin: 15px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.meta {
+  margin: 15px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--soft);
+}
+
+
+/* ==========================================================
+   Botones y campos de formulario
+   ========================================================== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 47px;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid #222;
+  font: 600 14px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #000;
+}
+
+label,
+.label {
+  display: block;
+  margin: var(--mt, 0) 0 11px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+select {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font: 400 15px Inter, sans-serif;
+  color: var(--ink);
+}
+
+input::placeholder {
+  color: #888;
+}
+
+/* Grupo de radios (Estudiante / Tutor) */
+.radios {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 50px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: #888;
+}
+
+.radios label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.radios input {
+  margin: 0;
+  accent-color: #888;
+}
+
+
+/* ==========================================================
+   Login y registro
+   ========================================================== */
+.card-form {
+  width: 636px;
+  max-width: calc(100% - 32px);
+  min-height: 644px;
+  margin: 68px auto 94px;
+  padding: 48px;
+  border: 1px solid var(--line);
+}
+
+.card-form h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.card-form .lead {
+  margin: 13px 0 0;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 81px;
+}
+
+.hint {
+  margin: 33px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* Variante del registro (formulario más compacto) */
+.card-form.reg {
+  min-height: 0;
+  margin: 7px auto;
+  padding-bottom: 7px;
+}
+
+.card-form.reg .actions {
+  justify-content: center;
+  margin-top: 15px;
+}
+
+
+/* ==========================================================
+   Catálogo de cursos
+   ========================================================== */
+.ph {
+  display: grid;
+  place-items: center;
+  background: var(--ph);
+  border: 1px solid var(--line);
+  font-size: 56px;
+  font-weight: 300;
+  color: #aaa;
+}
+
+/* ---------- Filtros ---------- */
+.filters {
+  height: 100px;
+  margin-top: 31px;
+  padding: 16px 22px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.filters label {
+  margin: 0 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filters .row {
+  display: flex;
+  align-items: center;
+  gap: 63px;
+}
+
+.filters select {
+  width: 305px;
+  height: 40px;
+  padding: 0;
+  background: #fff;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.filters input {
+  width: 504px;
+  height: 40px;
+  padding: 0 20px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.filters .count {
+  padding-left: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Tarjetas ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 40px;
+  row-gap: 30px;
+  margin-top: 32px;
+}
+
+.course {
+  display: block;
+  height: 320px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.course:hover {
+  border-color: var(--ink);
+}
+
+.course .ph {
+  height: 146px;
+}
+
+.course h3 {
+  margin: 22px 8px 0;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.course p {
+  margin: 36px 8px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.course .meta {
+  margin: 13px 8px 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+/* ---------- Sin resultados ---------- */
+.empty {
+  height: 116px;
+  margin-top: 62px;
+  padding: 24px;
+  background: #f6f6f6;
+  border: 1px solid var(--line);
+}
+
+.empty h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.empty p {
+  margin: 11px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+
+/* ==========================================================
+   Detalle de curso
+   ========================================================== */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  column-gap: 80px;
+  margin-top: 45px;
+}
+
+.detail h2 {
+  margin: 7px 0 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.detail .ph {
+  height: 230px;
+}
+
+.detail .btn {
+  margin-top: 25px;
+}
+
+.about {
+  margin: 15px 0 0;
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.tutor h3 {
+  margin: 56px 0 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.tdesc {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Contenido del curso (módulos) ---------- */
+.content-title {
+  margin: 60px 0 18px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.module {
+  height: 110px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--field);
+}
+
+.module:last-child {
+  margin-bottom: 0;
+}
+
+.module h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.module ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.module li + li::before {
+  content: "/";
+  margin: 0 24px;
+}
+
+.module small {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--soft);
+}
+/* ==========================================================
+  PAGINA HOME 
+   ========================================================== */
+.container.home {
+  padding-top: 40px;
+  padding-bottom: 0;
+}
+
+/* ---------- Sección principal (hero) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: center;
+  min-height: 330px;
+  padding: 32px;
+  background: #f1f1f1;
+  border: 1px solid var(--line);
+}
+
+.hero-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.container .hero-title {
+  margin: 28px 0 0;
+  font-size: 40px;
+  line-height: 58px;
+  font-weight: 600;
+}
+
+.hero-text {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.hero .btn {
+  margin-top: 28px;
+  width: 220px;
+}
+
+.hero .ph {
+  height: 264px;
+}
+
+/* ---------- Secciones de contenido ---------- */
+.home-section {
+  margin-top: 48px;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 78px;
+}
+
+.home-section h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.home-section-head a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-section-head a:hover {
+  text-decoration: underline;
+}
+
+.home-section .grid {
+  margin-top: 20px;
+}
+
+/* ---------- Tarjetas de tutores ---------- */
+.tutor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+  margin-top: 20px;
+}
+
+.tutor-card {
+  display: block;
+  height: 242px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.tutor-card:hover {
+  border-color: var(--ink);
+}
+
+.tutor-card .ph {
+  height: 104px;
+}
+
+.tutor-card h3 {
+  margin: 22px 0 0;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.tutor-card p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ==========================================================
+   Encabezado y pie de página de COORDINADOR  
+   ========================================================== */
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 12px;
+  background: #f1f1f1;
+  border: 1px solid var(--line);
+}
+
+.admin-tabs a {
+  display: flex;
+  align-items: center;
+  width: 308px;
+  height: 46px;
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.admin-tabs a:hover {
+  background: var(--panel);
+}
+
+.admin-tabs a[aria-current="page"] {
+  background: #ddd;
+}
+
+/* Estado vacío de tabla */
+.table-empty {
+  margin-top: 56px;
+  padding: 24px;
+  background: #f6f6f6;
+  border: 1px solid var(--line);
+}
+
+.table-empty h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.table-empty p {
+  margin: 11px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+
+/* ---------- Responsive PARA COORDINADOR---------- */
+@media (max-width: 900px) {
+  .admin-tabs {
+    flex-direction: column;
+  }
+
+  .admin-tabs a {
+    width: 100%;
+  }
+
+  /* En móvil las tablas se desplazan horizontalmente */
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .table-scroll .data-table {
+    min-width: 640px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
+
+/* ==========================================================
+   Responsive PARA HOME
+   ========================================================== */
+@media (max-width: 900px) {
+  .header,
+  .footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+    .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .container .hero-title {
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+  .home-section-head {
+    padding-right: 0;
+  }
+
+  .tutor-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav {
+    gap: 24px;
+    margin-right: 24px;
+  }
+
+  .container {
+    padding: 32px 24px 48px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .filters {
+    height: auto;
+    padding-bottom: 20px;
+  }
+
+  .filters .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .filters select,
+  .filters input {
+    width: 100%;
+  }
+
+  .filters .count {
+    padding: 0;
+  }
+
+  .card-form {
+    min-height: 0;
+    margin: 24px auto;
+    padding: 28px;
+  }
+
+  .actions {
+    gap: 16px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 12px;
+    height: auto;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro · EduCitas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="header">
+   <a class="logo" href="../../inicio.html">EduCitas</a>
+
+    <nav class="nav">
+      <a href="../Inicio/cursos.html">Cursos</a>
+      <a href="#">Acerca de</a>
+    </nav>
+
+    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <form class="card-form reg" action="#">
+      <h1>Bienvenido a EduCitas Regístrate.</h1>
+
+      <label for="nombre" style="--mt: 6px">Nombre Completo</label>
+      <input id="nombre" type="text" placeholder="Yanina" required>
+
+      <label for="cedula" style="--mt: 9px">Cédula</label>
+      <input id="cedula" type="text" placeholder="x-xxxx-xxxx" required>
+
+      <span class="label" id="tipo" style="--mt: 9px">Tipo De Usuario</span>
+      <fieldset class="radios" aria-labelledby="tipo">
+        <label><input type="radio" name="tipo" value="estudiante" checked> Estudiante</label>
+        <label><input type="radio" name="tipo" value="tutor"> Tutor</label>
+      </fieldset>
+
+      <label for="esp" style="--mt: 26px">Especialidad (si es tutor)</label>
+      <input id="esp" type="text" placeholder="Describa su especialización">
+
+      <label for="mail" style="--mt: 19px">Correo electrónico</label>
+      <input id="mail" type="email" placeholder="tu@correo.com" required>
+
+      <label for="p1" style="--mt: 14px">Contraseña</label>
+      <input id="p1" type="password" placeholder="Debe contener al menos 8 caracteres" minlength="8" required>
+
+      <label for="p2" style="--mt: 17px">Confirmar Contraseña</label>
+      <input id="p2" type="password" placeholder="Vuelva a escribir la contraseña" minlength="8" required>
+
+      <div class="actions">
+        <button class="btn" type="submit">Registrar</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="footer">
+    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+
+    <div class="links">
+      <a href="#">Ayuda</a>·
+      <a href="#">Privacidad</a>·
+      <span>© 2026 EduCitas</span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,547 @@
+/* ==========================================================
+   EduCitas · Estilos de las pantallas del tutor
+   Se usa junto con styles.css (header, footer, botones base)
+   ========================================================== */
+
+/* ---------- Iconos y utilidades ---------- */
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.btn--auto {
+  width: auto;
+  padding: 12px 20px;
+}
+
+.btn--outline {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: var(--panel);
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font: 15px Inter, sans-serif;
+  color: var(--ink);
+  resize: vertical;
+}
+
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   Gestionar evaluaciones
+   ========================================================== */
+.quiz-page {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ---------- Columna izquierda: lista de quizzes ---------- */
+.quiz-list-panel .eyebrow {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.quiz-list-panel h2 {
+  margin: 4px 0 4px;
+}
+
+.quiz-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.quiz-toolbar span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.quiz-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.quiz-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  border-bottom: 1px solid #e4e4e4;
+  border-left: 3px solid transparent;
+}
+
+.quiz-item.is-selected {
+  background: #eceeed;
+  border-left-color: var(--ink);
+}
+
+.quiz-item .thumb {
+  width: 40px;
+  height: 43px;
+  background: var(--ph);
+}
+
+.quiz-item .info {
+  flex: 1;
+}
+
+.quiz-item h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.quiz-item p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.quiz-item .actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: #e8e8e8;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: #d8d8d8;
+}
+
+/* ---------- Columna derecha: editor ---------- */
+.quiz-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.quiz-editor-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.quiz-editor-head small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.quiz-form {
+  padding: 16px 16px 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quiz-form label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quiz-form input[type=text],
+.quiz-form select {
+  height: 36px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 8px;
+  padding: 14px 16px;
+  background: #eceeed;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Acordeón de preguntas ---------- */
+.question {
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+}
+
+.question summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  background: #eceeed;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary .title {
+  flex: 1;
+}
+
+.question .chevron {
+  transition: transform 0.15s;
+}
+
+.question[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.question-body {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 4px 12px;
+  padding: 16px 12px 12px;
+}
+
+.question-body .full {
+  grid-column: 1 / -1;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  background: #e4e6e5;
+}
+
+.quiz-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 12px 0 0;
+}
+
+.quiz-footer .save {
+  align-self: center;
+}
+
+
+/* ==========================================================
+   Crear curso
+   ========================================================== */
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.panel {
+  padding: 24px;
+  background: #f6f6f6;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.panel--name input {
+  max-width: 470px;
+  height: 56px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.course-layout {
+  display: grid;
+  grid-template-columns: 1fr 592px;
+  gap: 52px;
+  align-items: start;
+}
+
+/* ---------- Disponibilidad semanal ---------- */
+.availability h2 {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: 72px repeat(5, 1fr);
+  gap: 4px;
+}
+
+.schedule .day {
+  padding: 14px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: #ddd;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+.schedule .hour {
+  align-self: center;
+  font-size: 13px;
+}
+
+/* Cada celda es un checkbox oculto + una etiqueta */
+.slot input {
+  position: absolute;
+  opacity: 0;
+}
+
+.slot span {
+  display: block;
+  height: 70px;
+  border: 2px dashed #bbb;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.slot input:checked + span {
+  background: #ccc;
+  border: 1px solid #999;
+}
+
+.slot input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Características de la materia ---------- */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.features h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.features input[type=text],
+.features textarea,
+.features .file-field {
+  width: 100%;
+  min-height: 56px;
+  background: #fff;
+  border: 1px solid #888;
+  border-radius: 6px;
+}
+
+.features textarea {
+  resize: none;
+}
+
+.features .file-field {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 36px);
+  margin: 0 0 0 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.features .file-field input {
+  display: none;
+}
+
+.features .btn {
+  border-radius: 8px;
+}
+
+.features-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.features-footer input {
+  width: 185px;
+}
+
+.features-footer .btn {
+  width: 224px;
+  height: 68px;
+}
+
+.features .btn--module {
+  align-self: flex-start;
+  margin-left: 36px;
+  height: 58px;
+}
+
+/* ==========================================================
+   perfil tutor sus cursos y secciones
+   ========================================================== */
+
+/* ---------- Encabezado de página ---------- */
+.container .panel-title {
+  margin-bottom: 0;
+}
+
+/* ---------- Títulos de sección ---------- */
+.section-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 48px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-head .section-title {
+  margin: 0;
+}
+
+.section-head + .data-table,
+.section > .section-title + .data-table {
+  margin-top: 0;
+}
+
+.section > .section-title {
+  margin-bottom: 20px;
+}
+
+/* ---------- Tabla de datos ---------- */
+.data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0 16px;
+  vertical-align: middle;
+}
+
+.data-table thead th {
+  height: 48px;
+  background: #e8e8e8;
+  border-bottom: 2px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.data-table tbody td {
+  height: 58px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Filas alternadas */
+.data-table tbody tr:nth-child(even) td {
+  background: #f7f7f7;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Variante con filas más altas (Mis cursos) */
+.data-table.tall tbody td {
+  height: 66px;
+  vertical-align: top;
+  padding-top: 20px;
+}
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .quiz-page,
+  .course-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .question-body {
+    grid-template-columns: 1fr;
+  }
+
+  .features-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .features-footer input,
+  .features-footer .btn {
+    width: 100%;
+  }
+}

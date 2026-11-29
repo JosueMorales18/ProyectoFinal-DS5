@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear curso · EduCitas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/styles-tutor.css">
+</head>
+
+<body>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="header">
+    <a class="logo" href="../../inicio.html">EduCitas</a>
+
+    <nav class="nav">
+      <a href="../Inicio/cursos.html">Cursos</a>
+      <a href="#">Acerca de</a>
+    </nav>
+
+    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
+  </header>
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <div class="container">
+      <h1>Crear curso de la materia</h1>
+
+      <form class="course-form" action="#">
+
+        <!-- ---------- Nombre del curso ---------- -->
+        <section class="panel panel--name">
+          <label class="label" for="nombre-curso" style="margin-top:0">Nombre del curso</label>
+          <input id="nombre-curso" type="text" placeholder="Nombre del Curso" required>
+        </section>
+
+        <!-- ---------- Disponibilidad + características ---------- -->
+        <section class="panel course-layout">
+
+          <!-- Disponibilidad semanal -->
+          <div class="availability">
+            <h2>Disponibilidad semanal</h2>
+
+            <!-- Las celdas se generan con el script del final de la página -->
+            <div class="schedule" id="schedule"></div>
+          </div>
+
+          <!-- Características de la materia -->
+          <div class="features">
+            <h2>Características de la materia</h2>
+
+            <textarea rows="2" placeholder="Descripción" aria-label="Descripción"></textarea>
+
+            <input type="text" placeholder="Módulo 1" aria-label="Módulo 1">
+
+            <label class="file-field">
+              Añadir contenido del curso + (Subir PDF)
+              <input type="file" accept="application/pdf">
+            </label>
+
+            <a class="btn btn--auto btn--module" href="../Perfil-tutor/gestionar-evaluaciones.html">Crear Evaluación</a>
+
+            <input type="text" placeholder="Añadir más módulos +" aria-label="Añadir más módulos">
+
+            <div class="features-footer">
+              <input type="text" inputmode="numeric" placeholder="Número de cupos" aria-label="Número de cupos">
+              <button class="btn" type="submit">Guardar</button>
+            </div>
+          </div>
+
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="footer">
+    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+
+    <div class="links">
+      <a href="#">Ayuda</a>·
+      <a href="#">Privacidad</a>·
+      <span>© 2026 EduCitas</span>
+    </div>
+  </footer>
+
+  <script>
+    // Días y horas de la tabla de disponibilidad
+    const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
+    const horas = ['8:00', '10:00', '12:00', '14:00', '16:00'];
+
+    // Franjas marcadas por defecto (como en el wireframe): "día-hora"
+    const marcadas = ['Lun-8:00', 'Mié-8:00', 'Lun-10:00', 'Jue-10:00', 'Mar-12:00', 'Jue-12:00', 'Vie-14:00'];
+
+    const tabla = document.getElementById('schedule');
+
+    // Fila de encabezado: una celda vacía + los días
+    let html = '<div></div>';
+    dias.forEach(function (dia) {
+      html += '<div class="day">' + dia + '</div>';
+    });
+
+    // Una fila por cada hora, con una casilla por cada día
+    horas.forEach(function (hora) {
+      html += '<div class="hour">' + hora + '</div>';
+
+      dias.forEach(function (dia) {
+        const id = dia + '-' + hora;
+        const checked = marcadas.includes(id) ? ' checked' : '';
+
+        html += '<label class="slot">' +
+                  '<input type="checkbox" name="disponibilidad" value="' + id + '"' + checked + '>' +
+                  '<span></span>' +
+                  '<span class="sr-only" hidden>' + dia + ' ' + hora + '</span>' +
+                '</label>';
+      });
+    });
+
+    tabla.innerHTML = html;
+  </script>
+
+</body>
+
+</html>
