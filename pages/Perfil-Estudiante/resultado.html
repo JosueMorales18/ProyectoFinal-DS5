@@ -1,69 +1,57 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resultado del quiz · EduCitas</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/config_tailwind.js"></script>
-  <link rel="stylesheet" href="/css/styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  
-</head>
-<body class="bg-light-surface text-light-on-surface font-body">
-  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resultado del quiz · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-estudiante.css">
+  </head>
+  <body>
     <!-- ===== Encabezado ===== -->
-    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-xl">
-          <a href="/inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
-            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
-            </span>
-            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../inicio.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
           </a>
-
-          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
-            <a href="/pages/Inicio/cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
-            <a href="/pages/Inicio/acerca.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Acerca de</a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../Inicio/cursos.html">Cursos</a>
+            <a href="../Inicio/acerca.html">Acerca de</a>
           </nav>
         </div>
 
-        <a href="/pages/Inicio/login.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+        <a class="auth" href="../Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
         </a>
       </div>
     </header>
 
     <!-- ===== Contenido principal ===== -->
-    <main class="flex-1">
-      <div class="max-w-4xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+    <main>
+      <div class="container container--narrow">
 
-        <div class="flex flex-col gap-gutter-xs">
-          <nav aria-label="Ruta de navegación" class="flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant">
-            <span>Quiz</span>
-            <span aria-hidden="true">/</span>
-            <span>Módulo 3</span>
-            <span aria-hidden="true">/</span>
-            <span class="text-light-primary font-label">Resultado</span>
-          </nav>
-          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary">Resultado del quiz</h1>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            Prevención de riesgos naturales · Prepararnos para actuar
-          </p>
+        <div class="page-head">
+          <div class="crumb"><span>Quiz</span> / <span>Módulo 3</span> / <span>Resultado</span></div>
+          <h1>Resultado del quiz</h1>
+          <p class="meta">Prevención de riesgos naturales · Prepararnos para actuar</p>
         </div>
 
         <!-- Puntaje -->
-        <section class="bg-light-primary text-light-on-primary rounded-lg p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center" aria-label="Puntaje">
-          <div class="md:col-span-4 flex flex-col gap-gutter-xs md:border-r md:border-light-primary-container/30 md:pr-gutter-lg">
-            <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-primary tabular-nums">5 de 6</p>
-            <span class="inline-flex self-start px-3 py-1 rounded-full bg-arena-dorada text-light-on-accent-container font-label text-label-sm tabular-nums">83 % · Aprobado</span>
+        <section class="score-box" aria-label="Puntaje">
+          <div class="score-left">
+            <p class="score-number">5 de 6</p>
+            <span class="badge badge--accent">83 % · Aprobado</span>
           </div>
 
-          <div class="md:col-span-8 flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">¡Buen trabajo!</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container max-w-prose">
+          <div>
+            <h2>¡Buen trabajo!</h2>
+            <p>
               Has comprendido cómo preparar a tu hogar. Revisa la pregunta 4 y vuelve a intentarlo
               si quieres mejorar tu resultado.
             </p>
@@ -71,91 +59,81 @@
         </section>
 
         <!-- Retroalimentación -->
-        <section class="flex flex-col gap-gutter-md">
-          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Retroalimentación por pregunta</h2>
+        <section class="home-section">
+          <h2>Retroalimentación por pregunta</h2>
 
-          <ol class="flex flex-col gap-gutter-sm">
-            <li class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-              <span class="material-symbols-outlined text-light-secondary mt-0.5" aria-hidden="true">check_circle</span>
+          <ol class="feedback-list">
+            <li class="feedback-item">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
               <div>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">1. Anticipar el riesgo</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Correcta · Prevenir reduce la vulnerabilidad de tu comunidad.</p>
+                <h3>1. Anticipar el riesgo</h3>
+                <p>Correcta · Prevenir reduce la vulnerabilidad de tu comunidad.</p>
               </div>
             </li>
 
-            <li class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-              <span class="material-symbols-outlined text-light-secondary mt-0.5" aria-hidden="true">check_circle</span>
+            <li class="feedback-item">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
               <div>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">2. Kit de emergencia</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Correcta · Agua y alimentos deben cubrir al menos 72 horas.</p>
+                <h3>2. Kit de emergencia</h3>
+                <p>Correcta · Agua y alimentos deben cubrir al menos 72 horas.</p>
               </div>
             </li>
 
-            <li class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-              <span class="material-symbols-outlined text-light-secondary mt-0.5" aria-hidden="true">check_circle</span>
+            <li class="feedback-item">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
               <div>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">3. Documentos importantes</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Correcta · Guarda copias protegidas y accesibles.</p>
+                <h3>3. Documentos importantes</h3>
+                <p>Correcta · Guarda copias protegidas y accesibles.</p>
               </div>
             </li>
 
-            <li class="bg-light-surface-container border border-error rounded-md p-gutter-lg flex items-start gap-gutter-md">
-              <span class="material-symbols-outlined text-error mt-0.5" aria-hidden="true">cancel</span>
+            <li class="feedback-item is-wrong">
+              <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
               <div>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-error">4. Revisión del kit</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Incorrecta · Elegiste “cada dos años”. Lo recomendado: cada seis meses.</p>
+                <h3>4. Revisión del kit</h3>
+                <p>Incorrecta · Elegiste “cada dos años”. Lo recomendado: cada seis meses.</p>
               </div>
             </li>
 
-            <li class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-              <span class="material-symbols-outlined text-light-secondary mt-0.5" aria-hidden="true">check_circle</span>
+            <li class="feedback-item">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
               <div>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">5. Punto de encuentro</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Correcta · Debe ser seguro y conocido por toda la familia.</p>
+                <h3>5. Punto de encuentro</h3>
+                <p>Correcta · Debe ser seguro y conocido por toda la familia.</p>
               </div>
             </li>
 
-            <li class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-              <span class="material-symbols-outlined text-light-secondary mt-0.5" aria-hidden="true">check_circle</span>
+            <li class="feedback-item">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
               <div>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">6. Necesidades especiales</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Correcta · Incluye medicamentos y suministros personales.</p>
+                <h3>6. Necesidades especiales</h3>
+                <p>Correcta · Incluye medicamentos y suministros personales.</p>
               </div>
             </li>
           </ol>
         </section>
 
         <!-- Acciones -->
-        <div class="flex flex-wrap items-center gap-gutter-md">
-          <a href="/pages/Perfil-Estudiante/evaluacion.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Intentar de nuevo</span>
-          </a>
-
-          <a href="/pages/Perfil-Estudiante/leccion.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Volver a la lección</span>
-          </a>
+        <div class="result-actions">
+          <a class="btn btn-secondary" href="evaluacion.html">Intentar de nuevo</a>
+          <a class="btn btn-primary" href="leccion.html">Volver a la lección</a>
         </div>
 
       </div>
     </main>
 
     <!-- ===== Pie de página ===== -->
-    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
-        <div>
-          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
-        </div>
-        <div class="flex items-center gap-gutter-sm">
-          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../Inicio/acerca.html">Ayuda</a>
           <span>·</span>
-          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
+          <a href="../Inicio/acerca.html">Privacidad</a>
           <span>·</span>
           <span>© 2026 EduCitas</span>
         </div>
       </div>
     </footer>
-
-  </div>
-
-
-</body></html>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+/* ==========================================================
+   EduCitas · Pantalla de Inicio (css/inicio.css)
+   Se carga después de styles.css · inicio.html
+   ========================================================== */
+
+.hero {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.hero-media {
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-suave);
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-accion);
+}
+
+.tutor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.tutor-card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  transition: border-color var(--transicion);
+}
+
+.tutor-card:hover {
+  border-color: var(--color-accion-borde);
+}
+
+.tutor-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radio-full);
+  object-fit: cover;
+  border: 2px solid var(--color-acento);
+}
+
+.tutor-card p {
+  font-size: 14px;
+  color: var(--color-texto-suave);
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .tutor-grid {
+    grid-template-columns: 1fr;
+  }
+}

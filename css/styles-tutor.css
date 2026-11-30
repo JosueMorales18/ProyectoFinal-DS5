@@ -1,0 +1,326 @@
+/* ==========================================================
+   EduCitas · Estilos de Tutor (css/styles-tutor.css)
+   ========================================================== */
+
+.tutor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tutor-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tutor-identity img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radio-full);
+  object-fit: cover;
+  border: 2px solid var(--color-acento);
+}
+
+/* Crear curso */
+.course-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: 64px repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+
+.schedule-day {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-primario);
+  padding: 6px 0;
+}
+
+.schedule-hour {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  text-align: right;
+  padding-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+  cursor: pointer;
+  transition: border-color var(--transicion);
+}
+
+.schedule-slot:hover {
+  border-color: var(--color-accion-borde);
+}
+
+.schedule-slot input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.slot-indicator {
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-slot input:checked + .slot-indicator {
+  background-color: var(--color-acento);
+  border: 1px solid var(--color-accion);
+}
+
+.schedule-slot input:checked + .slot-indicator::after {
+  content: "✓";
+  color: var(--color-acento-texto);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.file-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px dashed var(--color-accion-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-fondo-suave);
+  color: var(--color-primario);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.file-field input {
+  display: none;
+}
+
+.features-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Gestionar evaluaciones */
+.quiz-page {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.quiz-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quiz-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-fondo-suave);
+}
+
+.quiz-item.is-selected {
+  border: 2px solid var(--color-accion-borde);
+  background-color: rgba(171, 240, 221, 0.35);
+}
+
+.quiz-item .thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radio-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.quiz-item .info {
+  min-width: 0;
+  flex: 1;
+}
+
+.quiz-item .info h3 {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quiz-item .info p {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-item .actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--color-texto-suave);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-superficie);
+  color: var(--color-primario);
+}
+
+.quiz-editor-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.quiz-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primario);
+  padding-top: 8px;
+}
+
+details.question {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-fondo-suave);
+  overflow: hidden;
+}
+
+details.question[open] {
+  border-color: var(--color-accion-borde);
+  background-color: var(--color-superficie);
+}
+
+details.question summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--color-primario);
+  background-color: var(--color-fondo-suave);
+}
+
+details.question summary::-webkit-details-marker {
+  display: none;
+}
+
+details.question[open] summary {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.question-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-fondo-suave);
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.option input {
+  accent-color: var(--color-accion);
+}
+
+@media (max-width: 960px) {
+  .course-layout,
+  .quiz-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .features-footer {
+    grid-template-columns: 1fr;
+  }
+}

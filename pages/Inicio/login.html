@@ -1,98 +1,83 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login · EduCitas</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/config_tailwind.js"></script>
-  <link rel="stylesheet" href="/css/styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  
-</head>
-<body class="bg-light-surface text-light-on-surface font-body">
-  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-auth.css">
+  </head>
+  <body>
     <!-- ===== Encabezado ===== -->
-    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-xl">
-          <a href="/inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
-            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
-            </span>
-            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
-          </a>
-
-          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
-            <a href="/pages/Inicio/cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
-            <a href="/pages/Inicio/acerca.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Acerca de</a>
-          </nav>
-        </div>
-
-        <a href="/pages/Inicio/login.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-verde-azulado focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="logo" href="../../inicio.html">
+          <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+          <span>EduCitas</span>
         </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="cursos.html">Cursos</a>
+          <a href="acerca.html">Acerca de</a>
+        </nav>
       </div>
-    </header>
 
-    <!-- ===== Contenido principal ===== -->
-    <main class="flex-1 flex items-center justify-center px-page-margin py-section">
-      <form class="w-full max-w-md bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg" action="#">
-        <div class="flex flex-col gap-gutter-xs">
-          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Bienvenido a EduCitas</h1>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ingresa para continuar con tu aprendizaje.</p>
-        </div>
+      <a class="auth active" href="login.html">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+        <span>log in / sign up</span>
+      </a>
+    </div>
+  </header>
 
-        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Correo electrónico</span>
-          <div class="relative flex items-center">
-            <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-lg pointer-events-none" aria-hidden="true">mail</span>
-            <input id="email" type="email" placeholder="tu@correo.com" required class="w-full rounded bg-light-surface-container border border-light-outline-variant pl-10 pr-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
-          </div>
-        </label>
+  <!-- ===== Contenido principal ===== -->
+  <main class="auth-main">
+    <form class="card-form" action="#">
+      <div class="page-head">
+        <h2>Bienvenido a EduCitas</h2>
+        <p class="meta">Ingresa para continuar con tu aprendizaje.</p>
+      </div>
 
-        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Contraseña</span>
-          <div class="relative flex items-center">
-            <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-lg pointer-events-none" aria-hidden="true">lock</span>
-            <input id="pass" type="password" placeholder="••••••••" required class="w-full rounded bg-light-surface-container border border-light-outline-variant pl-10 pr-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
-          </div>
-        </label>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado focus-visible:ring-offset-2 transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ingresar</span>
-          </button>
-
-          <a href="/pages/Inicio/registro.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Registro</span>
-          </a>
-        </div>
-
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
-          Usa el correo asociado a tu cuenta de estudiante o tutor.
-        </p>
-      </form>
-    </main>
-
-    <!-- ===== Pie de página ===== -->
-    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
-        <div>
-          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
-        </div>
-        <div class="flex items-center gap-gutter-sm">
-          <a href="../acerca/Acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
-          <span>·</span>
-          <a href="../acerca/Acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
-          <span>·</span>
-          <span>© 2026 EduCitas</span>
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <div class="input-icon-wrap">
+          <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+          <input id="email" type="email" placeholder="tu@correo.com" required>
         </div>
       </div>
-    </footer>
 
-  </div>
+      <div class="field">
+        <label for="pass">Contraseña</label>
+        <div class="input-icon-wrap">
+          <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+          <input id="pass" type="password" placeholder="••••••••" required>
+        </div>
+      </div>
 
+      <div class="actions-2">
+        <button class="btn btn-primary" type="submit">Ingresar</button>
+        <a class="btn btn-secondary" href="registro.html">Registro</a>
+      </div>
 
-</body></html>
+      <p class="hint">Usa el correo asociado a tu cuenta de estudiante o tutor.</p>
+    </form>
+  </main>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+      <div class="links">
+        <a href="acerca.html">Ayuda</a>
+        <span>·</span>
+        <a href="acerca.html">Privacidad</a>
+        <span>·</span>
+        <span>© 2026 EduCitas</span>
+      </div>
+    </div>
+  </footer>
+
+  </body>
+</html>

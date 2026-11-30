@@ -1,91 +1,83 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panel de Ana Torres · EduCitas</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/config_tailwind.js"></script>
-  <link rel="stylesheet" href="/css/styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  
-</head>
-<body class="bg-light-surface text-light-on-surface font-body">
-  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel de Ana Torres · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-tutor.css">
+  </head>
+  <body>
     <!-- ===== Encabezado ===== -->
-    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-xl">
-          <a href="/inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
-            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
-            </span>
-            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../inicio.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
           </a>
-
-          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
-            <a href="/pages/Inicio/cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
-            <a href="/pages/Inicio/acerca.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Acerca de</a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../Inicio/cursos.html">Cursos</a>
+            <a href="../Inicio/acerca.html">Acerca de</a>
           </nav>
         </div>
 
-        <a href="/pages/Inicio/login.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+        <a class="auth" href="../Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
         </a>
       </div>
     </header>
 
     <!-- ===== Contenido principal ===== -->
-    <main class="flex-1">
-      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+    <main>
+      <div class="container">
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
-          <div class="flex items-center gap-gutter-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGZ_4qUzUsoOfkw3sH0INm1XPj0uXYIu1U_xZczA1fvgkJySpGZueotab1yxcZAI_rrah92V4rnNYK3Ak5BwZ9Dy8GE5BjrBpXGPw5lLWa5tpBDFtw-rjLq3HT167zw0o71E5BZ1yLf1omrB6A6t0c6vpEH2ieCb6pMbLT5inMSh-tX7e89fGM7kynD_2CYWtUfNs-m4dB__Ry3Hj317ZNW61m6hawfUCk2J7MYnGKwpKS8w" alt="Retrato de Ana Torres" class="w-16 h-16 rounded-full object-cover border-2 border-verde-suave shrink-0">
-            <div class="flex flex-col gap-gutter-xs">
-              <nav aria-label="Ruta de navegación" class="flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant">
-                <span>Mi perfil</span>
-                <span aria-hidden="true">/</span>
-                <span class="text-light-primary font-label">Tutor</span>
-              </nav>
-              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary">Panel de Ana Torres</h1>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ana.torres@educitas.com · Ciencias naturales</p>
+        <div class="tutor-head">
+          <div class="tutor-identity">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrY56075VMNbwjV7yH73z8fVYPFLYtR-yvVW9xKG6x1J219smjVqdtCfg6qQYBkdRdz4XbKTeCo7pzqYNbkBLg_50gMS9n79KggChGw11nGmzlD-1Dt4zaPo5dMzNgFfkm-eXnKWDhJoRfSuObyklmg383BykllFg8yhu6vbgaG7iF0dZ26zmfTPJ67Fj4ZQnP0dgualbon4VD1ZeBoA0JDalmw-QcBZ3BdJsvL5xkY50V6A" alt="Retrato de Ana Torres">
+            <div class="page-head">
+              <div class="crumb"><span>Mi perfil</span> / <span>Tutor</span></div>
+              <h1>Panel de Ana Torres</h1>
+              <p class="meta">ana.torres@educitas.com · Ciencias naturales</p>
             </div>
           </div>
 
-          <a href="/pages/Perfil-tutor/gestionar-evaluaciones.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low transition-colors duration-state-change self-start sm:self-center">
-            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">quiz</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestionar evaluaciones</span>
+          <a class="btn btn-secondary" href="gestionar-evaluaciones.html">
+            <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+            <span>Gestionar evaluaciones</span>
           </a>
         </div>
 
         <!-- Mis cursos -->
-        <section class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-md">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Mis cursos</h2>
-            <a href="/pages/Perfil-tutor/crear-curso.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Crear curso</span>
+        <section class="home-section">
+          <div class="section-head">
+            <h2>Mis cursos</h2>
+            <a class="btn btn-primary" href="crear-curso.html">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              <span>Crear curso</span>
             </a>
           </div>
 
-          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container border border-light-outline-variant rounded-md overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
                 <tr>
-                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Curso</span></th>
-                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Estudiantes</span></th>
+                  <th scope="col">Curso</th>
+                  <th scope="col" class="text-right">Estudiantes</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-light-outline-variant">
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Prevención de riesgos naturales</span></td>
-                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">24</span></td>
+              <tbody>
+                <tr>
+                  <td>Prevención de riesgos naturales</td>
+                  <td class="text-right"><strong>24</strong></td>
                 </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Ecosistemas y biodiversidad</span></td>
-                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0</span></td>
+                <tr>
+                  <td>Ecosistemas y biodiversidad</td>
+                  <td class="text-right">0</td>
                 </tr>
               </tbody>
             </table>
@@ -93,28 +85,28 @@
         </section>
 
         <!-- Mis sesiones -->
-        <section class="flex flex-col gap-gutter-md">
-          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Mis sesiones</h2>
+        <section class="home-section">
+          <h2>Mis sesiones</h2>
 
-          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container border border-light-outline-variant rounded-md overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
                 <tr>
-                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Día</span></th>
-                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Hora</span></th>
-                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Curso</span></th>
+                  <th scope="col">Día</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Curso</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-light-outline-variant">
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Lunes 30 nov.</span></td>
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">16:00–17:00</span></td>
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Prevención de riesgos naturales</span></td>
+              <tbody>
+                <tr>
+                  <td>Lunes 30 nov.</td>
+                  <td>16:00–17:00</td>
+                  <td>Prevención de riesgos naturales</td>
                 </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Miércoles 2 dic.</span></td>
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">10:00–11:00</span></td>
-                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Ecosistemas y biodiversidad</span></td>
+                <tr>
+                  <td>Miércoles 2 dic.</td>
+                  <td>10:00–11:00</td>
+                  <td>Ecosistemas y biodiversidad</td>
                 </tr>
               </tbody>
             </table>
@@ -125,22 +117,17 @@
     </main>
 
     <!-- ===== Pie de página ===== -->
-    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
-        <div>
-          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
-        </div>
-        <div class="flex items-center gap-gutter-sm">
-          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../Inicio/acerca.html">Ayuda</a>
           <span>·</span>
-          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
+          <a href="../Inicio/acerca.html">Privacidad</a>
           <span>·</span>
           <span>© 2026 EduCitas</span>
         </div>
       </div>
     </footer>
-
-  </div>
-
-
-</body></html>
+  </body>
+</html>

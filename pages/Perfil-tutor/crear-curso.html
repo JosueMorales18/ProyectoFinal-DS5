@@ -1,161 +1,141 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crear curso · EduCitas</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/config_tailwind.js"></script>
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/crear-curso.css">
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  
-</head>
-<body class="bg-light-surface text-light-on-surface font-body">
-  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear curso · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-tutor.css">
+  </head>
+  <body>
     <!-- ===== Encabezado ===== -->
-    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-xl">
-          <a href="../inicio/Inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
-            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
-            </span>
-            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../inicio.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
           </a>
-
-          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
-            <a href="../cursos/Cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
-            <a href="../acerca/Acerca.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Acerca de</a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../Inicio/cursos.html">Cursos</a>
+            <a href="../Inicio/acerca.html">Acerca de</a>
           </nav>
         </div>
 
-        <a href="../login/Login.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+        <a class="auth" href="../Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
         </a>
       </div>
     </header>
 
     <!-- ===== Contenido principal ===== -->
-    <main class="flex-1">
-      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
-
-        <div class="flex flex-col gap-gutter-xs">
-          <nav aria-label="Ruta de navegación" class="flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant">
-            <a href="../perfil-tutor/PerfilTutor.html" class="text-light-secondary hover:text-light-primary transition-colors duration-state-change">Panel de tutor</a>
-            <span aria-hidden="true">/</span>
-            <span class="text-light-primary font-label">Crear curso</span>
-          </nav>
-          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary">Crear curso de la materia</h1>
+    <main>
+      <div class="container">
+        <div class="page-head">
+          <div class="crumb"><a href="perfil-tutor.html">Panel de tutor</a> / <span>Crear curso</span></div>
+          <h1>Crear curso de la materia</h1>
         </div>
 
-        <form class="flex flex-col gap-gutter-lg" action="../perfil-tutor/PerfilTutor.html">
+        <form class="home-section" action="perfil-tutor.html">
 
           <!-- Nombre del curso -->
-          <section class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg">
-            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Nombre del curso</span>
-              <input id="nombre-curso" type="text" placeholder="Nombre del Curso" required class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
-            </label>
+          <section class="panel">
+            <div class="field">
+              <label for="nombre-curso">Nombre del curso</label>
+              <input id="nombre-curso" type="text" placeholder="Nombre del Curso" required>
+            </div>
           </section>
 
           <!-- Disponibilidad + características -->
-          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <section class="course-layout">
 
             <!-- Disponibilidad semanal -->
-            <div class="lg:col-span-6 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Disponibilidad semanal</h2>
-                <span class="font-label text-label-sm text-light-on-surface-variant">Selecciona franjas</span>
+            <div class="panel">
+              <div class="section-head">
+                <h2>Disponibilidad semanal</h2>
+                <span class="meta">Selecciona franjas</span>
               </div>
-              <div class="schedule-grid" id="schedule"></div>
+              <div class="schedule" id="schedule"></div>
             </div>
 
             <!-- Características de la materia -->
-            <div class="lg:col-span-6 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Características de la materia</h2>
+            <div class="panel">
+              <h2>Características de la materia</h2>
 
-              <textarea rows="3" placeholder="Descripción" aria-label="Descripción" class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change"></textarea>
+              <textarea rows="3" placeholder="Descripción" aria-label="Descripción"></textarea>
 
-              <input type="text" placeholder="Módulo 1" aria-label="Módulo 1" class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+              <input type="text" placeholder="Módulo 1" aria-label="Módulo 1">
 
-              <label class="flex items-center justify-between gap-gutter-sm px-gutter-md py-3 rounded border border-dashed border-verde-azulado bg-light-surface-container-low cursor-pointer hover:bg-light-surface-container transition-colors duration-state-change">
-                <span class="flex items-center gap-gutter-sm font-label text-label-md text-light-primary">
-                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">upload_file</span>
-                  <span>Añadir contenido del curso + (Subir PDF)</span>
-                </span>
-                <input type="file" accept="application/pdf" class="sr-only">
+              <label class="file-field">
+                <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+                <span>Añadir contenido del curso + (Subir PDF)</span>
+                <input type="file" accept="application/pdf">
               </label>
 
               <div>
-                <a href="../gestionar-evaluaciones/GestionarEvaluaciones.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">quiz</span>
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Crear Evaluación</span>
+                <a class="btn btn-secondary" href="gestionar-evaluaciones.html">
+                  <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+                  <span>Crear Evaluación</span>
                 </a>
               </div>
 
-              <input type="text" placeholder="Añadir más módulos +" aria-label="Añadir más módulos" class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+              <input type="text" placeholder="Añadir más módulos +" aria-label="Añadir más módulos">
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs items-center">
-                <input type="text" inputmode="numeric" placeholder="Número de cupos" aria-label="Número de cupos" class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
-                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar</span>
-                </button>
+              <div class="features-footer">
+                <input type="text" inputmode="numeric" placeholder="Número de cupos" aria-label="Número de cupos">
+                <button class="btn btn-primary btn-full" type="submit">Guardar</button>
               </div>
             </div>
 
           </section>
         </form>
-
       </div>
     </main>
 
     <!-- ===== Pie de página ===== -->
-    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
-        <div>
-          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
-        </div>
-        <div class="flex items-center gap-gutter-sm">
-          <a href="../acerca/Acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../Inicio/acerca.html">Ayuda</a>
           <span>·</span>
-          <a href="../acerca/Acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
+          <a href="../Inicio/acerca.html">Privacidad</a>
           <span>·</span>
           <span>© 2026 EduCitas</span>
         </div>
       </div>
     </footer>
 
-  </div>
+    <script>
+      const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
+      const horas = ['8:00', '10:00', '12:00', '14:00', '16:00'];
+      const marcadas = ['Lun-8:00', 'Mié-8:00', 'Lun-10:00', 'Jue-10:00', 'Mar-12:00', 'Jue-12:00', 'Vie-14:00'];
+      const tabla = document.getElementById('schedule');
 
-  <script>
-    const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
-    const horas = ['8:00', '10:00', '12:00', '14:00', '16:00'];
-    const marcadas = ['Lun-8:00', 'Mié-8:00', 'Lun-10:00', 'Jue-10:00', 'Mar-12:00', 'Jue-12:00', 'Vie-14:00'];
-    const tabla = document.getElementById('schedule');
-
-    let html = '<div></div>';
-    dias.forEach(function (dia) {
-      html += '<div class="schedule-day">' + dia + '</div>';
-    });
-
-    horas.forEach(function (hora) {
-      html += '<div class="schedule-hour">' + hora + '</div>';
-
+      let html = '<div></div>';
       dias.forEach(function (dia) {
-        const id = dia + '-' + hora;
-        const checked = marcadas.includes(id) ? ' checked' : '';
-
-        html += '<label class="schedule-slot">' +
-                  '<input type="checkbox" name="disponibilidad" value="' + id + '" aria-label="' + dia + ' ' + hora + '"' + checked + '>' +
-                  '<span class="slot-indicator"></span>' +
-                '</label>';
+        html += '<div class="schedule-day">' + dia + '</div>';
       });
-    });
 
-    tabla.innerHTML = html;
-  </script>
+      horas.forEach(function (hora) {
+        html += '<div class="schedule-hour">' + hora + '</div>';
 
+        dias.forEach(function (dia) {
+          const id = dia + '-' + hora;
+          const checked = marcadas.includes(id) ? ' checked' : '';
 
-</body></html>
+          html += '<label class="schedule-slot">' +
+                    '<input type="checkbox" name="disponibilidad" value="' + id + '" aria-label="' + dia + ' ' + hora + '"' + checked + '>' +
+                    '<span class="slot-indicator"></span>' +
+                  '</label>';
+        });
+      });
+
+      tabla.innerHTML = html;
+    </script>
+  </body>
+</html>

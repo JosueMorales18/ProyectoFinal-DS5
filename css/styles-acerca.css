@@ -1,0 +1,262 @@
+/* ==========================================================
+   EduCitas · Acerca de (css/styles-acerca.css)
+   Se carga después de styles.css · acerca.html
+   Estas clases no tenían estilos definidos en ningún archivo:
+   se escriben aquí con las variables del sistema de diseño.
+   ========================================================== */
+
+/* Hero */
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 40px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.about-hero h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+}
+
+.about-hero .lead strong {
+  color: var(--color-primario);
+}
+
+/* Secciones */
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-section > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-section .note {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+/* Misión · Visión · Valores */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.about-section .card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--sombra-sm);
+}
+
+.about-section .card p {
+  color: var(--color-texto-suave);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio);
+  background-color: var(--color-acento-fondo);
+  color: var(--color-acento-texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.values-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-texto-suave);
+}
+
+.values-list strong {
+  color: var(--color-primario);
+}
+
+/* Equipo */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.team-card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.team-card h3 {
+  font-size: 16px;
+}
+
+.team-card .avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radio-full);
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.team-card .role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-accion);
+}
+
+.team-card .area {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+/* Tecnología */
+.tech-panel {
+  background-color: var(--color-fondo-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tech-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-list li {
+  padding: 6px 14px;
+  border-radius: var(--radio-full);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.tech-list code {
+  font-size: 13px;
+}
+
+/* CTA final */
+.about-cta {
+  background-color: var(--color-primario);
+  border-radius: var(--radio-lg);
+  padding: 32px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.about-cta h2 {
+  color: var(--color-superficie);
+  margin-bottom: 6px;
+}
+
+.about-cta p {
+  margin: 0;
+  color: var(--color-primario-fondo);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Botón arena (variante dorada, usada sobre fondo oscuro) */
+.btn-arena {
+  background-color: var(--color-destacado);
+  color: var(--color-destacado-texto);
+}
+
+.btn-arena:hover {
+  background-color: var(--color-destacado-fondo);
+  color: var(--color-destacado-texto);
+}
+
+.about-cta .btn-primary {
+  background-color: var(--color-superficie);
+  color: var(--color-primario);
+}
+
+.about-cta .btn-primary:hover {
+  background-color: var(--color-acento-fondo);
+  color: var(--color-acento-texto);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .cards-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    padding: 24px;
+  }
+
+  .about-hero h1 {
+    font-size: 30px;
+  }
+
+  .about-cta {
+    padding: 24px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
