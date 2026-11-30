@@ -5,13 +5,22 @@
 
 /* ---------- Variables y reset ---------- */
 :root {
-  --ink: #333;
-  --muted: #666;
-  --soft: #777;
-  --line: #c8c8c8;
-  --panel: #f4f4f4;
-  --field: #fafafa;
-  --ph: #e8e8e8;
+  /* Paleta principal inspirada en la referencia visual de EduCitas */
+  --ink: #1B3442;
+  --muted: #61767C;
+  --soft: #788B8E;
+  --line: #D7E3DF;
+  --panel: #E8F0ED;
+  --field: #FBFCFA;
+  --ph: #DCE9E5;
+  --navy: #142C3A;
+  --blue: #315F78;
+  --teal: #3F796F;
+  --teal-dark: #2E655D;
+  --gold: #E7B95F;
+  --gold-soft: #F8EECF;
+  --mint: #E5F1EC;
+  --blue-soft: #E8F0F4;
 }
 
 * {
@@ -25,7 +34,7 @@ body {
   margin: 0;
   font: 400 16px/1.25 Inter, system-ui, sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: #F0F4F1;
 }
 
 a {
@@ -36,8 +45,9 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--ink);
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--teal);
   outline-offset: 2px;
 }
 
@@ -55,17 +65,19 @@ main {
    Encabezado y pie de página
    ========================================================== */
 .header {
-  display: flex;
-  align-items: center;
-  height: 88px;
-  padding: 0 98px 0 80px;
-  border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    height: 110px;
+    padding: 0 80px;
+    background: linear-gradient(90deg, #142C3A, #315F78);
+    border-bottom: 4px solid #E7B95F;
 }
 
 .logo {
   font-size: 24px;
   font-weight: 700;
   line-height: 1;
+  color: #fff;
 }
 
 .nav {
@@ -76,25 +88,49 @@ main {
   font-weight: 500;
 }
 
+.nav a {
+  color: #F5F7F5;
+}
+
+.nav a:hover {
+  color: var(--gold);
+}
+
 .auth {
+  padding: 13px 20px;
+  color: var(--navy);
+  background: var(--gold);
+  border: 1px solid #D7A746;
+  border-radius: 7px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
+}
+
+.auth:hover {
+  color: var(--navy);
+  background: #F2CD7D;
 }
 
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 86px;
-  padding: 0 180px 0 80px;
-  background: var(--panel);
-  border-top: 1px solid var(--line);
+  min-height: 86px;
+  padding: 20px 80px;
+  color: #EAF1EF;
+  background: var(--navy);
+  border-top: 4px solid var(--teal);
   font-size: 13.5px;
 }
 
 .footer .links {
   display: flex;
   gap: 12px;
+  color: #C8D8D4;
+}
+
+.footer a:hover {
+  color: var(--gold);
 }
 
 
@@ -116,7 +152,8 @@ main {
   margin: 16px 0 0;
   font-size: 36px;
   line-height: 44px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .crumb {
@@ -124,7 +161,8 @@ main {
   line-height: 16px;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 1px;
+  color: var(--teal);
 }
 
 .lead {
@@ -151,15 +189,17 @@ main {
   justify-content: center;
   width: 220px;
   height: 47px;
-  background: var(--ink);
+  background: var(--blue);
   color: #fff;
-  border: 1px solid #222;
+  border: 1px solid var(--blue);
+  border-radius: 7px;
   font: 600 14px Inter, sans-serif;
   cursor: pointer;
 }
 
 .btn:hover {
-  background: #000;
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
 }
 
 label,
@@ -180,7 +220,8 @@ select {
   height: 50px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  background: var(--field);
+  border-radius: 6px;
+  background: #fff;
   font: 400 15px Inter, sans-serif;
   color: var(--ink);
 }
@@ -198,8 +239,9 @@ input::placeholder {
   margin: 0;
   padding: 0 16px;
   border: 1px solid var(--line);
-  background: var(--field);
-  color: #888;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--muted);
 }
 
 .radios label {
@@ -214,7 +256,7 @@ input::placeholder {
 
 .radios input {
   margin: 0;
-  accent-color: #888;
+  accent-color: var(--teal);
 }
 
 
@@ -227,7 +269,10 @@ input::placeholder {
   min-height: 644px;
   margin: 68px auto 94px;
   padding: 48px;
+  background: #fff;
   border: 1px solid var(--line);
+  border-top: 5px solid var(--gold);
+  border-radius: 12px;
 }
 
 .card-form h1 {
@@ -274,11 +319,12 @@ input::placeholder {
 .ph {
   display: grid;
   place-items: center;
-  background: var(--ph);
-  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #DCE9E5, #C7DCD6);
+  border: 1px solid #C8DAD4;
+  border-radius: 8px;
   font-size: 56px;
   font-weight: 300;
-  color: #aaa;
+  color: var(--teal);
 }
 
 /* ---------- Filtros ---------- */
@@ -286,8 +332,9 @@ input::placeholder {
   height: 100px;
   margin-top: 31px;
   padding: 16px 22px 0;
-  background: var(--panel);
+  background: var(--mint);
   border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 .filters label {
@@ -307,6 +354,7 @@ input::placeholder {
   height: 40px;
   padding: 0;
   background: #fff;
+  border-radius: 5px;
   font-size: 14px;
   color: var(--soft);
 }
@@ -316,6 +364,7 @@ input::placeholder {
   height: 40px;
   padding: 0 20px;
   background: #fff;
+  border-radius: 5px;
   font-size: 14px;
 }
 
@@ -339,11 +388,13 @@ input::placeholder {
   height: 320px;
   padding: 11px;
   border: 1px solid var(--line);
+  border-radius: 10px;
   background: #fff;
 }
 
 .course:hover {
-  border-color: var(--ink);
+  border-color: var(--teal);
+  background: #FBFEFC;
 }
 
 .course .ph {
@@ -377,6 +428,7 @@ input::placeholder {
   padding: 24px;
   background: #f6f6f6;
   border: 1px solid var(--line);
+  border-radius: 9px;
 }
 
 .empty h3 {
@@ -413,6 +465,7 @@ input::placeholder {
 
 .detail .ph {
   height: 230px;
+  border-radius: 10px;
 }
 
 .detail .btn {
@@ -451,7 +504,9 @@ input::placeholder {
   margin-bottom: 16px;
   padding: 16px 20px;
   border: 1px solid var(--line);
-  background: var(--field);
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  background: #F8FBF9;
 }
 
 .module:last-child {
@@ -460,6 +515,7 @@ input::placeholder {
 
 .module h3 {
   margin: 0;
+  color: var(--navy);
   font-size: 18px;
   line-height: 22px;
   font-weight: 600;
@@ -503,12 +559,15 @@ input::placeholder {
   align-items: center;
   min-height: 330px;
   padding: 32px;
-  background: #f1f1f1;
-  border: 1px solid var(--line);
+  background: linear-gradient(110deg, #315F78, #3F796F);
+  border: 1px solid #315F78;
+  border-radius: 14px;
+  color: #fff;
 }
 
 .hero-eyebrow {
   margin: 0;
+  color: #F4D58F;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -518,11 +577,13 @@ input::placeholder {
   margin: 28px 0 0;
   font-size: 40px;
   line-height: 58px;
-  font-weight: 600;
+  font-weight: 700;
+  color: #fff;
 }
 
 .hero-text {
   margin: 20px 0 0;
+  color: #EAF3F0;
   font-size: 16px;
   line-height: 24px;
 }
@@ -534,6 +595,8 @@ input::placeholder {
 
 .hero .ph {
   height: 264px;
+  background: linear-gradient(135deg, #E2EDE8, #C8DCD5);
+  border: 0;
 }
 
 /* ---------- Secciones de contenido ---------- */
@@ -550,6 +613,7 @@ input::placeholder {
 
 .home-section h2 {
   margin: 0;
+  color: var(--navy);
   font-size: 26px;
   line-height: 36px;
   font-weight: 600;
@@ -590,6 +654,7 @@ input::placeholder {
 
 .tutor-card .ph {
   height: 104px;
+  border-radius: 7px;
 }
 
 .tutor-card h3 {
@@ -606,6 +671,87 @@ input::placeholder {
 }
 
 /* ==========================================================
+   Secciones y tablas compartidas (tutor y administrador)
+   ========================================================== */
+.section-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.section {
+  margin-top: 48px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-head .section-title {
+  margin: 0;
+}
+
+.section-head + .data-table,
+.section > .section-title + .data-table {
+  margin-top: 0;
+}
+
+.section > .section-title {
+  margin-bottom: 20px;
+}
+
+.data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0 16px;
+  vertical-align: middle;
+}
+
+.data-table thead th {
+  height: 48px;
+  color: #fff;
+  background: var(--navy);
+  border-bottom: 2px solid var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.data-table tbody td {
+  height: 58px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table tbody tr:nth-child(even) td {
+  background: #F0F6F3;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table.tall tbody td {
+  height: 66px;
+  vertical-align: top;
+  padding-top: 20px;
+}
+
+/* ==========================================================
    Encabezado y pie de página de COORDINADOR  
    ========================================================== */
 .admin-tabs {
@@ -613,8 +759,9 @@ input::placeholder {
   gap: 8px;
   margin-top: 30px;
   padding: 12px;
-  background: #f1f1f1;
+  background: #E5EEEB;
   border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 .admin-tabs a {
@@ -625,24 +772,28 @@ input::placeholder {
   padding: 0 16px;
   background: #fff;
   border: 1px solid var(--line);
+  border-radius: 6px;
   font-size: 15px;
   font-weight: 600;
 }
 
 .admin-tabs a:hover {
-  background: var(--panel);
+  background: var(--gold-soft);
 }
 
 .admin-tabs a[aria-current="page"] {
-  background: #ddd;
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
 }
 
 /* Estado vacío de tabla */
 .table-empty {
   margin-top: 56px;
   padding: 24px;
-  background: #f6f6f6;
-  border: 1px solid var(--line);
+  background: #F8F4E8;
+  border: 1px solid #E9D8A9;
+  border-radius: 9px;
 }
 
 .table-empty h3 {
