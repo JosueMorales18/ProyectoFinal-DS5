@@ -14,7 +14,7 @@
 
 .btn--outline {
   background: #fff;
-  color: var(--ink);
+  color: var(--blue);
 }
 
 .btn--outline:hover {
@@ -28,8 +28,10 @@
 
 /* Barra de progreso: el avance se pasa con style="--value: 40%" */
 .progress {
-  height: 6px;
-  background: #e2e2e2;
+  height: 9px;
+  overflow: hidden;
+  background: #DCE8E4;
+  border-radius: 8px;
 }
 
 .progress::before {
@@ -37,12 +39,15 @@
   display: block;
   width: var(--value, 0%);
   height: 100%;
-  background: #777;
+  background: linear-gradient(90deg, #3F796F, #E7B95F);
+  border-radius: 8px;
 }
 
 .box {
-  background: var(--field);
+  background: #fff;
   border: 1px solid var(--line);
+  border-left: 4px solid #3F796F;
+  border-radius: 10px;
   padding: 20px;
 }
 
@@ -56,6 +61,7 @@
 
 .profile-section h2 {
   margin-bottom: 20px;
+  color: #24576A;
 }
 
 /* ---------- Mis cursos ---------- */
@@ -68,6 +74,7 @@
 
 .my-course .course {
   pointer-events: none;
+  border-top: 4px solid #E7B95F;
 }
 
 .my-course-progress {
@@ -141,18 +148,22 @@
   flex-direction: column;
   min-height: 896px;
   padding: 20px;
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: #E6F0EE;
+  border: 1px solid #CFDFDA;
+  border-top: 4px solid #3F796F;
+  border-radius: 10px;
 }
 
 .lesson-sidebar h2 {
   margin-bottom: 16px;
+  color: #24576A;
   font-size: 20px;
 }
 
 .lesson-progress {
-  padding: 4px 0 0;
+  padding: 12px;
   background: #fff;
+  border-radius: 7px;
 }
 
 .lesson-progress small {
@@ -162,7 +173,11 @@
 }
 
 .lesson-module {
-  margin-top: 36px;
+  margin-top: 24px;
+  padding: 14px;
+  background: #F8FBF9;
+  border: 1px solid #D3E2DD;
+  border-radius: 7px;
 }
 
 .lesson-module h3 {
@@ -193,12 +208,13 @@
   display: grid;
   place-items: center;
   min-height: 620px;
-  background: var(--ph);
-  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #E3EDF0, #D8E9E2);
+  border: 1px solid #C8DAD5;
+  border-radius: 10px;
   font-size: 48px;
   line-height: 1.6;
   text-align: center;
-  color: #999;
+  color: #507A7A;
 }
 
 .download-bar {
@@ -208,8 +224,9 @@
   gap: 16px;
   margin-top: 16px;
   padding: 20px;
-  background: var(--panel);
+  background: #E8F1EE;
   border: 1px solid var(--line);
+  border-radius: 8px;
   font-size: 15px;
 }
 
@@ -242,12 +259,16 @@
   max-width: 880px;
   margin: 0 auto;
   padding: 40px;
+  background: #fff;
   border: 1px solid var(--line);
+  border-top: 5px solid #3F796F;
+  border-radius: 12px;
 }
 
 .quiz-card strong {
   display: block;
   margin-bottom: 20px;
+  color: #315F78;
   font-size: 16px;
 }
 
@@ -278,12 +299,8 @@
   cursor: pointer;
 }
 
-.quiz-option:has(input:checked) {
-  background: #eee;
-}
-
 .quiz-option input {
-  accent-color: var(--ink);
+  accent-color: #3F796F;
 }
 
 .quiz-footer {
@@ -325,8 +342,10 @@
   align-items: start;
   margin-bottom: 56px;
   padding: 28px;
-  background: #efefef;
-  border: 1px solid var(--line);
+  color: #fff;
+  background: linear-gradient(110deg, #315F78, #3F796F);
+  border: 1px solid #315F78;
+  border-radius: 12px;
 }
 
 .score-box .score {
@@ -344,6 +363,7 @@
 
 .score-box h2 {
   margin-bottom: 12px;
+  color: #F8D98F;
   font-size: 26px;
 }
 
@@ -364,8 +384,10 @@
 
 .feedback-item {
   padding: 14px 20px;
-  background: var(--field);
+  background: #fff;
   border: 1px solid var(--line);
+  border-left: 4px solid #3F796F;
+  border-radius: 7px;
 }
 
 .feedback-item h3 {
@@ -380,7 +402,8 @@
 
 /* Pregunta respondida mal */
 .feedback-item.is-wrong {
-  background: #ececec;
+  background: #FBF0E8;
+  border-left-color: #D28C5B;
 }
 
 .result-actions {
