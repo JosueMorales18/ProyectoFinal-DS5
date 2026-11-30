@@ -3,6 +3,14 @@
    Se usa junto con styles.css (header, footer, botones base)
    ========================================================== */
 
+/* Colores propios del espacio del tutor: azul profundo, verde y dorado. */
+:root {
+  --tutor-blue: #315F78;
+  --tutor-teal: #3F796F;
+  --tutor-soft: #E7F0EE;
+  --tutor-gold: #E7B95F;
+}
+
 /* ---------- Iconos y utilidades ---------- */
 .icon {
   width: 18px;
@@ -22,11 +30,12 @@
 
 .btn--outline {
   background: #fff;
-  color: var(--ink);
+  color: var(--tutor-blue);
+  border-color: var(--tutor-blue);
 }
 
 .btn--outline:hover {
-  background: var(--panel);
+  background: var(--tutor-soft);
 }
 
 .field {
@@ -37,14 +46,15 @@ textarea {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid var(--line);
-  background: var(--field);
+  border-radius: 6px;
+  background: #fff;
   font: 15px Inter, sans-serif;
   color: var(--ink);
   resize: vertical;
 }
 
 textarea:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--tutor-teal);
   outline-offset: 2px;
 }
 
@@ -68,6 +78,7 @@ textarea:focus-visible {
 
 .quiz-list-panel h2 {
   margin: 4px 0 4px;
+  color: var(--tutor-blue);
 }
 
 .quiz-toolbar {
@@ -76,8 +87,9 @@ textarea:focus-visible {
   justify-content: space-between;
   margin-top: 24px;
   padding: 16px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  background: var(--tutor-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .quiz-toolbar span {
@@ -98,19 +110,21 @@ textarea:focus-visible {
   align-items: center;
   gap: 16px;
   padding: 24px 16px;
-  border-bottom: 1px solid #e4e4e4;
-  border-left: 3px solid transparent;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid transparent;
 }
 
 .quiz-item.is-selected {
-  background: #eceeed;
-  border-left-color: var(--ink);
+  background: #E5F0EC;
+  border-left-color: var(--tutor-teal);
 }
 
 .quiz-item .thumb {
   width: 40px;
   height: 43px;
-  background: var(--ph);
+  background: var(--tutor-gold);
+  border-radius: 7px;
 }
 
 .quiz-item .info {
@@ -137,16 +151,18 @@ textarea:focus-visible {
 .icon-btn {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 0;
-  background: #e8e8e8;
-  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border: 1px solid #D5E2DE;
+  border-radius: 6px;
+  background: #EEF4F1;
+  color: var(--tutor-blue);
   cursor: pointer;
 }
 
 .icon-btn:hover {
-  background: #d8d8d8;
+  background: #F8EECF;
+  border-color: var(--tutor-gold);
 }
 
 /* ---------- Columna derecha: editor ---------- */
@@ -154,9 +170,10 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 36px 16px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  padding: 28px 20px;
+  color: #fff;
+  background: linear-gradient(100deg, #315F78, #3F796F);
+  border-radius: 9px 9px 0 0;
 }
 
 .quiz-editor-head h2 {
@@ -166,11 +183,15 @@ textarea:focus-visible {
 
 .quiz-editor-head small {
   font-size: 11px;
-  color: var(--muted);
+  color: #E6F0EC;
 }
 
 .quiz-form {
-  padding: 16px 16px 0;
+  padding: 20px 16px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
 }
 
 .form-row {
@@ -198,8 +219,11 @@ textarea:focus-visible {
   gap: 12px;
   margin: 24px 0 8px;
   padding: 14px 16px;
-  background: #eceeed;
-  border: 1px solid var(--line);
+  color: #28596A;
+  background: #E5F0EC;
+  border: 1px solid #D0E0DA;
+  border-left: 4px solid var(--tutor-teal);
+  border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -208,6 +232,8 @@ textarea:focus-visible {
 .question {
   margin-bottom: 8px;
   border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
 }
 
 .question summary {
@@ -215,7 +241,8 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 12px 10px;
-  background: #eceeed;
+  background: #F0F5F2;
+  color: #28596A;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -262,14 +289,15 @@ textarea:focus-visible {
   margin: 0;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  background: #fff;
+  border-radius: 5px;
+  background: #FAFCFB;
   font-size: 12px;
   font-weight: 400;
   cursor: pointer;
 }
 
-.option:has(input:checked) {
-  background: #e4e6e5;
+.option input {
+  accent-color: var(--tutor-teal);
 }
 
 .quiz-footer {
@@ -296,9 +324,13 @@ textarea:focus-visible {
 
 .panel {
   padding: 24px;
-  background: #f6f6f6;
-  border: 1px solid var(--line);
+  background: #E8F0ED;
+  border: 1px solid #D1E0DB;
   border-radius: 12px;
+}
+
+.panel--name {
+  border-left: 5px solid var(--tutor-teal);
 }
 
 .panel--name input {
@@ -318,6 +350,7 @@ textarea:focus-visible {
 /* ---------- Disponibilidad semanal ---------- */
 .availability h2 {
   margin-bottom: 20px;
+  color: #28596A;
   font-size: 16px;
 }
 
@@ -331,10 +364,11 @@ textarea:focus-visible {
   padding: 14px 0;
   text-align: center;
   font-size: 14px;
-  font-weight: 600;
-  background: #ddd;
-  border: 1px solid #999;
-  border-radius: 4px;
+  font-weight: 700;
+  color: #fff;
+  background: #315F78;
+  border: 1px solid #315F78;
+  border-radius: 6px;
 }
 
 .schedule .hour {
@@ -351,19 +385,19 @@ textarea:focus-visible {
 .slot span {
   display: block;
   height: 70px;
-  border: 2px dashed #bbb;
-  border-radius: 4px;
-  background: #fff;
+  border: 2px dashed #A9C4BC;
+  border-radius: 6px;
+  background: #F9FCFA;
   cursor: pointer;
 }
 
 .slot input:checked + span {
-  background: #ccc;
-  border: 1px solid #999;
+  background: #F4DFA8;
+  border: 2px solid #D7A94D;
 }
 
 .slot input:focus-visible + span {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--tutor-teal);
   outline-offset: 2px;
 }
 
@@ -375,11 +409,13 @@ textarea:focus-visible {
   padding: 24px;
   background: #fff;
   border: 1px solid var(--line);
+  border-top: 5px solid var(--tutor-gold);
   border-radius: 10px;
 }
 
 .features h2 {
   margin: 0 0 8px;
+  color: #28596A;
   font-size: 18px;
 }
 
@@ -389,7 +425,7 @@ textarea:focus-visible {
   width: 100%;
   min-height: 56px;
   background: #fff;
-  border: 1px solid #888;
+  border: 1px solid #C8D8D2;
   border-radius: 6px;
 }
 
@@ -400,11 +436,13 @@ textarea:focus-visible {
 .features .file-field {
   display: flex;
   align-items: center;
-  width: calc(100% - 36px);
-  margin: 0 0 0 36px;
+  width: 100%;
+  margin: 0;
   padding: 0 14px;
+  color: #72551E;
+  background: #FBF3DF;
+  border: 1px solid #E8D49D;
   font-size: 14px;
-  color: var(--muted);
   cursor: pointer;
 }
 
@@ -434,96 +472,13 @@ textarea:focus-visible {
 
 .features .btn--module {
   align-self: flex-start;
-  margin-left: 36px;
+  margin-left: 0;
   height: 58px;
+  background: var(--tutor-teal);
+  border-color: var(--tutor-teal);
 }
 
-/* ==========================================================
-   perfil tutor sus cursos y secciones
-   ========================================================== */
-
-/* ---------- Encabezado de página ---------- */
-.container .panel-title {
-  margin-bottom: 0;
-}
-
-/* ---------- Títulos de sección ---------- */
-.section-title {
-  margin: 0;
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
-}
-
-.section {
-  margin-top: 48px;
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.section-head .section-title {
-  margin: 0;
-}
-
-.section-head + .data-table,
-.section > .section-title + .data-table {
-  margin-top: 0;
-}
-
-.section > .section-title {
-  margin-bottom: 20px;
-}
-
-/* ---------- Tabla de datos ---------- */
-.data-table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  border: 1px solid var(--line);
-  font-size: 14px;
-  text-align: left;
-}
-
-.data-table th,
-.data-table td {
-  padding: 0 16px;
-  vertical-align: middle;
-}
-
-.data-table thead th {
-  height: 48px;
-  background: #e8e8e8;
-  border-bottom: 2px solid var(--line);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.data-table tbody td {
-  height: 58px;
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-}
-
-/* Filas alternadas */
-.data-table tbody tr:nth-child(even) td {
-  background: #f7f7f7;
-}
-
-.data-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-/* Variante con filas más altas (Mis cursos) */
-.data-table.tall tbody td {
-  height: 66px;
-  vertical-align: top;
-  padding-top: 20px;
-}
+/* Las tablas y secciones compartidas se definen en styles.css. */
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .quiz-page,
