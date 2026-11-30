@@ -32,6 +32,19 @@ Los wireframes están hechos en Figma (13 pantallas):
 |---|---|---|---|
 | Home, Login, Registro, Catálogo de cursos, Detalle de curso | Perfil, Lección, Quiz, Resultado del quiz | Perfil, Crear curso, Gestión de evaluaciones | Panel con 3 pestañas de solo lectura |
 
+## Identidad visual
+
+| Color | Código HEX | Uso |
+|---|---|---|
+| Verde petróleo | `#164E52` | Color principal |
+| Verde azulado | `#27877D` | Botones y enlaces |
+| Verde suave | `#75B9A7` | Acentos y progreso |
+| Arena dorada | `#E9B872` | Destacados |
+| Gris verdoso | `#F3F7F4` | Fondo |
+| Blanco | `#FFFFFF` | Tarjetas y superficies |
+
+Criterio: predominio de fondos claros, verde petróleo como identidad principal y verde azulado para las acciones interactivas.
+
 ## Tecnologías
 
 | Capa | Tecnología |
@@ -43,30 +56,6 @@ Los wireframes están hechos en Figma (13 pantallas):
 | Base de datos | MySQL |
 | Entorno local | XAMPP (Apache + MySQL) |
 | Control de versiones | Git y GitHub |
-
-## Estructura del repositorio (propuesta)
-
-```text
-educitas/
-├── index.html          # Home y demás páginas del sitio
-├── css/                # Estilos (un estilo único con variables de color)
-├── js/                 # Lógica del navegador y consumo de la API
-├── img/                # Imágenes
-├── api/                # conexion.php y un archivo por área de la API
-├── sql/
-│   └── esquema.sql     # Script de la base de datos (MySQL)
-├── docs/
-│   └── educitas_planificacion_completa.md
-└── README.md
-```
-
-## Cómo ejecutarlo (cuando exista el código)
-
-1. Instalar [XAMPP](https://www.apachefriends.org/) e iniciar **Apache** y **MySQL**.
-2. Copiar la carpeta del proyecto en `htdocs`.
-3. Abrir phpMyAdmin e importar `sql/esquema.sql`.
-4. Configurar los datos de conexión en `api/conexion.php`.
-5. Abrir `http://localhost/educitas` en el navegador.
 
 ## Base de datos
 
@@ -109,6 +98,8 @@ Puntos clave del diseño:
 - Para ocultar o cerrar registros se usan los campos `activo`, `publicado` y `estado`.
 
 El detalle de campos y la consulta del progreso están en [`docs/educitas_planificacion_completa.md`](docs/educitas_planificacion_completa.md).
+
+
 
 ## API
 

@@ -1,116 +1,159 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lección 5 · El kit de emergencia · EduCitas</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/styles-estudiante.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/config_tailwind.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
 </head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body>
+    <!-- ===== Encabezado ===== -->
+    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
+          </a>
 
-  <!-- ===== Encabezado ===== -->
-   <header class="header">
-  <a class="logo" href="../../inicio.html">EduCitas</a>
-
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="#">Acerca de</a>
-    </nav>
-
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
-
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
-
-      <!-- Título de la lección -->
-      <div class="page-head">
-        <div class="crumb">
-          <a href="../Inicio/cursos.html">Cursos</a> / <a href="../Inicio/curso.html">Prevención de riesgos naturales</a>
+          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
+            <a href="/pages/Inicio/cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
+            <a href="/pages/Inicio/acerca.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Acerca de</a>
+          </nav>
         </div>
-        <h1>Lección 5 · El kit de emergencia</h1>
-        <p class="meta">Módulo 3: Prepararnos para actuar · Lectura de 10 minutos</p>
+
+        <a href="/pages/Inicio/login.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+        </a>
       </div>
+    </header>
 
-      <div class="lesson-layout">
+    <!-- ===== Contenido principal ===== -->
+    <main class="flex-1">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
 
-        <!-- ---------- Barra lateral: contenido del curso ---------- -->
-        <aside class="lesson-sidebar" aria-label="Contenido del curso">
-          <h2>Contenido del curso</h2>
-
-          <div class="lesson-progress">
-            <small>1 de 2 Secciones · 80 %</small>
-            <div class="progress" style="--value: 80%" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
-
-          <section class="lesson-module">
-            <h3>1. Comprender el riesgo</h3>
-            <ul>
-              <li>✓ Amenaza y vulnerabilidad</li>
-              <li>✓ Fenómenos naturales</li>
-            </ul>
-          </section>
-
-          <section class="lesson-module">
-            <h3>2. Reconocer el entorno</h3>
-            <ul>
-              <li>✓ Mapa de amenazas</li>
-              <li>✓ Zonas seguras</li>
-            </ul>
-          </section>
-
-          <p class="legend">
-            <span>✓ Completada</span>
-            <span>○ Pendiente</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <nav aria-label="Ruta de navegación" class="flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant">
+            <a href="/pages/Inicio/cursos.html" class="text-light-secondary hover:text-light-primary transition-colors duration-state-change">Cursos</a>
+            <span aria-hidden="true">/</span>
+            <a href="/pages/Inicio/curso.html" class="text-light-secondary hover:text-light-primary transition-colors duration-state-change">Prevención de riesgos naturales</a>
+          </nav>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary">Lección 5 · El kit de emergencia</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Módulo 3: Prepararnos para actuar · Lectura de 10 minutos
           </p>
-        </aside>
+        </div>
 
-        <!-- ---------- Contenido de la lección ---------- -->
-        <section class="lesson-content">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
-          <!-- Aquí va el visor de PDF o el video -->
-          <div class="viewer" role="img" aria-label="Vista de PDF o video">
-            Vista de PDF /<br>Video
-          </div>
+          <!-- Barra lateral: contenido del curso -->
+          <aside class="lg:col-span-4 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-label="Contenido del curso">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Contenido del curso</h2>
 
-          <div class="download-bar">
-            <span>Lista del kit de emergencia · PDF · 240 KB</span>
-            <a class="btn btn--outline" href="#" download>Descargar PDF</a>
-          </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant tabular-nums">
+                <span>1 de 2 Secciones</span>
+                <span class="text-light-secondary font-label">80 %</span>
+              </div>
+              <div class="educitas-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="educitas-progress-fill w-4/5"></div>
+              </div>
+            </div>
 
-          <!-- Navegación entre lecciones -->
-          <div class="lesson-actions">
-            <a class="btn" href="#">Anterior</a>
-            <a class="btn btn--outline" href="#">Siguiente</a>
-            <button class="btn" type="button">Marcar como completada</button>
-            <a class="btn" href="../Perfil-Estudiante/evaluacion.html">Hacer Evaluación</a>
-          </div>
+            <section class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">1. Comprender el riesgo</h3>
+              <ul class="flex flex-col gap-gutter-xs text-body-sm text-light-on-surface-variant">
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span> Amenaza y vulnerabilidad</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span> Fenómenos naturales</li>
+              </ul>
+            </section>
 
-          <p class="lesson-hint">Continúa con la lección 6 o comprueba lo aprendido en el quiz del módulo.</p>
-        </section>
+            <section class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">2. Reconocer el entorno</h3>
+              <ul class="flex flex-col gap-gutter-xs text-body-sm text-light-on-surface-variant">
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span> Mapa de amenazas</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check</span> Zonas seguras</li>
+              </ul>
+            </section>
 
+            <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center gap-gutter-md text-label-sm text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">check</span> Completada</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-sm text-light-outline" aria-hidden="true">radio_button_unchecked</span> Pendiente</span>
+            </div>
+          </aside>
+
+          <!-- Contenido de la lección -->
+          <section class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md min-h-80 flex flex-col items-center justify-center gap-gutter-sm p-gutter-xl text-center" role="img" aria-label="Vista de PDF o video">
+              <span class="material-symbols-outlined text-display-lg text-light-secondary" aria-hidden="true">picture_as_pdf</span>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Vista de PDF / Video</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Material interactivo de la lección 5</p>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">description</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Lista del kit de emergencia · PDF · 240 KB</span>
+              </div>
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Descargar PDF</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="/pages/Perfil-Estudiante/leccion.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Anterior</span>
+              </a>
+
+              <a href="/pages/Perfil-Estudiante/leccion.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Siguiente</span>
+              </a>
+
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded bg-light-tertiary-container text-light-on-tertiary-container hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Marcar como completada</span>
+              </button>
+
+              <a href="/pages/Perfil-Estudiante/evaluacion.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change sm:ml-auto">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Hacer Evaluación</span>
+              </a>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Continúa con la lección 6 o comprueba lo aprendido en el quiz del módulo.
+            </p>
+          </section>
+
+        </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+    <!-- ===== Pie de página ===== -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
+        <div>
+          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
+          <span>·</span>
+          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
 
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
+  </div>
 
-</body>
 
-</html>
+</body></html>

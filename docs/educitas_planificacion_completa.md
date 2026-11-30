@@ -11,7 +11,7 @@
 | Campo | Contenido |
 |---|---|
 | Nombre | EduCitas |
-| Integrantes | Yanina Pérez, David Barria, Josué Morales y César Flores |
+| Integrantes | Yanina Pérez, David Barria, Josué Morales, César Flores y Cristher Valdés |
 | Objetivo | Ofrecer un sistema de clases virtuales donde los estudiantes se inscriben en cursos, ven su horario de clases y practican con quizzes |
 | Perfiles | Administrador, tutor y estudiante |
 | Curso destacado | "Prevención de riesgos naturales": 5 módulos, 10 lecciones y un quiz por módulo (sección 7) |
@@ -96,6 +96,19 @@ Lo que no tiene pantalla se descartó.
 | 12 | Resultado del quiz | Puntaje sobre 100 %, mensaje, retroalimentación por pregunta, "Intentar de nuevo" y "Volver a la lección" | Curso online |
 | 9 | Crear curso | Nombre, descripción, módulos, subir PDF, crear evaluación, disponibilidad semanal y número de cupos | Curso online |
 | 10 | Gestión de evaluaciones | Lista de quizzes del tutor, crear y editar quiz con sus preguntas y opciones (sin puntaje por pregunta) | Curso online |
+
+### 6.1 Paleta de colores
+
+| Color | Código HEX | Uso |
+|---|---|---|
+| Verde petróleo | `#164E52` | Color principal |
+| Verde azulado | `#27877D` | Botones y enlaces |
+| Verde suave | `#75B9A7` | Acentos y progreso |
+| Arena dorada | `#E9B872` | Destacados |
+| Gris verdoso | `#F3F7F4` | Fondo |
+| Blanco | `#FFFFFF` | Tarjetas y superficies |
+
+Criterio: predominio de fondos claros, verde petróleo como identidad principal y verde azulado para las acciones interactivas.
 
 **Cambios ya aplicados al wireframe**
 - [x] Un solo menú por rol (Inicio, Cursos, Mi perfil, Iniciar sesión), sin "Tutorías" y en español, en todas las pantallas.
@@ -303,14 +316,23 @@ Los responsables se asignan más adelante; esa decisión se aplazó.
 ## 12. Pendientes
 
 **Decisiones**
-1. ⬜ Asignar una de las 4 partes a cada integrante (aplazado).
-2. ⬜ Redactar las preguntas de los quizzes (6 por quiz, con retroalimentación) al empezar a levantar la base de datos; se asignará a un integrante.
+1. ⬜ Asignar las 4 partes entre los 5 integrantes (aplazado); definir cómo se reparte la parte extra, por ejemplo con una parte compartida.
+2. ⬜ Definir el porcentaje mínimo para "Aprobado" al implementar el resultado del quiz (el de la pantalla es representativo).
+3. ⬜ Redactar las preguntas de los quizzes (6 por quiz, con retroalimentación) al empezar a levantar la base de datos; se asignará a un integrante.
+
+**Ajustes a la base de datos, sin tablas nuevas, para que cuadre con el wireframe (a confirmar por el equipo)**
+4. ⬜ `tutorias.idCurso`: sin este campo no se sabe qué sesiones pertenecen al curso en el que se inscribe el estudiante. Además, sin pantalla de reserva ni de cancelar, `asistencias.estado` queda en `reservada`, `asistio` y `no_asistio` (`cancelada` ya no se usa).
+5. ⬜ `tutorias.diaSemana` (1 a 7): la cuadrícula lunes a viernes de Crear curso necesita el día de la semana; hoy `tutorias` solo guarda un rango de fechas y una hora.
+6. ⬜ Registro: "Especialidad" es texto libre y no tiene campo (se eliminó al normalizar). Usar una selección de materias (`tutor_materia`) o agregar el campo. La cédula se pide a todos, pero la base la guarda solo para estudiantes.
+
+**Wireframe**
+- ⬜ Aplicar la paleta de colores (sección 6.1) a todas las pantallas de Figma.
 
 **Revisiones menores del wireframe**
-6. ⬜ Gestión de evaluaciones asigna el quiz a una "Materia"; en la base se asigna a un curso (y opcionalmente a una lección).
-7. ⬜ Detalle de curso: "Nivel introductorio" y la biografía del tutor no tienen campo en la base de datos.
-8. ⬜ Perfil del estudiante: renombrar "Cursos terminados" como "Lecciones completadas" y "Último resultado de cada Curso" como "Último resultado de cada quiz".
-9. ⬜ Perfil del tutor: la sección "Asistencias" está vacía y sin acciones para marcar asistencia.
+7. ⬜ Gestión de evaluaciones asigna el quiz a una "Materia"; en la base se asigna a un curso (y opcionalmente a una lección).
+8. ⬜ Detalle de curso: "Nivel introductorio" y la biografía del tutor no tienen campo en la base de datos.
+9. ⬜ Perfil del estudiante: renombrar "Cursos terminados" como "Lecciones completadas" y "Último resultado de cada Curso" como "Último resultado de cada quiz".
+10. ⬜ Perfil del tutor: la sección "Asistencias" está vacía y sin acciones para marcar asistencia.
 
 ## 13. Entregables de esta etapa
 

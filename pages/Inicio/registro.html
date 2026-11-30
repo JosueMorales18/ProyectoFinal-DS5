@@ -1,76 +1,129 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registro · EduCitas</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/config_tailwind.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
 </head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body>
+    <!-- ===== Encabezado ===== -->
+    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
+          </a>
 
-  <!-- ===== Encabezado ===== -->
-  <header class="header">
-   <a class="logo" href="../../inicio.html">EduCitas</a>
+          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
+            <a href="/pages/Inicio/cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
+            <a href="/pages/Inicio/acerca.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Acerca de</a>
+          </nav>
+        </div>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="#">Acerca de</a>
-    </nav>
-
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
-
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <form class="card-form reg" action="#">
-      <h1>Bienvenido a EduCitas Regístrate.</h1>
-
-      <label for="nombre" style="--mt: 6px">Nombre Completo</label>
-      <input id="nombre" type="text" placeholder="Yanina" required>
-
-      <label for="cedula" style="--mt: 9px">Cédula</label>
-      <input id="cedula" type="text" placeholder="x-xxxx-xxxx" required>
-
-      <span class="label" id="tipo" style="--mt: 9px">Tipo De Usuario</span>
-      <fieldset class="radios" aria-labelledby="tipo">
-        <label><input type="radio" name="tipo" value="estudiante" checked> Estudiante</label>
-        <label><input type="radio" name="tipo" value="tutor"> Tutor</label>
-      </fieldset>
-
-      <label for="esp" style="--mt: 26px">Especialidad (si es tutor)</label>
-      <input id="esp" type="text" placeholder="Describa su especialización">
-
-      <label for="mail" style="--mt: 19px">Correo electrónico</label>
-      <input id="mail" type="email" placeholder="tu@correo.com" required>
-
-      <label for="p1" style="--mt: 14px">Contraseña</label>
-      <input id="p1" type="password" placeholder="Debe contener al menos 8 caracteres" minlength="8" required>
-
-      <label for="p2" style="--mt: 17px">Confirmar Contraseña</label>
-      <input id="p2" type="password" placeholder="Vuelva a escribir la contraseña" minlength="8" required>
-
-      <div class="actions">
-        <button class="btn" type="submit">Registrar</button>
+        <a href="/pages/Inicio/login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+        </a>
       </div>
-    </form>
-  </main>
+    </header>
 
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+    <!-- ===== Contenido principal ===== -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-section">
+      <form class="w-full max-w-lg bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md" action="#">
+        <div class="flex flex-col gap-gutter-xs pb-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Bienvenido a EduCitas. Regístrate.</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Crea tu cuenta de estudiante o tutor en pocos pasos.</p>
+        </div>
 
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nombre completo</span>
+            <input id="nombre" type="text" placeholder="Yanina" required class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+          </label>
 
-</body>
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cédula</span>
+            <input id="cedula" type="text" placeholder="x-xxxx-xxxx" required class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+          </label>
+        </div>
 
-</html>
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="tipo" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tipo de usuario</span>
+          <fieldset class="grid grid-cols-2 gap-gutter-sm" aria-labelledby="tipo">
+            <label class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:border-verde-azulado transition-colors duration-state-change">
+              <input type="radio" name="tipo" value="estudiante" checked class="text-light-secondary focus:ring-verde-azulado">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Estudiante</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:border-verde-azulado transition-colors duration-state-change">
+              <input type="radio" name="tipo" value="tutor" class="text-light-secondary focus:ring-verde-azulado">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tutor</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Especialidad (si es tutor)</span>
+          <input id="esp" type="text" placeholder="Describa su especialización" class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Correo electrónico</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-lg pointer-events-none" aria-hidden="true">mail</span>
+            <input id="mail" type="email" placeholder="tu@correo.com" required class="w-full rounded bg-light-surface-container border border-light-outline-variant pl-10 pr-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+          </div>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Contraseña</span>
+            <input id="p1" type="password" placeholder="Mínimo 8 caracteres" minlength="8" required class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirmar contraseña</span>
+            <input id="p2" type="password" placeholder="Vuelva a escribirla" minlength="8" required class="w-full rounded bg-light-surface-container border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-verde-azulado focus:ring-2 focus:ring-verde-azulado/20 focus:outline-none transition-colors duration-state-change">
+          </label>
+        </div>
+
+        <div class="pt-gutter-xs flex flex-col gap-gutter-sm">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Registrar</span>
+          </button>
+
+          <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+            ¿Ya tienes cuenta? <a href="/pages/Inicio/login.html" class="font-label text-light-secondary hover:text-light-primary">Inicia sesión</a>
+          </p>
+        </div>
+      </form>
+    </main>
+
+    <!-- ===== Pie de página ===== -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
+        <div>
+          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
+          <span>·</span>
+          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

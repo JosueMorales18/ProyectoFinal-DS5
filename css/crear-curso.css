@@ -1,0 +1,76 @@
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 64px repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+
+.schedule-day {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-primario);
+  padding: 6px 0;
+}
+
+.schedule-hour {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  text-align: right;
+  padding-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.schedule-slot:hover {
+  border-color: var(--color-accion);
+}
+
+.schedule-slot input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.schedule-slot span.slot-indicator {
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease-out;
+}
+
+.schedule-slot input:checked + span.slot-indicator {
+  background-color: var(--color-acento);
+  border: 1px solid var(--color-accion-accesible);
+}
+
+.schedule-slot input:checked + span.slot-indicator::after {
+  content: "✓";
+  color: #00201A;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.schedule-slot input:focus-visible + span.slot-indicator {
+  outline: 2px solid var(--color-accion);
+  outline-offset: 2px;
+}

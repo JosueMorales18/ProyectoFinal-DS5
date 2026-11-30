@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acerca de — EduCitas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/config_tailwind.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ===== HEADER ===== -->
+    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/inicio.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado rounded">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EduCitas</span>
+          </a>
+
+          <nav class="flex items-center gap-gutter-lg" aria-label="Navegación principal">
+            <a href="/pages/Inicio/cursos.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">Cursos</a>
+            <a href="/pages/Inicio/acerca.html" class="font-label text-label-lg text-light-primary border-b-2 border-verde-azulado pb-0.5">Acerca de</a>
+          </nav>
+        </div>
+
+        <a href="/pages/Inicio/login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant hover:border-verde-azulado hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-azulado transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">log in / sign up</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-section">
+
+        <!-- ===== HERO ===== -->
+        <section class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+          <span class="inline-flex self-start px-3 py-1 rounded-full bg-light-accent-container text-light-on-accent-container font-label text-label-sm">
+            Acerca de EduCitas
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+            Aprender a tu ritmo,<br>acompañado en cada paso.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            EduCitas nace de una idea sencilla: el aprendizaje virtual funciona mejor cuando el
+            estudiante no está solo. Por eso reunimos en un solo sitio los <strong class="text-light-primary">cursos</strong>,
+            los <strong class="text-light-primary">tutores</strong> y los <strong class="text-light-primary">horarios</strong>, para que puedas estudiar,
+            practicar y resolver tus dudas en el mismo lugar.
+          </p>
+        </section>
+
+        <!-- ===== OBJETIVO ===== -->
+        <section class="flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Nuestro objetivo</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">track_changes</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Misión</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Ofrecer un sistema de clases virtuales donde cualquier estudiante pueda inscribirse
+                en cursos, ver su horario de clases, practicar con quizzes y llevar un seguimiento
+                claro de su progreso, con el acompañamiento de tutores especializados.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Visión</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Ser una plataforma educativa accesible y confiable que integre contenido de calidad,
+                tutorías y evaluación continua, para que aprender sea una experiencia ordenada,
+                motivadora y cercana.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lightbulb</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Valores</h3>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs text-body-md text-light-on-surface-variant">
+                <li><strong class="text-light-primary">Acompañamiento:</strong> el tutor está presente en cada etapa.</li>
+                <li><strong class="text-light-primary">Claridad:</strong> progreso, horarios y resultados visibles.</li>
+                <li><strong class="text-light-primary">Accesibilidad:</strong> un solo sitio, un solo login.</li>
+                <li><strong class="text-light-primary">Responsabilidad:</strong> el historial se conserva.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== QUÉ OFRECEMOS ===== -->
+        <section class="flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">¿Qué ofrecemos?</h2>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container border border-light-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Para estudiantes</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Para tutores</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Para administradores</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Inscripción a cursos con un clic</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Crear cursos con módulos y materiales</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Consultar usuarios, tutores y cursos</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Lecciones en PDF y video</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Definir disponibilidad semanal y cupos</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Tablas de solo lectura</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Quizzes por módulo con retroalimentación</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Gestionar evaluaciones y preguntas</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Sin edición ni borrado</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Horario de clases y progreso</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Ver sesiones y marcar asistencia</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">—</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md">Último resultado de cada quiz</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">—</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== EQUIPO ===== -->
+        <section class="flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Nuestro equipo</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cinco estudiantes, un mismo objetivo: construir una plataforma educativa completa.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md mb-gutter-xs" aria-hidden="true">YP</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Yanina Pérez</h3>
+              <p class="font-label text-label-sm text-light-secondary">Planificación y contenido</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Documentación · Curso de riesgos naturales</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md mb-gutter-xs" aria-hidden="true">DB</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">David Barria</h3>
+              <p class="font-label text-label-sm text-light-secondary">Base de datos y API</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Esquema MySQL · Endpoints PHP</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md mb-gutter-xs" aria-hidden="true">JM</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Josué Morales</h3>
+              <p class="font-label text-label-sm text-light-secondary">Frontend y estilos</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">HTML semántico · CSS · Wireframes</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md mb-gutter-xs" aria-hidden="true">CF</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">César Flores</h3>
+              <p class="font-label text-label-sm text-light-secondary">Lógica en el navegador</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">JavaScript · Consumo de la API</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md mb-gutter-xs" aria-hidden="true">CV</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Cristher Valdés</h3>
+              <p class="font-label text-label-sm text-light-secondary">Integración y pruebas</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Flujo de usuario · Validaciones</p>
+            </article>
+          </div>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant">Los roles se ajustarán según el reparto final de las 4 partes del proyecto.</p>
+        </section>
+
+        <!-- ===== TECNOLOGÍA ===== -->
+        <section class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Nuestra tecnología</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Construido con las herramientas que aprendimos en el curso.</p>
+          </div>
+
+          <ul class="flex flex-wrap gap-gutter-sm">
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">HTML5 semántico</li>
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">CSS externo (Flexbox y Grid)</li>
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">JavaScript (<code class="font-mono text-mono-sm">fetch</code> y JSON)</li>
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">PHP con PDO (API REST)</li>
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">MySQL (13 tablas)</li>
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">XAMPP (Apache + MySQL)</li>
+            <li class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Git y GitHub</li>
+          </ul>
+        </section>
+
+        <!-- ===== CTA FINAL ===== -->
+        <section class="bg-light-primary text-light-on-primary rounded-lg p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">¿Listo para empezar?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container">Explora el catálogo de cursos o inicia sesión para continuar tu aprendizaje.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <a href="/pages/Inicio/cursos.html" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-arena-dorada text-light-on-accent-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              Ver cursos
+            </a>
+            <a href="/pages/Inicio/login.html" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary border border-light-primary-container/30 font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              Iniciar sesión
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
+        <div>
+          <span class="font-title font-bold text-light-primary">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Ayuda</a>
+          <span>·</span>
+          <a href="/pages/Inicio/acerca.html" class="hover:text-light-secondary transition-colors duration-state-change">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

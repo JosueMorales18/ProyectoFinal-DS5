@@ -1,0 +1,67 @@
+/* EduCitas · Fuentes autohospedadas */
+
+/* ---- PT Sans (cuerpo, labels) ---- */
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ptsans-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/ptsans-bold.woff2') format('woff2');
+}
+
+/* ---- PT Serif (display, headlines) ---- */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/ptserif-bold.woff2') format('woff2');
+}
+
+/* ---- Source Code Pro (mono) ---- */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/sourcecode-medium.woff2') format('woff2');
+}
+
+/* ---- Material Symbols Outlined (VARIABLE) ---- */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;           /* rango del eje wght */
+  font-display: block;
+  src: url('../fonts/MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].woff2')
+       format('woff2-variations');
+}
+
+/* Reset de la clase de iconos (ya lo tienes en styles.css) */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
