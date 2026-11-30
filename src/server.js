@@ -15,7 +15,7 @@ app.use("/css", express.static(path.join(__dirname, "../css")));
 app.use("/data", express.static(path.join(__dirname, "../data")));
 // La raíz muestra inicio.html
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "../pages/inicio.html"));
+    res.sendFile(path.join(__dirname, "../pages/home.html"));
 });
 
 app.listen(3000, "0.0.0.0", () => {

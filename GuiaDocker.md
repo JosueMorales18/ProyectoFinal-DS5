@@ -19,38 +19,7 @@ Recomendado: al menos 8 GB de RAM (SQL Server necesita mínimo 2 GB para el cont
 
 ---
 
-## 2. Instalar las herramientas (solo la primera vez)
-
-### Windows
-
-1. **Instalar WSL 2.** Abre PowerShell como administrador y ejecuta:
-   ```powershell
-   wsl --install
-   ```
-   Reinicia el PC cuando lo pida.
-
-2. **Instalar Docker Desktop** desde la página oficial de Docker. Deja marcada la opción **Use WSL 2 instead of Hyper-V**.
-
-3. **Abrir Docker Desktop** y esperar a que aparezca *Engine running*.
-
-4. **Verificar** en una terminal:
-   ```bash
-   docker --version
-   docker compose version
-   git --version
-   ```
-
-5. Si Docker pide virtualización, actívala en la BIOS (Intel VT-x o AMD SVM).
-
-### Mac
-
-Instalar Docker Desktop y Git.
-
-### Linux
-
-Instalar Docker Engine, el plugin de Docker Compose y Git.
-
----
+## 2. busca en store microsoft ubuntu y descargalo con ya ternerlo lo tienes 
 
 ## 3. Clonar el proyecto
 
@@ -74,7 +43,7 @@ cp .env.example .env
 ```
 
 Abre `.env` y cambia la contraseña. Contenido esperado:
-
+# ejemplo
 ```env
 DB_HOST=db
 DB_PORT=1433
@@ -83,14 +52,6 @@ DB_PASSWORD=Cursos2026!Segura
 DB_NAME=plataforma_cursos
 ```
 
-Reglas importantes:
-
-- `DB_HOST` debe ser `db` (el nombre del servicio en `docker-compose.yml`), **no** `localhost`.
-- `DB_NAME` debe ser `plataforma_cursos`.
-- La contraseña necesita mínimo 8 caracteres con mayúscula, minúscula, número y símbolo.
-- Sin comillas, sin espacios alrededor del `=`, y evita el símbolo `$`.
-
----
 
 ## 5. Levantar el proyecto
 
@@ -123,7 +84,7 @@ Debes ver:
 Abre en el navegador:
 
 - **Página principal:** http://localhost:3000
-- **Prueba de conexión a la base** (si la ruta está activa): http://localhost:3000/api/prueba
+- **Prueba de conexión a la base** (si la ruta está activa): #no implementado solo ejemplo http://localhost:3000/api/prueba  
 
 Para confirmar que los datos se cargaron:
 
@@ -166,46 +127,6 @@ Siempre desde la carpeta del proyecto (donde está `docker-compose.yml`).
 
 ---
 
-## 9. Estructura del proyecto
-
-```
-ProyectoFinal-DSV/
-├── BD/
-│   └── scripts/
-│       ├── base_de_datos.sql   # estructura (9 tablas)
-│       └── datos.sql           # datos de prueba
-├── pages/                      # páginas HTML (inicio.html y demás)
-├── css/
-├── js/
-├── data/
-├── src/
-│   ├── server.js               # servidor Express
-│   └── db.js                   # conexión a SQL Server
-├── .env                        # NO se sube a Git
-├── .env.example                # plantilla del .env
-├── Dockerfile
-├── docker-compose.yml
-└── package.json
-```
-
----
-
-## 10. Solución de problemas
-
-| Problema | Causa y solución |
-|---|---|
-| `Login failed for user 'sa'` / contenedor `unhealthy` | La contraseña del `.env` no coincide con la guardada en el volumen. Ejecuta `docker compose down -v` y `docker compose up -d` |
-| `db-init ... exit 1` | Revisa `docker compose logs db-init`. Busca la línea `Msg ...` con su número de línea |
-| `Invalid filename` en `db-init` | El nombre o la ruta del `.sql` no coincide. En Windows, activa *Mostrar extensiones de nombre de archivo* y confirma que el archivo se llama `base_de_datos.sql` |
-| `Cannot find package '...'` | Falta instalar dependencias en el contenedor: `docker compose up -d --build --renew-anon-volumes` |
-| `ERR_EMPTY_RESPONSE` en el navegador | El backend está caído o reiniciándose. Mira `docker logs --since 2m servidor_node` |
-| Cambié el código y no se refleja | En Windows, `--watch` a veces no detecta cambios: `docker restart servidor_node` |
-| Puerto 3000 o 1433 ocupado | Cierra el programa que lo usa, o cambia el mapeo de puertos en `docker-compose.yml` |
-| `dependency failed to start: ... no healthcheck configured` | Es un contenedor viejo: `docker compose down` y `docker compose up -d` |
-| Docker no inicia (virtualización) | Activa VT-x / SVM en la BIOS |
-| Tildes o ñ se ven mal en la base | Guarda los `.sql` en UTF-8 |
-
----
 
 ## 11. Conectarse a la base con una herramienta gráfica
 
@@ -221,10 +142,3 @@ Con Azure Data Studio, SSMS o DBeaver:
 
 ---
 
-## 12. Buenas prácticas para el equipo
-
-- Nunca subir `.env` a Git. Debe estar en `.gitignore` junto con `node_modules/`.
-- Subir siempre `package.json` y `package-lock.json`.
-- Avisar al equipo cuando se agregue una dependencia o se cambie un script `.sql`.
-- Guardar siempre los archivos (`Ctrl + S`) antes de reiniciar el contenedor.
-- Las contraseñas de los datos de prueba están en texto simple. Cuando se implemente el login, deben guardarse con `bcrypt`.
