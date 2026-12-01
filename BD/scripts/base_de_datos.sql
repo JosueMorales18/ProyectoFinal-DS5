@@ -64,15 +64,15 @@ CREATE TABLE dbo.curso (
 );
 GO
 
-IF OBJECT_ID('dbo.asistencias', 'U') IS NULL
-CREATE TABLE dbo.asistencias (
-  idCurso   INT NOT NULL,
-  idUsuario INT NOT NULL,
-  fecha     DATE NOT NULL,
-  total     INT NOT NULL DEFAULT 0,
-  PRIMARY KEY (idCurso, idUsuario, fecha),
-  FOREIGN KEY (idCurso)   REFERENCES dbo.curso(idCurso)        ON DELETE CASCADE,
-  FOREIGN KEY (idUsuario) REFERENCES dbo.estudiante(idUsuario) ON DELETE CASCADE
+IF OBJECT_ID('dbo.progreso', 'U') IS NULL
+CREATE TABLE dbo.progreso (
+    idUsuario INT NOT NULL,
+    idCurso INT NOT NULL,
+    leccion INT NOT NULL DEFAULT 1,
+    fechaActualizacion DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT PK_progreso PRIMARY KEY (idUsuario, idCurso),
+    CONSTRAINT FK_progreso_estudiante FOREIGN KEY (idUsuario) REFERENCES dbo.estudiante(idUsuario),
+    CONSTRAINT FK_progreso_curso FOREIGN KEY (idCurso) REFERENCES dbo.curso(idCurso)
 );
 GO
 

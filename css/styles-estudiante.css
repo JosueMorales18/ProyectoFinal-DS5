@@ -103,6 +103,9 @@
   margin: 0;
   font-size: 14px;
 }
+.perfil-cabecera { display: flex; align-items: center; gap: 16px; }
+.foto-perfil { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.foto-perfil[hidden] { display: none; }
 
 /* ---------- Terminados y resultados ---------- */
 .profile-columns {

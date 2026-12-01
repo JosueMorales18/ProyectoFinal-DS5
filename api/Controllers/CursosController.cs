@@ -28,7 +28,7 @@ public class CursosController : ControllerBase
 
         return Ok(cursos);
     }
-    [HttpGet("{id:int}")]
+[HttpGet("{id:int}")]
 public async Task<IActionResult> Detalle(int id)
 {
     var curso = await (
@@ -48,8 +48,15 @@ public async Task<IActionResult> Detalle(int id)
             categoria = p.Especialidad
         }).FirstOrDefaultAsync();
 
-    return curso == null
-        ? NotFound(new { mensaje = "Curso no encontrado" })
-        : Ok(curso);
+    if (curso == null)
+        return NotFound(new { mensaje = "Curso no encontrado" });
+
+    var quizzes = await _db.Quizzes
+        .Where(q => q.IdCurso == id)
+        .OrderBy(q => q.Id)
+        .Select(q => new { id = q.Id, nombre = q.Nombre, descripcion = q.Descripcion })
+        .ToListAsync();
+
+    return Ok(new { curso, quizzes });
 }
 }
