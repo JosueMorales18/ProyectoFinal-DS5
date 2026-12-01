@@ -673,6 +673,27 @@ input::placeholder {
 /* ==========================================================
    Secciones y tablas compartidas (tutor y administrador)
    ========================================================== */
+.ph {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;   /* proporción del cuadro; cámbiala si quieres otra */
+  overflow: hidden;        /* lo que se pase del cuadro se recorta */
+  border-radius: 12px;     /* ajusta o quita según tu diseño */
+  display: flex;
+  align-items: center;     /* centra la letra de respaldo */
+  justify-content: center;
+}
+
+.ph img {
+  position: absolute;
+  inset: 0;                /* ocupa todo el cuadro */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* llena el cuadro recortando lo sobrante */
+  object-position: center;
+  display: block;
+}
+.auth[hidden] { display: none; }
 .section-title {
   margin: 0;
   color: var(--navy);

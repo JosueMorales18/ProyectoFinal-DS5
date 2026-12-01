@@ -82,57 +82,158 @@ BEGIN
   (1, 6, N'Matemática',
    N'Curso introductorio al cálculo diferencial e integral. Se estudia el concepto de límite y cómo a partir de él se definen la derivada y la integral.' + NCHAR(10) + NCHAR(10) +
    N'Se resuelven problemas de variación, optimización y cálculo de áreas, con ejercicios guiados paso a paso.',
-   '2026-01-12', '2026-03-13', 20, N'7', NULL, N'Integrales y derivadas',
+   '2026-01-12', '2026-03-13', 20,
+   N'## 1. Límites
+1. Concepto de límite
+2. Propiedades y cálculo de límites
+## 2. Derivadas
+3. Definición de derivada
+4. Reglas de derivación
+5. Problemas de variación y optimización
+## 3. Integrales
+6. La integral definida
+7. Cálculo de áreas',
+   NULL, N'Integrales y derivadas',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (2, 6, N'Matemática',
    N'Introducción al álgebra lineal: vectores, matrices y sistemas de ecuaciones. Se trabaja con operaciones básicas y sus propiedades.' + NCHAR(10) + NCHAR(10) +
    N'El curso incluye el cálculo de determinantes y la resolución de sistemas mediante eliminación gaussiana.',
-   '2026-03-16', '2026-05-15', 20, N'3', NULL, N'Matrices y sistemas de ecuaciones',
+   '2026-03-16', '2026-05-15', 20,
+   N'## 1. Vectores y matrices
+1. Vectores y operaciones básicas
+2. Matrices y sus propiedades
+## 2. Determinantes
+3. Cálculo de determinantes
+## 3. Sistemas de ecuaciones
+4. Sistemas de ecuaciones lineales
+5. Eliminación gaussiana',
+   NULL, N'Matrices y sistemas de ecuaciones',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (3, 7, N'Matemática',
    N'Estudio de las figuras geométricas, sus áreas, volúmenes y propiedades. Se repasan los teoremas fundamentales de la geometría plana.' + NCHAR(10) + NCHAR(10) +
    N'Se introduce la trigonometría: razones trigonométricas, círculo unitario y resolución de triángulos.',
-   '2026-02-02', '2026-04-03', 20, N'9', NULL, N'Geometría y trigonometría',
+   '2026-02-02', '2026-04-03', 20,
+   N'## 1. Figuras geométricas
+1. Propiedades de las figuras planas
+2. Áreas y volúmenes
+3. Teoremas fundamentales
+## 2. Trigonometría
+4. Razones trigonométricas
+5. El círculo unitario
+6. Resolución de triángulos',
+   NULL, N'Geometría y trigonometría',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (4, 7, N'Matemática',
    N'Fundamentos de probabilidad: espacios muestrales, eventos y reglas de conteo. Se analizan situaciones de azar con ejemplos cotidianos.' + NCHAR(10) + NCHAR(10) +
    N'También se trabaja la estadística descriptiva: medidas de tendencia central, dispersión y representación de datos.',
-   '2026-04-06', '2026-06-05', 20, N'1', NULL, N'Probabilidad y estadística',
+   '2026-04-06', '2026-06-05', 20,
+   N'## 1. Probabilidad
+1. Espacios muestrales y eventos
+2. Reglas de conteo
+3. Situaciones de azar
+## 2. Estadística descriptiva
+4. Medidas de tendencia central
+5. Medidas de dispersión
+6. Representación de datos',
+   NULL, N'Probabilidad y estadística',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (5, 8, N'Historia',
    N'Recorrido por los principales acontecimientos de la historia de Panamá, desde los pueblos originarios hasta la época republicana.' + NCHAR(10) + NCHAR(10) +
    N'Se pone especial énfasis en la construcción del Canal y su impacto económico, político y social en el país.',
-   '2026-01-19', '2026-03-20', 20, N'5', NULL, N'Historia de Panamá y el Canal',
+   '2026-01-19', '2026-03-20', 20,
+   N'## 1. Los pueblos originarios
+1. Panamá antes de la llegada de los españoles
+2. Sociedades y cacicazgos
+## 2. La época colonial
+3. La conquista y la ruta de tránsito
+4. Panamá en el imperio español
+## 3. El Canal y la república
+5. La separación de 1903
+6. La construcción del Canal
+7. Impacto económico, político y social',
+   NULL, N'Historia de Panamá y el Canal',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (6, 8, N'Historia',
    N'Estudio de las primeras grandes civilizaciones: Mesopotamia, Egipto, Grecia y Roma. Se analizan su organización social y política.' + NCHAR(10) + NCHAR(10) +
    N'Se revisan sus aportes culturales, científicos y artísticos, y su influencia en el mundo moderno.',
-   '2026-03-23', '2026-05-22', 20, N'10', NULL, N'Civilizaciones antiguas',
+   '2026-03-23', '2026-05-22', 20,
+   N'## 1. Mesopotamia y Egipto
+1. Mesopotamia: las primeras ciudades
+2. El Egipto de los faraones
+## 2. Grecia y Roma
+3. Grecia y su organización política
+4. Roma: de república a imperio
+## 3. Legado cultural
+5. Aportes científicos y artísticos
+6. Influencia en el mundo moderno',
+   NULL, N'Civilizaciones antiguas',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (7, 9, N'Prevención de riesgos naturales',
    N'Curso sobre el origen y las consecuencias de los sismos. Se explican las zonas de mayor riesgo y cómo identificar vulnerabilidades en el hogar.' + NCHAR(10) + NCHAR(10) +
    N'Se enseña a elaborar planes familiares de evacuación, rutas seguras y kits de emergencia.',
-   '2026-02-09', '2026-04-10', 20, N'2', NULL, N'Sismos y planes de evacuación',
+   '2026-02-09', '2026-04-10', 20,
+   N'## 1. Entender los sismos
+1. Origen de los sismos
+2. Consecuencias y zonas de mayor riesgo
+## 2. Preparación
+3. Vulnerabilidades en el hogar
+4. Plan familiar de evacuación
+5. Rutas seguras y kit de emergencia',
+   NULL, N'Sismos y planes de evacuación',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (8, 9, N'Prevención de riesgos naturales',
    N'Análisis de las causas de las inundaciones y los deslizamientos de tierra, y de los factores que aumentan el riesgo en comunidades.' + NCHAR(10) + NCHAR(10) +
    N'Se presentan medidas de prevención, sistemas de alerta temprana y acciones a seguir durante y después del evento.',
-   '2026-04-13', '2026-06-12', 20, N'8', NULL, N'Inundaciones y deslizamientos',
+   '2026-04-13', '2026-06-12', 20,
+   N'## 1. Causas y factores de riesgo
+1. Causas de las inundaciones
+2. Deslizamientos de tierra
+3. Factores de riesgo en comunidades
+## 2. Prevención y respuesta
+4. Medidas de prevención
+5. Sistemas de alerta temprana
+6. Qué hacer durante y después del evento',
+   NULL, N'Inundaciones y deslizamientos',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (9, 10, N'Prevención de riesgos naturales',
    N'Estudio de cómo se originan y propagan los incendios forestales, y del papel de la actividad humana y del clima en su aparición.' + NCHAR(10) + NCHAR(10) +
    N'Se aprenden prácticas seguras en áreas naturales, control de quemas y protocolos de reporte y evacuación.',
-   '2026-03-02', '2026-05-01', 20, N'4', NULL, N'Incendios forestales y prevención',
+   '2026-03-02', '2026-05-01', 20,
+   N'## 1. Origen y propagación
+1. Cómo se originan los incendios forestales
+2. Actividad humana y clima
+## 2. Prevención y control
+3. Prácticas seguras en áreas naturales
+4. Control de quemas
+5. Protocolos de reporte y evacuación',
+   NULL, N'Incendios forestales y prevención',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
+
   (10, 10, N'Prevención de riesgos naturales',
    N'Formación básica para actuar ante emergencias: evaluación de la escena, llamada de ayuda y atención inicial a heridos.' + NCHAR(10) + NCHAR(10) +
    N'Se practican técnicas de primeros auxilios como control de hemorragias, inmovilización y reanimación básica.',
-   '2026-05-04', '2026-07-03', 20, N'6', NULL, N'Primeros auxilios y respuesta a emergencias',
+   '2026-05-04', '2026-07-03', 20,
+   N'## 1. Actuar ante una emergencia
+1. Evaluación de la escena
+2. Llamada de ayuda
+3. Atención inicial a heridos
+## 2. Técnicas básicas
+4. Control de hemorragias
+5. Inmovilización
+6. Reanimación básica',
+   NULL, N'Primeros auxilios y respuesta a emergencias',
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing');
   SET IDENTITY_INSERT dbo.curso OFF;
 END
 GO
-
 -- ---------------------------------------------------------------------
 -- preguntas (10): tipo parcial, 1 por curso, 10 puntos cada una
 -- ---------------------------------------------------------------------

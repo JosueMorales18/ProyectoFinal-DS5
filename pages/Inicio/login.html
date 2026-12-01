@@ -26,26 +26,29 @@
   </header>
 
   <!-- ===== Contenido principal ===== -->
-  <main>
-    <form class="card-form" action="#">
-      <h1>Bienvenido a EduCitas</h1>
-      <p class="lead">Ingresa para continuar con tu aprendizaje.</p>
+ <main>
+  <form id="formLogin" class="card-form">
+    <h1>Bienvenido a EduCitas</h1>
+    <p class="lead">Ingresa para continuar con tu aprendizaje.</p>
 
-      <label for="email" style="--mt: 43px">Correo electrónico</label>
-      <input id="email" type="email" placeholder="tu@correo.com" required>
+    <label for="email" style="--mt: 43px">Correo electrónico</label>
+    <input id="email" type="email" placeholder="tu@correo.com" required>
 
-      <label for="pass" style="--mt: 31px">Contraseña</label>
-      <input id="pass" type="password" placeholder="••••••••" required>
+    <label for="password" style="--mt: 31px">Contraseña</label>
+    <input id="password" type="password" placeholder="••••••••" required>
 
-      <div class="actions">
-        <button class="btn" type="submit">Ingresar</button>
-        <a class="btn" href="registro.html">Registro</a>
-      </div>
+    <p id="mensajeError" class="hint" style="color:#c0392b; display:none"></p>
 
-      <p class="hint">Usa el correo asociado a tu cuenta de estudiante o tutor.</p>
-    </form>
-  </main>
+    <div class="actions">
+      <button class="btn" type="submit">Ingresar</button>
+      <a class="btn" href="registro.html">Registro</a>
+    </div>
 
+    <p class="hint">Usa el correo asociado a tu cuenta de estudiante o tutor.</p>
+  </form>
+</main>
+
+<script src="/js/auth.js"></script>
   <!-- ===== Pie de página ===== -->
   <footer class="footer">
     <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>

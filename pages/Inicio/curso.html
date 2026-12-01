@@ -13,98 +13,58 @@
 
 <body>
 
-  <!-- ===== Encabezado ===== -->
+ <!-- ===== Encabezado ===== -->
   <header class="header">
-    <a class="logo" href="../home.html">EduCitas</a>
+  <a class="logo" href="../home.html">EduCitas</a>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
 
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
-      <div class="crumb">
-        <a href="#">Inicio</a> / <a href="cursos.html">Cursos</a> / Ciencias naturales
-      </div>
-      <h1>Prevención de riesgos naturales</h1>
-      <p class="meta">Ciencias naturales · 5 módulos · 10 lecciones · Nivel introductorio</p>
-
-      <!-- Descripción y botón de inscripción -->
-      <div class="detail">
-        <div>
-          <h2>Acerca del curso</h2>
-          <p class="about">
-            Identifica amenazas naturales, evalúa riesgos en tu entorno y prepara un plan de prevención
-            para tu familia y comunidad. Aprenderás con ejemplos, infografías y quizzes breves al
-            finalizar cada módulo.
-          </p>
-
-          <div class="tutor">
-            <h3>Tu tutora: Ana Torres</h3>
-            <p class="tdesc">Especialista en ciencias naturales y educación ambiental.</p>
-          </div>
-        </div>
-
-        <aside>
-          <div class="ph">X</div>
-          <a class="btn" href="../Inicio/login.html">Inscribirme</a>
-        </aside>
-      </div>
-
-      <!-- Módulos -->
-      <h2 class="content-title">Contenido del curso</h2>
-
-      <section class="module">
-        <h3>1. Comprender el riesgo</h3>
-        <ul>
-          <li>✓ Amenaza, vulnerabilidad y riesgo</li>
-          <li>✓ Tipos de fenómenos naturales</li>
-        </ul>
-        <small>2 lecciones · Quiz del módulo</small>
-      </section>
-
-      <section class="module">
-        <h3>2. Reconocer el entorno</h3>
-        <ul>
-          <li>✓ Mapa de amenazas de tu comunidad</li>
-          <li>✓ Zonas seguras y rutas de evacuación</li>
-        </ul>
-        <small>2 lecciones · Quiz del módulo</small>
-      </section>
-
-      <section class="module">
-        <h3>3. Prepararnos para actuar</h3>
-        <ul>
-          <li>5. El kit de emergencia</li>
-          <li>6. Plan familiar de prevención</li>
-        </ul>
-        <small>2 lecciones · Quiz del módulo</small>
-      </section>
-
-      <section class="module">
-        <h3>4. Responder con seguridad</h3>
-        <ul>
-          <li>7. Qué hacer durante una emergencia</li>
-          <li>8. Comunicación y primeros cuidados</li>
-        </ul>
-        <small>2 lecciones · Quiz del módulo</small>
-      </section>
-
-      <section class="module">
-        <h3>5. Construir resiliencia</h3>
-        <ul>
-          <li>9. Recuperación y apoyo comunitario</li>
-          <li>10. Tu plan de prevención final</li>
-        </ul>
-        <small>2 lecciones · Quiz del módulo</small>
-      </section>
+ <main>
+  <div class="container">
+    <div class="crumb">
+      <a href="/">Inicio</a> / <a href="/Inicio/cursos.html">Cursos</a> / <span id="crumbCat"></span>
     </div>
-  </main>
+    <h1 id="titulo">Cargando…</h1>
+    <p class="meta" id="meta"></p>
+
+    <div class="detail">
+      <div>
+        <h2>Acerca del curso</h2>
+        <p class="about" id="about"></p>
+
+        <div class="tutor">
+          <h3 id="tutorNombre"></h3>
+          <p class="tdesc" id="tutorDesc"></p>
+        </div>
+      </div>
+
+      <aside>
+        <div class="ph" id="ph"></div>
+        <a class="btn" id="btnInscribir" href="/Inicio/login.html">Inscribirme</a>
+      </aside>
+    </div>
+
+    <h2 class="content-title">Contenido del curso</h2>
+    <div id="modulos"></div>
+    <div id="quizzes"></div>
+    <div class="empty" id="error" hidden>
+      <h3></h3>
+      <p><a href="/Inicio/cursos.html">Volver a los cursos</a></p>
+    </div>
+  </div>
+</main>
+
+<script src="/js/auth.js"></script>
+<script src="/js/detalle-curso.js"></script>
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">

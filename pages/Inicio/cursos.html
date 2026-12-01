@@ -15,15 +15,18 @@
 
   <!-- ===== Encabezado ===== -->
   <header class="header">
-    <a class="logo" href="../home.html">EduCitas</a>
+  <a class="logo" href="../home.html">EduCitas</a>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
 
   <!-- ===== Contenido principal ===== -->
   <main>
@@ -33,75 +36,23 @@
       <p class="lead">Explora cursos y aprende con el acompañamiento de nuestros tutores.</p>
 
       <!-- Filtros -->
-      <div class="filters">
-        <label for="materia">Buscar curso</label>
+     <div class="filters">
+            <label for="materia">Buscar curso</label>
+            <div class="row">
+              <select id="materia">
+                <option value="">Seleccionar materia</option>
+              </select>
+              <input id="q" type="text" placeholder="Escribe el nombre de un curso" aria-label="Nombre del curso">
+              <span class="count" id="count">Cargando…</span>
+            </div>
+          </div>
 
-        <div class="row">
-          <select id="materia">
-            <option value="">Seleccionar materia</option>
-            <option>Ciencias naturales</option>
-            <option>Matemáticas</option>
-            <option>Lengua</option>
-            <option>Historia</option>
-          </select>
+          <div class="grid" id="grid"></div>
 
-          <input id="q" type="text" placeholder="Escribe el nombre de un curso" aria-label="Nombre del curso">
-
-          <span class="count" id="count">6 cursos</span>
-        </div>
-      </div>
-
-      <!-- Tarjetas de cursos -->
-      <div class="grid" id="grid">
-        <a class="course" href="../Inicio/curso.html" data-m="Ciencias naturales">
-          <div class="ph">X</div>
-          <h3>Prevención de riesgos naturales</h3>
-          <p>Tutor: Ana Torres</p>
-          <p class="meta">Ciencias naturales · 5 módulos</p>
-        </a>
-
-        <a class="course" href="../Inicio/curso.html" data-m="Matemáticas">
-          <div class="ph">X</div>
-          <h3>Álgebra desde cero</h3>
-          <p>Tutor: Luis Mendoza</p>
-          <p class="meta">Matemáticas · 5 módulos</p>
-        </a>
-
-        <a class="course" href="../Inicio/curso.html" data-m="Lengua">
-          <div class="ph">X</div>
-          <h3>Lectura y escritura académica</h3>
-          <p>Tutor: Marta Ruiz</p>
-          <p class="meta">Lengua · 5 módulos</p>
-        </a>
-
-        <a class="course" href="../Inicio/curso.html" data-m="Ciencias naturales">
-          <div class="ph">X</div>
-          <h3>Ecosistemas y biodiversidad</h3>
-          <p>Tutor: Ana Torres</p>
-          <p class="meta">Ciencias naturales · 5 módulos</p>
-        </a>
-
-        <a class="course" href="../Inicio/curso.html" data-m="Matemáticas">
-          <div class="ph">X</div>
-          <h3>Geometría en la vida diaria</h3>
-          <p>Tutor: Luis Mendoza</p>
-          <p class="meta">Matemáticas · 5 módulos</p>
-        </a>
-
-        <a class="course" href="../Inicio/curso.html" data-m="Historia">
-          <div class="ph">X</div>
-          <h3>Historia de América Latina</h3>
-          <p>Tutor: Diego Silva</p>
-          <p class="meta">Historia · 5 módulos</p>
-        </a>
-      </div>
-
-      <!-- Estado vacío (se muestra solo si el filtro no encuentra cursos) -->
-      <div class="empty" id="empty" hidden>
-        <h3>Sin resultados</h3>
-        <p>Prueba otra materia o limpia los filtros para ver todos los cursos.</p>
-      </div>
-    </div>
+          <div class="empty" id="empty" hidden>
+            <h3>Sin resultados</h3>
+            <p>Prueba otra materia o limpia los filtros para ver todos los cursos.</p>
+          </div>
   </main>
 
   <!-- ===== Pie de página ===== -->
@@ -115,34 +66,9 @@
     </div>
   </footer>
 
-  <script>
-    const materia = document.getElementById('materia');
-    const buscador = document.getElementById('q');
-    const tarjetas = document.querySelectorAll('.course');
-
-    // Muestra solo los cursos que coinciden con la materia y el texto escrito
-    function filtrar() {
-      const texto = buscador.value.trim().toLowerCase();
-      let visibles = 0;
-
-      tarjetas.forEach(function (tarjeta) {
-        const titulo = tarjeta.querySelector('h3').textContent.toLowerCase();
-        const coincideMateria = !materia.value || tarjeta.dataset.m === materia.value;
-        const coincideTexto = titulo.includes(texto);
-        const mostrar = coincideMateria && coincideTexto;
-
-        tarjeta.hidden = !mostrar;
-        if (mostrar) visibles++;
-      });
-
-      document.getElementById('count').textContent = visibles + (visibles === 1 ? ' curso' : ' cursos');
-      document.getElementById('empty').hidden = visibles > 0;
-    }
-
-    materia.addEventListener('change', filtrar);
-    buscador.addEventListener('input', filtrar);
-  </script>
+ 
 
 </body>
-
+<script src="/js/auth.js"></script>
+<script src="/js/cursos.js"></script>
 </html>

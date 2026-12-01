@@ -15,92 +15,79 @@
 <body>
 
   <!-- ===== Encabezado ===== -->
-  <header class="header">
-<a class="logo" href="../home.html">EduCitas</a>
+ <header class="header">
+  <a class="logo" href="../home.html">EduCitas</a>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
+
 
   <!-- ===== Contenido principal ===== -->
   <main>
-    <div class="container">
-      <div class="crumb">Mi perfil / Tutor</div>
-      <h1>Panel de Ana Torres</h1>
-      <p class="meta">ana.torres@educitas.com · Ciencias naturales</p>
+  <div class="container">
+    <div class="crumb">Mi perfil / Tutor</div>
+    <h1 id="nombreTutor">Panel del tutor</h1>
+    <p class="meta" id="metaTutor">Cargando…</p>
 
-      <!-- Mis cursos -->
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Mis cursos</h2>
-          <a class="btn" href="../Perfil-tutor/crear-curso.html">Crear curso</a>
-        </div>
+    <!-- Mis cursos -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Mis cursos</h2>
+        <a class="btn" href="/Perfil-Tutor/crear-curso.html">Crear curso</a>
+      </div>
 
-        <div class="table-scroll">
-          <table class="data-table tall">
-            <colgroup>
-              <col style="width: 870px">
-              <col>
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Curso</th>
-                <th>Estudiantes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Prevención de riesgos naturales</td>
-                <td>24</td>
-              </tr>
-              <tr>
-                <td>Ecosistemas y biodiversidad</td>
-                <td>0</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <div class="table-scroll">
+        <table class="data-table tall">
+          <colgroup>
+            <col style="width: 870px">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Curso</th>
+              <th>Estudiantes</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyCursos">
+            <tr><td colspan="2">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <!-- Mis sesiones -->
-      <section class="section" style="margin-top: 24px">
-        <h2 class="section-title">Mis sesiones</h2>
+    <!-- Mis sesiones -->
+    <section class="section" style="margin-top: 24px">
+      <h2 class="section-title">Mis sesiones</h2>
 
-        <div class="table-scroll">
-          <table class="data-table">
-            <colgroup>
-              <col style="width: 380px">
-              <col style="width: 316px">
-              <col>
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Día</th>
-                <th>Hora</th>
-                <th>Curso</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Lunes 30 nov.</td>
-                <td>16:00–17:00</td>
-                <td>Prevención de riesgos naturales</td>
-              </tr>
-              <tr>
-                <td>Miércoles 2 dic.</td>
-                <td>10:00–11:00</td>
-                <td>Ecosistemas y biodiversidad</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  </main>
+      <div class="table-scroll">
+        <table class="data-table">
+          <colgroup>
+            <col style="width: 380px">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Curso</th>
+            </tr>
+          </thead>
+          <tbody id="tbodySesiones">
+            <tr><td colspan="2">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">
@@ -114,5 +101,6 @@
   </footer>
 
 </body>
-
+<script src="/js/auth.js"></script>
+  <script src="/js/perfil-tutor.js"></script>
 </html>
