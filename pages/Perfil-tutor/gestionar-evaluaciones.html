@@ -1,263 +1,247 @@
 <!DOCTYPE html>
 <html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de evaluaciones · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-tutor.css">
+  </head>
+  <body>
+    <!-- ===== Encabezado ===== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../pages/home.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../../pages/Inicio/cursos.html">Cursos</a>
+            <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+          </nav>
+        </div>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestión de evaluaciones · EduCitas</title>
+        <a class="auth" href="../../pages/Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
+        </a>
+      </div>
+    </header>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/styles-tutor.css">
-</head>
+    <!-- ===== Contenido principal ===== -->
+    <main>
+      <div class="container">
+        <div class="page-head">
+          <div class="crumb"><a href="../../pages/Perfil-tutor/perfil-tutor.html">Panel de tutor</a> / <span>Evaluaciones</span></div>
+          <h1>Gestión de evaluaciones</h1>
+        </div>
 
-<body>
+        <div class="quiz-page">
 
-  <!-- Iconos reutilizables: se usan con <use href="#nombre"> -->
-  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
-    <symbol id="help" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5M12 17h.01" />
-    </symbol>
-    <symbol id="edit" viewBox="0 0 24 24">
-      <path d="M4 20l4-1 11-11-3-3L5 16z" />
-    </symbol>
-    <symbol id="trash" viewBox="0 0 24 24">
-      <path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-    </symbol>
-    <symbol id="plus" viewBox="0 0 24 24">
-      <path d="M12 5v14M5 12h14" />
-    </symbol>
-    <symbol id="chevron" viewBox="0 0 24 24">
-      <path d="M6 9l6 6 6-6" />
-    </symbol>
-  </svg>
+          <!-- Lista de quizzes -->
+          <section class="panel" aria-labelledby="titulo-lista">
+            <span class="badge badge--accent">Contenido evaluativo</span>
+            <h2 id="titulo-lista">Mis quizzes</h2>
+            <p class="meta">Administra y revisa los cuestionarios de tus materias.</p>
 
-  <!-- ===== Encabezado ===== -->
-  <header class="header">
-   <a class="logo" href="../home.html">EduCitas</a>
-
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
-
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
-      <h1>Gestión de evaluaciones</h1>
-
-      <div class="quiz-page">
-
-        <!-- ---------- Lista de quizzes ---------- -->
-        <section class="quiz-list-panel" aria-labelledby="titulo-lista">
-          <p class="eyebrow">Contenido evaluativo</p>
-          <h2 id="titulo-lista">Mis quizzes</h2>
-          <p class="meta" style="font-size:12px;margin:0">Administra y revisa los cuestionarios de tus materias.</p>
-
-          <div class="quiz-toolbar">
-            <span>
-              <svg class="icon"><use href="#help" /></svg>
-              H
-            </span>
-            <a class="btn btn--auto" href="#">
-              <svg class="icon"><use href="#plus" /></svg>
-              Crear quiz
-            </a>
-          </div>
-
-          <ul class="quiz-list">
-            <li class="quiz-item">
-              <div class="thumb"></div>
-              <div class="info">
-                <h3>Prevención de riesgos naturales</h3>
-                <p>Materia: Prevención de riesgos naturales<br>5 preguntas · Creado: 25/11/2025</p>
-              </div>
-              <div class="actions">
-                <button class="icon-btn" type="button" aria-label="Editar quiz">
-                  <svg class="icon"><use href="#edit" /></svg>
-                </button>
-                <button class="icon-btn" type="button" aria-label="Eliminar quiz">
-                  <svg class="icon"><use href="#trash" /></svg>
-                </button>
-              </div>
-            </li>
-
-            <li class="quiz-item">
-              <div class="thumb"></div>
-              <div class="info">
-                <h3>Seguridad en el hogar</h3>
-                <p>Materia: Prevención de riesgos naturales<br>4 preguntas · Creado: 20/11/2025</p>
-              </div>
-              <div class="actions">
-                <button class="icon-btn" type="button" aria-label="Editar quiz">
-                  <svg class="icon"><use href="#edit" /></svg>
-                </button>
-                <button class="icon-btn" type="button" aria-label="Eliminar quiz">
-                  <svg class="icon"><use href="#trash" /></svg>
-                </button>
-              </div>
-            </li>
-
-            <!-- Quiz seleccionado (el que se está editando) -->
-            <li class="quiz-item is-selected" aria-current="true">
-              <div class="thumb"></div>
-              <div class="info">
-                <h3>Primeros auxilios</h3>
-                <p>Materia: Prevención de riesgos naturales<br>2 preguntas · Creado: 15/11/2025</p>
-              </div>
-              <div class="actions">
-                <button class="icon-btn" type="button" aria-label="Editar quiz">
-                  <svg class="icon"><use href="#edit" /></svg>
-                </button>
-                <button class="icon-btn" type="button" aria-label="Eliminar quiz">
-                  <svg class="icon"><use href="#trash" /></svg>
-                </button>
-              </div>
-            </li>
-          </ul>
-        </section>
-
-        <!-- ---------- Editor de quiz ---------- -->
-        <section class="quiz-editor" aria-labelledby="titulo-editor">
-          <div class="quiz-editor-head">
-            <h2 id="titulo-editor">Editar quiz</h2>
-            <small>Quiz ID · 3</small>
-          </div>
-
-          <form class="quiz-form" action="#">
-
-            <!-- Datos generales -->
-            <div class="form-row field">
-              <div>
-                <label for="nombre-quiz">Nombre del quiz *</label>
-                <input id="nombre-quiz" type="text" value="Primeros auxilios" required>
-              </div>
-
-              <div>
-                <label for="materia">Materia *</label>
-                <select id="materia" required>
-                  <option>Prevención de riesgos naturales</option>
-                  <option>Ecosistemas y biodiversidad</option>
-                </select>
-              </div>
+            <div class="quiz-toolbar">
+              <span class="meta">3 cuestionarios</span>
+              <a class="btn btn-primary" href="#">
+                <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                <span>Crear quiz</span>
+              </a>
             </div>
 
-            <div class="field">
-              <label for="descripcion">Descripción (opcional)</label>
-              <textarea id="descripcion" rows="3">Cuestionario sobre primeros auxilios básicos.</textarea>
+            <ul class="quiz-list">
+              <li class="quiz-item">
+                <img class="thumb" src="data:image/png;base64,PEGAR_AQUI" alt="">
+                <div class="info">
+                  <h3>Prevención de riesgos naturales</h3>
+                  <p>Materia: Prevención de riesgos naturales<br>5 preguntas · Creado: 25/11/2025</p>
+                </div>
+                <div class="actions">
+                  <button class="icon-btn" type="button" aria-label="Editar quiz">
+                    <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  </button>
+                  <button class="icon-btn" type="button" aria-label="Eliminar quiz">
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <li class="quiz-item">
+                <img class="thumb" src="data:image/png;base64,PEGAR_AQUI" alt="">
+                <div class="info">
+                  <h3>Seguridad en el hogar</h3>
+                  <p>Materia: Prevención de riesgos naturales<br>4 preguntas · Creado: 20/11/2025</p>
+                </div>
+                <div class="actions">
+                  <button class="icon-btn" type="button" aria-label="Editar quiz">
+                    <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  </button>
+                  <button class="icon-btn" type="button" aria-label="Eliminar quiz">
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <li class="quiz-item is-selected" aria-current="true">
+                <img class="thumb" src="data:image/png;base64,PEGAR_AQUI" alt="">
+                <div class="info">
+                  <h3>Primeros auxilios</h3>
+                  <p>Materia: Prevención de riesgos naturales<br>2 preguntas · Creado: 15/11/2025</p>
+                </div>
+                <div class="actions">
+                  <button class="icon-btn" type="button" aria-label="Editar quiz">
+                    <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  </button>
+                  <button class="icon-btn" type="button" aria-label="Eliminar quiz">
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Editor de quiz -->
+          <section class="quiz-editor" aria-labelledby="titulo-editor">
+            <div class="quiz-editor-head">
+              <h2 id="titulo-editor">Editar quiz</h2>
+              <small>Quiz ID · 3</small>
             </div>
 
-            <!-- Preguntas -->
-            <div class="section-bar">
-              <svg class="icon"><use href="#help" /></svg>
-              Preguntas
-            </div>
+            <form class="quiz-form" action="#">
 
-            <!-- Pregunta 1 (cerrada) -->
-            <details class="question">
-              <summary>
-                <span class="title">Pregunta 1</span>
-                <svg class="icon"><use href="#trash" /></svg>
-                <svg class="icon chevron"><use href="#chevron" /></svg>
-              </summary>
-            </details>
-
-            <!-- Pregunta 2 (abierta) -->
-            <details class="question" open>
-              <summary>
-                <span class="title">Pregunta 2</span>
-                <svg class="icon"><use href="#trash" /></svg>
-                <svg class="icon chevron"><use href="#chevron" /></svg>
-              </summary>
-
-              <div class="question-body">
-                <div class="full">
-                  <label for="enunciado">Enunciado *</label>
-                  <textarea id="enunciado" rows="2">¿Qué es un botiquín de primeros auxilios?</textarea>
+              <div class="form-row field">
+                <div>
+                  <label for="nombre-quiz">Nombre del quiz *</label>
+                  <input id="nombre-quiz" type="text" value="Primeros auxilios" required>
                 </div>
 
                 <div>
-                  <span class="label" style="font-size:12px;font-weight:600;margin-top:12px">Opciones de respuesta *</span>
-
-                  <div class="options">
-                    <label class="option">
-                      <input type="radio" name="correcta" value="A" checked>
-                      Un kit con medicamentos y suministros básicos.
-                    </label>
-                    <label class="option">
-                      <input type="radio" name="correcta" value="B">
-                      Solo medicamentos.
-                    </label>
-                    <label class="option">
-                      <input type="radio" name="correcta" value="C">
-                      Únicamente agua.
-                    </label>
-                    <label class="option">
-                      <input type="radio" name="correcta" value="D">
-                      Herramientas de trabajo.
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="correcta" style="margin-top:12px">Respuesta correcta</label>
-                  <select id="correcta">
-                    <option value="A">Opción A</option>
-                    <option value="B">Opción B</option>
-                    <option value="C">Opción C</option>
-                    <option value="D">Opción D</option>
+                  <label for="materia">Materia *</label>
+                  <select id="materia" required>
+                    <option>Prevención de riesgos naturales</option>
+                    <option>Ecosistemas y biodiversidad</option>
                   </select>
                 </div>
               </div>
-            </details>
 
-            <!-- Acciones -->
-            <div class="quiz-footer">
-              <button class="btn btn--auto btn--outline" type="button">
-                <svg class="icon"><use href="#plus" /></svg>
-                Agregar otra pregunta
-              </button>
+              <div class="field">
+                <label for="descripcion">Descripción (opcional)</label>
+                <textarea id="descripcion" rows="3">Cuestionario sobre primeros auxilios básicos.</textarea>
+              </div>
 
-              <button class="btn btn--auto save" type="submit">Guardar cambios</button>
-            </div>
-          </form>
-        </section>
+              <div class="section-bar">
+                <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+                Preguntas
+              </div>
 
+              <!-- Pregunta 1 (cerrada) -->
+              <details class="question">
+                <summary>
+                  <span class="title">Pregunta 1</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  <span class="material-symbols-outlined chevron" aria-hidden="true">expand_more</span>
+                </summary>
+              </details>
+
+              <!-- Pregunta 2 (abierta) -->
+              <details class="question" open>
+                <summary>
+                  <span class="title">Pregunta 2</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  <span class="material-symbols-outlined chevron" aria-hidden="true">expand_more</span>
+                </summary>
+
+                <div class="question-body">
+                  <div class="full">
+                    <label for="enunciado">Enunciado *</label>
+                    <textarea id="enunciado" rows="2">¿Qué es un botiquín de primeros auxilios?</textarea>
+                  </div>
+
+                  <div>
+                    <span class="label" style="font-size:12px;font-weight:600;margin-top:12px">Opciones de respuesta *</span>
+
+                    <div class="options">
+                      <label class="option">
+                        <input type="radio" name="correcta" value="A" checked>
+                        Un kit con medicamentos y suministros básicos.
+                      </label>
+                      <label class="option">
+                        <input type="radio" name="correcta" value="B">
+                        Solo medicamentos.
+                      </label>
+                      <label class="option">
+                        <input type="radio" name="correcta" value="C">
+                        Únicamente agua.
+                      </label>
+                      <label class="option">
+                        <input type="radio" name="correcta" value="D">
+                        Herramientas de trabajo.
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="correcta" style="margin-top:12px">Respuesta correcta</label>
+                    <select id="correcta">
+                      <option value="A">Opción A</option>
+                      <option value="B">Opción B</option>
+                      <option value="C">Opción C</option>
+                      <option value="D">Opción D</option>
+                    </select>
+                  </div>
+                </div>
+              </details>
+
+              <div class="quiz-footer">
+                <button class="btn btn-secondary" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  Agregar otra pregunta
+                </button>
+
+                <button class="btn btn-primary save" type="submit">Guardar cambios</button>
+              </div>
+            </form>
+          </section>
+
+        </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+    <!-- ===== Pie de página ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../../pages/Inicio/acerca.html">Ayuda</a>
+          <span>·</span>
+          <a href="../../pages/Inicio/acerca.html">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
 
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
+    <script>
+      // Mantiene sincronizados los radios de las opciones y el selector "Respuesta correcta"
+      const radios = document.querySelectorAll('input[name="correcta"]');
+      const selector = document.getElementById('correcta');
 
-  <script>
-    // Mantiene sincronizados los radios de las opciones y el selector "Respuesta correcta"
-    const radios = document.querySelectorAll('input[name="correcta"]');
-    const selector = document.getElementById('correcta');
-
-    radios.forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        selector.value = radio.value;
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          selector.value = radio.value;
+        });
       });
-    });
 
-    selector.addEventListener('change', function () {
-      document.querySelector('input[name="correcta"][value="' + selector.value + '"]').checked = true;
-    });
-  </script>
-
-</body>
-
+      selector.addEventListener('change', function () {
+        document.querySelector('input[name="correcta"][value="' + selector.value + '"]').checked = true;
+      });
+    </script>
+  </body>
 </html>

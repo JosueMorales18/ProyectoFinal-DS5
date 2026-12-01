@@ -1,82 +1,108 @@
 <!DOCTYPE html>
 <html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curso · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+  </head>
+  <body>
+    <!-- ===== Encabezado ===== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../pages/home.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../../pages/Inicio/cursos.html" class="active">Cursos</a>
+            <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+          </nav>
+        </div>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prevención de riesgos naturales · EduCitas</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-</head>
-
-<body>
-
- <!-- ===== Encabezado ===== -->
-  <header class="header">
-  <a class="logo" href="../home.html">EduCitas</a>
-
-  <nav class="nav">
-    <a href="../Inicio/cursos.html">Cursos</a>
-    <a href="../acerca.html">Acerca de</a>
-  </nav>
-
-  <div class="auth-box">
-    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
-    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
-  </div>
-</header>
-
- <main>
-  <div class="container">
-    <div class="crumb">
-      <a href="/">Inicio</a> / <a href="/Inicio/cursos.html">Cursos</a> / <span id="crumbCat"></span>
-    </div>
-    <h1 id="titulo">Cargando…</h1>
-    <p class="meta" id="meta"></p>
-
-    <div class="detail">
-      <div>
-        <h2>Acerca del curso</h2>
-        <p class="about" id="about"></p>
-
-        <div class="tutor">
-          <h3 id="tutorNombre"></h3>
-          <p class="tdesc" id="tutorDesc"></p>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a class="auth" id="btnPerfil" href="#" hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>Perfil</span>
+          </a>
+          <a class="auth" href="../../pages/Inicio/login.html">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>log in / sign up</span>
+          </a>
         </div>
       </div>
+    </header>
 
-      <aside>
-        <div class="ph" id="ph"></div>
-        <a class="btn" id="btnInscribir" href="/Inicio/login.html">Inscribirme</a>
-      </aside>
-    </div>
+    <!-- ===== Contenido principal ===== -->
+    <main>
+      <div class="container">
+        <div class="page-head">
+          <div class="crumb">
+            <a href="../../pages/Inicio/cursos.html">Cursos</a> /
+            <span id="crumbCat"></span>
+          </div>
+          <h1 id="titulo">Cargando…</h1>
+          <p class="meta" id="meta"></p>
+        </div>
 
-    <h2 class="content-title">Contenido del curso</h2>
-    <div id="modulos"></div>
-    <div id="quizzes"></div>
-    <div class="empty" id="error" hidden>
-      <h3></h3>
-      <p><a href="/Inicio/cursos.html">Volver a los cursos</a></p>
-    </div>
-  </div>
-</main>
+        <!-- Descripción y botón de inscripción -->
+        <div class="detail">
+          <div class="detail-main">
+            <section class="panel-card">
+              <h2>Acerca del curso</h2>
+              <p class="lead" id="about"></p>
+            </section>
 
-<script src="/js/auth.js"></script>
-<script src="/js/detalle-curso.js"></script>
+            <section class="tutor-banner">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrBrY56075VMNbwjV7yH73z8fVYPFLYtR-yvVW9xKG6x1J219smjVqdtCfg6qQYBkdRdz4XbKTeCo7pzqYNbkBLg_50gMS9n79KggChGw11nGmzlD-1Dt4zaPo5dMzNgFfkm-eXnKWDhJoRfSuObyklmg383BykllFg8yhu6vbgaG7iF0dZ26zmfTPJ67Fj4ZQnP0dgualbon4VD1ZeBoA0JDalmw-QcBZ3BdJsvL5xkY50V6A"
+                alt="Retrato del tutor">
+              <div>
+                <h3 id="tutorNombre"></h3>
+                <p class="meta" id="tutorDesc"></p>
+              </div>
+            </section>
+          </div>
 
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
+          <aside class="detail-aside">
+            <div class="course-thumb ph" id="ph"></div>
+            <a class="btn btn-primary" id="btnInscribir" href="../../pages/Inicio/login.html">Inscribirme</a>
+          </aside>
+        </div>
 
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
+        <!-- Contenido del curso: módulos y quizzes (llenados por JS) -->
+        <h2 class="content-title">Contenido del curso</h2>
+        <div id="modulos"></div>
+        <div id="quizzes"></div>
 
-</body>
+        <!-- Bloque de error (curso no encontrado) -->
+        <div class="empty" id="error" hidden>
+          <h3></h3>
+          <p><a href="../../pages/Inicio/cursos.html">Volver a los cursos</a></p>
+        </div>
+      </div>
+    </main>
 
+    <!-- ===== Scripts (auth + detalle de curso) ===== -->
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/detalle-curso.js"></script>
+
+    <!-- ===== Pie de página ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../../pages/Inicio/acerca.html">Ayuda</a>
+          <span>·</span>
+          <a href="../../pages/Inicio/acerca.html">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -1,117 +1,132 @@
 <!DOCTYPE html>
 <html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi perfil · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-estudiante.css">
+  </head>
+  <body>
+    <!-- ===== Encabezado ===== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../inicio.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../../cursos.html">Cursos</a>
+            <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+          </nav>
+        </div>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi perfil · EduCitas</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/styles-estudiante.css">
-</head>
-
-<body>
-
-  <!-- ===== Encabezado ===== -->
-  <header class="header">
-  <a class="logo" href="../home.html">EduCitas</a>
-
-  <nav class="nav">
-    <a href="../Inicio/cursos.html">Cursos</a>
-    <a href="../acerca.html">Acerca de</a>
-  </nav>
-
-  <div class="auth-box">
-    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
-    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
-  </div>
-</header>
-
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
-
-      <!-- Saludo -->
-      <div class="page-head">
-        <div class="crumb">Mi perfil / Estudiante</div>
-        <h1>Hola, Lucía</h1>
-        <p class="meta">lucia.perez@correo.com · Tu aprendizaje en un solo lugar.</p>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a class="auth" id="btnPerfil" href="#" hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>Perfil</span>
+          </a>
+          <a class="auth" id="btnAuth" href="../../pages/Inicio/login.html">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>log in / sign up</span>
+          </a>
+        </div>
       </div>
+    </header>
 
-      <!-- Mis cursos -->
-      <section class="profile-section">
-        <h2>Mis cursos</h2>
+    <!-- ===== Contenido principal ===== -->
+    <main>
+      <div class="container">
 
-        <div class="my-course">
-          <article class="course">
-            <div class="ph">X</div>
-            <h3>Prevención de riesgos naturales</h3>
-            <p>Tutor: Ana Torres</p>
-            <p class="meta">Ciencias naturales · 5 módulos</p>
-          </article>
+        <div class="page-head">
+          <div class="crumb"><span>Mi perfil</span> / <span>Estudiante</span></div>
+          <h1>Hola, Lucía</h1>
+          <p class="meta">lucia.perez@correo.com · Tu aprendizaje en un solo lugar.</p>
+        </div>
 
-          <div class="my-course-progress">
-            <small>4 de 10 lecciones · 40 %</small>
-            <div class="progress" style="--value: 40%" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+        <section class="home-section">
+          <h2>Mis cursos</h2>
 
-            <h3>Próxima lección: El kit de emergencia</h3>
-            <a class="btn" href="leccion.html">Continuar aprendiendo</a>
+          <div class="my-course">
+            <article class="my-course-card">
+              <div class="course-thumb">
+                <!-- Pega aquí tu base64 original: src="data:image/png;base64,..." -->
+                <img src="data:image/png;base64,PEGAR_TU_BASE64_ORIGINAL_AQUI" alt="Portada del curso">
+              </div>
+              <h3>Prevención de riesgos naturales</h3>
+              <p class="meta">Tutor: Ana Torres · Ciencias naturales · 5 módulos</p>
+            </article>
+
+            <div class="my-course-progress">
+              <div class="progress-meta">
+                <span>4 de 10 lecciones</span>
+                <span>40 %</span>
+              </div>
+              <div class="progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill progress-fill--40"></div>
+              </div>
+
+              <h3>Próxima lección: El kit de emergencia</h3>
+              <a class="btn btn-primary" href="../../pages/Perfil-Estudiante/leccion.html">Continuar aprendiendo</a>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Mi horario de clases -->
-      <section class="profile-section">
-        <h2>Mi horario de clases</h2>
-
-        <div class="box class-item">
-          <h3>Ana Torres · Ciencias naturales</h3>
-          <p>Lunes 30 nov. · 16:00–17:00 · Sesión virtual confirmada</p>
-        </div>
-      </section>
-
-      <!-- Cursos terminados y resultados -->
-      <div class="profile-columns">
-        <section>
-          <h2>Cursos terminados</h2>
-
-          <ul class="box checklist">
-            <li>✓ Amenaza, vulnerabilidad y riesgo</li>
-            <li>✓ Tipos de fenómenos naturales</li>
-            <li>✓ Mapa de amenazas de tu comunidad</li>
-          </ul>
         </section>
 
-        <section>
-          <h2>Último resultado de cada curso</h2>
+        <section class="home-section">
+          <h2>Mi horario de clases</h2>
 
-          <ul class="box score-list">
-            <li>6/6 · 100 %</li>
-            <li>4/6 · 67 %</li>
-            <li>5/6 · 83 %</li>
-          </ul>
+          <div class="panel-card">
+            <h3>Ana Torres · Ciencias naturales</h3>
+            <p class="meta">Lunes 30 nov. · 16:00–17:00 · Sesión virtual confirmada</p>
+          </div>
         </section>
+
+        <div class="profile-columns">
+          <section class="home-section">
+            <h2>Cursos terminados</h2>
+            <ul class="panel-card checklist">
+              <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Amenaza, vulnerabilidad y riesgo</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Tipos de fenómenos naturales</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Mapa de amenazas de tu comunidad</li>
+            </ul>
+          </section>
+
+          <section class="home-section">
+            <h2>Último resultado de cada curso</h2>
+            <ul class="panel-card score-list">
+              <li><strong>6/6</strong> · 100 %</li>
+              <li><strong>4/6</strong> · 67 %</li>
+              <li><strong>5/6</strong> · 83 %</li>
+            </ul>
+          </section>
+        </div>
+
       </div>
+    </main>
 
-    </div>
-  </main>
+    <!-- ===== Scripts: sesión obligatoria ===== -->
+    <script src="../../js/auth.js"></script>
+    <script>
+      // Si no hay sesión, redirige al login
+      const usuario = requerirSesion();
+    </script>
 
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
-
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
-
-</body>
-<script src="/js/auth.js"></script>
-<script>
-  const usuario = requerirSesion();
-</script>
+    <!-- ===== Pie de página ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../../pages/Inicio/acerca.html">Ayuda</a>
+          <span>·</span>
+          <a href="../../pages/Inicio/acerca.html">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

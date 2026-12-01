@@ -1,65 +1,88 @@
 <!DOCTYPE html>
 <html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-auth.css">
+  </head>
+  <body>
+    <!-- ===== Encabezado ===== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../inicio.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../../pages/Inicio/cursos.html">Cursos</a>
+            <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+          </nav>
+        </div>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login · EduCitas</title>
+        <a class="auth active" href="../../pages/Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
+        </a>
+      </div>
+    </header>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-</head>
+    <!-- ===== Contenido principal ===== -->
+    <main class="auth-main">
+      <form id="formLogin" class="card-form">
+        <div class="page-head">
+          <h2>Bienvenido a EduCitas</h2>
+          <p class="meta">Ingresa para continuar con tu aprendizaje.</p>
+        </div>
 
-<body>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <div class="input-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <input id="email" type="email" placeholder="tu@correo.com" required>
+          </div>
+        </div>
 
-  <!-- ===== Encabezado ===== -->
-  <header class="header">
-   <a class="logo" href="../home.html">EduCitas</a>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="input-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            <input id="password" type="password" placeholder="••••••••" required>
+          </div>
+        </div>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+        <!-- Mensaje de error (lo muestra auth.js en caso de fallo) -->
+        <p id="mensajeError" class="hint" style="color:#c0392b; display:none"></p>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+        <div class="actions-2">
+          <button class="btn btn-primary" type="submit">Ingresar</button>
+          <a class="btn btn-secondary" href="../../pages/Inicio/registro.html">Registro</a>
+        </div>
 
-  <!-- ===== Contenido principal ===== -->
- <main>
-  <form id="formLogin" class="card-form">
-    <h1>Bienvenido a EduCitas</h1>
-    <p class="lead">Ingresa para continuar con tu aprendizaje.</p>
+        <p class="hint">Usa el correo asociado a tu cuenta de estudiante o tutor.</p>
+      </form>
+    </main>
 
-    <label for="email" style="--mt: 43px">Correo electrónico</label>
-    <input id="email" type="email" placeholder="tu@correo.com" required>
+    <!-- ===== Script de autenticación ===== -->
+    <script src="../../js/auth.js"></script>
 
-    <label for="password" style="--mt: 31px">Contraseña</label>
-    <input id="password" type="password" placeholder="••••••••" required>
-
-    <p id="mensajeError" class="hint" style="color:#c0392b; display:none"></p>
-
-    <div class="actions">
-      <button class="btn" type="submit">Ingresar</button>
-      <a class="btn" href="registro.html">Registro</a>
-    </div>
-
-    <p class="hint">Usa el correo asociado a tu cuenta de estudiante o tutor.</p>
-  </form>
-</main>
-
-<script src="/js/auth.js"></script>
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
-
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
-
-</body>
-
+    <!-- ===== Pie de página ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../../pages/Inicio/acerca.html">Ayuda</a>
+          <span>·</span>
+          <a href="../../pages/Inicio/acerca.html">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

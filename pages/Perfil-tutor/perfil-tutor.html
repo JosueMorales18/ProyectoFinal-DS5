@@ -14,93 +14,89 @@
 
 <body>
 
-  <!-- ===== Encabezado ===== -->
- <header class="header">
-  <a class="logo" href="../home.html">EduCitas</a>
+  <header class="header">
+    <a class="logo" href="../../inicio.html">EduCitas</a>
 
-  <nav class="nav">
-    <a href="../Inicio/cursos.html">Cursos</a>
-    <a href="../acerca.html">Acerca de</a>
-  </nav>
+    <nav class="nav">
+      <a href="../../pages/Inicio/cursos.html">Cursos</a>
+      <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+    </nav>
 
-  <div class="auth-box">
-    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
-    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
-  </div>
-</header>
+    <div class="auth-box">
+      <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+      <a class="auth" id="btnAuth" href="../../pages/Inicio/login.html">Log in / Sign up</a>
+    </div>
+  </header>
 
-
-  <!-- ===== Contenido principal ===== -->
   <main>
-  <div class="container">
-    <div class="crumb">Mi perfil / Tutor</div>
-    <h1 id="nombreTutor">Panel del tutor</h1>
-    <p class="meta" id="metaTutor">Cargando…</p>
+    <div class="container">
+      <div class="crumb">Mi perfil / Tutor</div>
+      <h1 id="nombreTutor">Panel del tutor</h1>
+      <p class="meta" id="metaTutor">Cargando…</p>
 
-    <!-- Mis cursos -->
-    <section class="section">
-      <div class="section-head">
-        <h2 class="section-title">Mis cursos</h2>
-        <a class="btn" href="/Perfil-Tutor/crear-curso.html">Crear curso</a>
-      </div>
+      <!-- Mis cursos -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Mis cursos</h2>
+          <a class="btn" href="../../pages/Perfil-tutor/crear-curso.html">Crear curso</a>
+        </div>
 
-      <div class="table-scroll">
-        <table class="data-table tall">
-          <colgroup>
-            <col style="width: 870px">
-            <col>
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Curso</th>
-              <th>Estudiantes</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyCursos">
-            <tr><td colspan="2">Cargando…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <div class="table-scroll">
+          <table class="data-table tall">
+            <colgroup>
+              <col style="width: 870px">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Curso</th>
+                <th>Estudiantes</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyCursos">
+              <tr><td colspan="2">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <!-- Mis sesiones -->
-    <section class="section" style="margin-top: 24px">
-      <h2 class="section-title">Mis sesiones</h2>
+      <!-- Mis sesiones -->
+      <section class="section" style="margin-top: 24px">
+        <h2 class="section-title">Mis sesiones</h2>
 
-      <div class="table-scroll">
-        <table class="data-table">
-          <colgroup>
-            <col style="width: 380px">
-            <col>
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Día</th>
-              <th>Curso</th>
-            </tr>
-          </thead>
-          <tbody id="tbodySesiones">
-            <tr><td colspan="2">Cargando…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-</main>
+        <div class="table-scroll">
+          <table class="data-table">
+            <colgroup>
+              <col style="width: 380px">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Día</th>
+                <th>Curso</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySesiones">
+              <tr><td colspan="2">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
 
-
-  <!-- ===== Pie de página ===== -->
   <footer class="footer">
     <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
 
     <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
+      <a href="../../pages/Inicio/acerca.html">Ayuda</a>·
+      <a href="../../pages/Inicio/acerca.html">Privacidad</a>·
       <span>© 2026 EduCitas</span>
     </div>
   </footer>
 
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/perfil-tutor.js"></script>
 </body>
-<script src="/js/auth.js"></script>
-  <script src="/js/perfil-tutor.js"></script>
+
 </html>

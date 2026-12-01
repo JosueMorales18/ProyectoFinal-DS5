@@ -1,114 +1,83 @@
 <!DOCTYPE html>
 <html lang="es">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resultado del quiz · EduCitas</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/styles-estudiante.css">
-</head>
-
-<body>
-
-  <!-- ===== Encabezado ===== -->
-  <header class="header">
-    <a class="logo" href="../home.html">EduCitas</a>
-
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
-
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
-
-      <!-- Título -->
-      <div class="page-head">
-        <div class="crumb">Quiz / Módulo 3 / Resultado</div>
-        <h1>Resultado del quiz</h1>
-        <p class="meta">Prevención de riesgos naturales · Prepararnos para actuar</p>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resultado del quiz · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-estudiante.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../inicio.html">
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../../pages/Inicio/cursos.html">Cursos</a>
+            <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+          </nav>
+        </div>
+        <a class="auth" href="../../pages/Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
+        </a>
       </div>
+    </header>
 
-      <!-- Puntaje -->
-      <section class="score-box" aria-label="Puntaje">
-        <div>
-          <p class="score">5 de 6</p>
-          <p class="status">83 % · Aprobado</p>
+    <main>
+      <div class="container">
+        <div class="page-head">
+          <div class="crumb">Quiz / Módulo 3 / Resultado</div>
+          <h1>Resultado del quiz</h1>
+          <p class="meta">Prevención de riesgos naturales · Prepararnos para actuar</p>
         </div>
 
-        <div>
-          <h2>¡Buen trabajo!</h2>
-          <p>
-            Has comprendido cómo preparar a tu hogar. Revisa la pregunta 4 y vuelve a intentarlo
-            si quieres mejorar tu resultado.
-          </p>
+        <section class="score-box" aria-label="Puntaje">
+          <div>
+            <p class="score">5 de 6</p>
+            <p class="status">83 % · Aprobado</p>
+          </div>
+          <div>
+            <h2>¡Buen trabajo!</h2>
+            <p>Has comprendido cómo preparar a tu hogar. Revisa la pregunta 4 y vuelve a intentarlo si quieres mejorar tu resultado.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Retroalimentación por pregunta</h2>
+          <ol class="feedback-list">
+            <li class="feedback-item"><h3>1. Anticipar el riesgo</h3><p>Correcta · Prevenir reduce la vulnerabilidad de tu comunidad.</p></li>
+            <li class="feedback-item"><h3>2. Kit de emergencia</h3><p>Correcta · Agua y alimentos deben cubrir al menos 72 horas.</p></li>
+            <li class="feedback-item"><h3>3. Documentos importantes</h3><p>Correcta · Guarda copias protegidas y accesibles.</p></li>
+            <li class="feedback-item is-wrong"><h3>4. Revisión del kit</h3><p>Incorrecta · Elegiste "cada dos años". Lo recomendado: cada seis meses.</p></li>
+            <li class="feedback-item"><h3>5. Punto de encuentro</h3><p>Correcta · Debe ser seguro y conocido por toda la familia.</p></li>
+            <li class="feedback-item"><h3>6. Necesidades especiales</h3><p>Correcta · Incluye medicamentos y suministros personales.</p></li>
+          </ol>
+        </section>
+
+        <div class="result-actions">
+          <a class="btn btn-secondary" href="../../pages/Perfil-Estudiante/evaluacion.html">Intentar de nuevo</a>
+          <a class="btn btn-primary" href="../../pages/Perfil-Estudiante/leccion.html">Volver a la lección</a>
         </div>
-      </section>
-
-      <!-- Retroalimentación -->
-      <section>
-        <h2>Retroalimentación por pregunta</h2>
-
-        <ol class="feedback-list" style="margin-top:20px">
-          <li class="feedback-item">
-            <h3>1. Anticipar el riesgo</h3>
-            <p>Correcta · Prevenir reduce la vulnerabilidad de tu comunidad.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>2. Kit de emergencia</h3>
-            <p>Correcta · Agua y alimentos deben cubrir al menos 72 horas.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>3. Documentos importantes</h3>
-            <p>Correcta · Guarda copias protegidas y accesibles.</p>
-          </li>
-
-          <li class="feedback-item is-wrong">
-            <h3>4. Revisión del kit</h3>
-            <p>Incorrecta · Elegiste “cada dos años”. Lo recomendado: cada seis meses.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>5. Punto de encuentro</h3>
-            <p>Correcta · Debe ser seguro y conocido por toda la familia.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>6. Necesidades especiales</h3>
-            <p>Correcta · Incluye medicamentos y suministros personales.</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Acciones -->
-      <div class="result-actions">
-        <a class="btn btn--outline" href="../Perfil-Estudiante/resultado.html">Intentar de nuevo</a>
-        <a class="btn" href="../Perfil-Estudiante/leccion.html">Volver a la lección</a>
       </div>
+    </main>
 
-    </div>
-  </main>
-
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
-
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
-
-</body>
-
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../../pages/Inicio/acerca.html">Ayuda</a>
+          <span>·</span>
+          <a href="../../pages/Inicio/acerca.html">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

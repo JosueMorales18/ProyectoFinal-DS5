@@ -1,0 +1,39 @@
+/* ==========================================================
+   EduCitas · Autenticación (css/styles-auth.css)
+   Se carga después de styles.css · login.html, registro.html
+   ========================================================== */
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+}
+
+.card-form {
+  width: 100%;
+  max-width: 448px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-form.reg {
+  max-width: 520px;
+}
+
+.actions-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .actions-2 {
+    grid-template-columns: 1fr;
+  }
+}
