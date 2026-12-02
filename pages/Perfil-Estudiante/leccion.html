@@ -1,116 +1,131 @@
 <!DOCTYPE html>
 <html lang="es">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lección 5 · El kit de emergencia · EduCitas</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/styles-estudiante.css">
-</head>
-
-<body>
-
-  <!-- ===== Encabezado ===== -->
-   <header class="header">
-  <a class="logo" href="../../inicio.html">EduCitas</a>
-
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="#">Acerca de</a>
-    </nav>
-
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
-
-  <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
-
-      <!-- Título de la lección -->
-      <div class="page-head">
-        <div class="crumb">
-          <a href="../Inicio/cursos.html">Cursos</a> / <a href="../Inicio/curso.html">Prevención de riesgos naturales</a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lección 5 · El kit de emergencia · EduCitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/styles-estudiante.css">
+  </head>
+  <body>
+    <!-- ===== Encabezado ===== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="logo" href="../../pages/home.html">|
+            <span class="logo-mark"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+            <span>EduCitas</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="../../pages/Inicio/cursos.html">Cursos</a>
+            <a href="../../pages/Inicio/acerca.html">Acerca de</a>
+          </nav>
         </div>
-        <h1>Lección 5 · El kit de emergencia</h1>
-        <p class="meta">Módulo 3: Prepararnos para actuar · Lectura de 10 minutos</p>
+
+        <a class="auth" href="../../pages/Inicio/login.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>log in / sign up</span>
+        </a>
       </div>
+    </header>
 
-      <div class="lesson-layout">
+    <!-- ===== Contenido principal ===== -->
+    <main>
+      <div class="container">
 
-        <!-- ---------- Barra lateral: contenido del curso ---------- -->
-        <aside class="lesson-sidebar" aria-label="Contenido del curso">
-          <h2>Contenido del curso</h2>
-
-          <div class="lesson-progress">
-            <small>1 de 2 Secciones · 80 %</small>
-            <div class="progress" style="--value: 80%" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="page-head">
+          <div class="crumb">
+            <a href="../../pages/Inicio/cursos.html">Cursos</a> / <a href="../../pages/Inicio/curso.html">Prevención de riesgos naturales</a>
           </div>
+          <h1>Lección 5 · El kit de emergencia</h1>
+          <p class="meta">Módulo 3: Prepararnos para actuar · Lectura de 10 minutos</p>
+        </div>
 
-          <section class="lesson-module">
-            <h3>1. Comprender el riesgo</h3>
-            <ul>
-              <li>✓ Amenaza y vulnerabilidad</li>
-              <li>✓ Fenómenos naturales</li>
-            </ul>
+        <div class="lesson-layout">
+
+          <aside class="lesson-sidebar" aria-label="Contenido del curso">
+            <h3>Contenido del curso</h3>
+
+            <div>
+              <div class="progress-meta">
+                <span>1 de 2 Secciones</span>
+                <span>80 %</span>
+              </div>
+              <div class="progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill progress-fill--80"></div>
+              </div>
+            </div>
+
+            <section class="lesson-module">
+              <h3>1. Comprender el riesgo</h3>
+              <ul>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Amenaza y vulnerabilidad</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Fenómenos naturales</li>
+              </ul>
+            </section>
+
+            <section class="lesson-module">
+              <h3>2. Reconocer el entorno</h3>
+              <ul>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Mapa de amenazas</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Zonas seguras</li>
+              </ul>
+            </section>
+
+            <p class="legend">
+              <span>✓ Completada</span>
+              <span>○ Pendiente</span>
+            </p>
+          </aside>
+
+          <section class="lesson-content">
+
+            <div class="viewer" role="img" aria-label="Vista de PDF o video">
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <h3>Vista de PDF / Video</h3>
+              <p class="meta">Material interactivo de la lección 5</p>
+            </div>
+
+            <div class="download-bar">
+              <span class="meta">Lista del kit de emergencia · PDF · 240 KB</span>
+              <button class="btn btn-secondary" type="button">
+                <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                <span>Descargar PDF</span>
+              </button>
+            </div>
+
+            <div class="lesson-actions">
+              <a class="btn btn-secondary" href="../../pages/Inicio/curso.html">Anterior</a>
+              <a class="btn btn-secondary" href="../../pages/Perfil-Estudiante/leccion.html">Siguiente</a>
+              <button class="btn btn-soft" type="button">
+                <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+                <span>Marcar como completada</span>
+              </button>
+              <a class="btn btn-primary btn-eval" href="../../pages/Perfil-Estudiante/evaluacion.html">Hacer Evaluación</a>
+            </div>
+
+            <p class="meta">Continúa con la lección 6 o comprueba lo aprendido en el quiz del módulo.</p>
           </section>
 
-          <section class="lesson-module">
-            <h3>2. Reconocer el entorno</h3>
-            <ul>
-              <li>✓ Mapa de amenazas</li>
-              <li>✓ Zonas seguras</li>
-            </ul>
-          </section>
-
-          <p class="legend">
-            <span>✓ Completada</span>
-            <span>○ Pendiente</span>
-          </p>
-        </aside>
-
-        <!-- ---------- Contenido de la lección ---------- -->
-        <section class="lesson-content">
-
-          <!-- Aquí va el visor de PDF o el video -->
-          <div class="viewer" role="img" aria-label="Vista de PDF o video">
-            Vista de PDF /<br>Video
-          </div>
-
-          <div class="download-bar">
-            <span>Lista del kit de emergencia · PDF · 240 KB</span>
-            <a class="btn btn--outline" href="#" download>Descargar PDF</a>
-          </div>
-
-          <!-- Navegación entre lecciones -->
-          <div class="lesson-actions">
-            <a class="btn" href="#">Anterior</a>
-            <a class="btn btn--outline" href="#">Siguiente</a>
-            <button class="btn" type="button">Marcar como completada</button>
-            <a class="btn" href="../Perfil-Estudiante/evaluacion.html">Hacer Evaluación</a>
-          </div>
-
-          <p class="lesson-hint">Continúa con la lección 6 o comprueba lo aprendido en el quiz del módulo.</p>
-        </section>
-
+        </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <!-- ===== Pie de página ===== -->
-  <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
-
-    <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
-    </div>
-  </footer>
-
-</body>
-
+    <!-- ===== Pie de página ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><span class="footer-brand">EduCitas</span>  /  Aprende a tu ritmo. Conecta con tu tutor.</div>
+        <div class="links">
+          <a href="../../pages/Inicio/acerca.html">Ayuda</a>
+          <span>·</span>
+          <a href="../../pages/Inicio/acerca.html">Privacidad</a>
+          <span>·</span>
+          <span>© 2026 EduCitas</span>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

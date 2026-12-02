@@ -14,30 +14,31 @@
 
 <body>
 
-  <!-- ===== Encabezado ===== -->
   <header class="header">
-<a class="logo" href="../../inicio.html">EduCitas</a>
+    <a class="logo" href="../../inicio.html">EduCitas</a>
 
     <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="#">Acerca de</a>
+      <a href="../../pages/Inicio/cursos.html">Cursos</a>
+      <a href="../../pages/Inicio/acerca.html">Acerca de</a>
     </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
+    <div class="auth-box">
+      <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+      <a class="auth" id="btnAuth" href="../../pages/Inicio/login.html">Log in / Sign up</a>
+    </div>
   </header>
 
-  <!-- ===== Contenido principal ===== -->
   <main>
     <div class="container">
       <div class="crumb">Mi perfil / Tutor</div>
-      <h1>Panel de Ana Torres</h1>
-      <p class="meta">ana.torres@educitas.com · Ciencias naturales</p>
+      <h1 id="nombreTutor">Panel del tutor</h1>
+      <p class="meta" id="metaTutor">Cargando…</p>
 
       <!-- Mis cursos -->
       <section class="section">
         <div class="section-head">
           <h2 class="section-title">Mis cursos</h2>
-          <a class="btn" href="../Perfil-tutor/crear-curso.html">Crear curso</a>
+          <a class="btn" href="../../pages/Perfil-tutor/crear-curso.html">Crear curso</a>
         </div>
 
         <div class="table-scroll">
@@ -52,15 +53,8 @@
                 <th>Estudiantes</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Prevención de riesgos naturales</td>
-                <td>24</td>
-              </tr>
-              <tr>
-                <td>Ecosistemas y biodiversidad</td>
-                <td>0</td>
-              </tr>
+            <tbody id="tbodyCursos">
+              <tr><td colspan="2">Cargando…</td></tr>
             </tbody>
           </table>
         </div>
@@ -74,27 +68,16 @@
           <table class="data-table">
             <colgroup>
               <col style="width: 380px">
-              <col style="width: 316px">
               <col>
             </colgroup>
             <thead>
               <tr>
                 <th>Día</th>
-                <th>Hora</th>
                 <th>Curso</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Lunes 30 nov.</td>
-                <td>16:00–17:00</td>
-                <td>Prevención de riesgos naturales</td>
-              </tr>
-              <tr>
-                <td>Miércoles 2 dic.</td>
-                <td>10:00–11:00</td>
-                <td>Ecosistemas y biodiversidad</td>
-              </tr>
+            <tbody id="tbodySesiones">
+              <tr><td colspan="2">Cargando…</td></tr>
             </tbody>
           </table>
         </div>
@@ -102,17 +85,18 @@
     </div>
   </main>
 
-  <!-- ===== Pie de página ===== -->
   <footer class="footer">
     <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
 
     <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
+      <a href="../../pages/Inicio/acerca.html">Ayuda</a>·
+      <a href="../../pages/Inicio/acerca.html">Privacidad</a>·
       <span>© 2026 EduCitas</span>
     </div>
   </footer>
 
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/perfil-tutor.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,169 @@
+/* ==========================================================
+   EduCitas · Catálogo y Detalle de curso (css/styles-cursos.css)
+   Se carga después de styles.css · cursos.html, curso.html
+   ========================================================== */
+
+.filters {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filters .row {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.count {
+  padding: 6px 14px;
+  border-radius: var(--radio-full);
+  background-color: var(--color-fondo-suave);
+  color: var(--color-primario);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  background-color: var(--color-superficie);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty .material-symbols-outlined {
+  font-size: 36px;
+  color: var(--color-accion);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutor-banner {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tutor-banner img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radio-full);
+  object-fit: cover;
+  border: 2px solid var(--color-acento);
+}
+
+.detail-aside {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  overflow: hidden;
+}
+
+.detail-aside-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-aside-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.module {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.module--wide {
+  grid-column: 1 / -1;
+}
+
+.module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.module-head .material-symbols-outlined {
+  color: var(--color-acento);
+}
+
+.module ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-texto-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.module small {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accion);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .detail,
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters .row {
+    grid-template-columns: 1fr;
+  }
+}
