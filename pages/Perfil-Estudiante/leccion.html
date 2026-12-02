@@ -14,91 +14,78 @@
 
 <body>
 
-  <!-- ===== Encabezado ===== -->
-   <header class="header">
+   <!-- ===== Encabezado ===== -->
+  <header class="header">
   <a class="logo" href="../home.html">EduCitas</a>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
 
   <!-- ===== Contenido principal ===== -->
   <main>
-    <div class="container">
+  <div class="container">
 
-      <!-- Título de la lección -->
-      <div class="page-head">
-        <div class="crumb">
-          <a href="../Inicio/cursos.html">Cursos</a> / <a href="../Inicio/curso.html">Prevención de riesgos naturales</a>
-        </div>
-        <h1>Lección 5 · El kit de emergencia</h1>
-        <p class="meta">Módulo 3: Prepararnos para actuar · Lectura de 10 minutos</p>
+    <div class="page-head">
+      <div class="crumb">
+        <a href="/Inicio/cursos.html">Cursos</a> /
+        <a id="crumbCurso" href="/Inicio/cursos.html"></a>
       </div>
-
-      <div class="lesson-layout">
-
-        <!-- ---------- Barra lateral: contenido del curso ---------- -->
-        <aside class="lesson-sidebar" aria-label="Contenido del curso">
-          <h2>Contenido del curso</h2>
-
-          <div class="lesson-progress">
-            <small>1 de 2 Secciones · 80 %</small>
-            <div class="progress" style="--value: 80%" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
-
-          <section class="lesson-module">
-            <h3>1. Comprender el riesgo</h3>
-            <ul>
-              <li>✓ Amenaza y vulnerabilidad</li>
-              <li>✓ Fenómenos naturales</li>
-            </ul>
-          </section>
-
-          <section class="lesson-module">
-            <h3>2. Reconocer el entorno</h3>
-            <ul>
-              <li>✓ Mapa de amenazas</li>
-              <li>✓ Zonas seguras</li>
-            </ul>
-          </section>
-
-          <p class="legend">
-            <span>✓ Completada</span>
-            <span>○ Pendiente</span>
-          </p>
-        </aside>
-
-        <!-- ---------- Contenido de la lección ---------- -->
-        <section class="lesson-content">
-
-          <!-- Aquí va el visor de PDF o el video -->
-          <div class="viewer" role="img" aria-label="Vista de PDF o video">
-            Vista de PDF /<br>Video
-          </div>
-
-          <div class="download-bar">
-            <span>Lista del kit de emergencia · PDF · 240 KB</span>
-            <a class="btn btn--outline" href="#" download>Descargar PDF</a>
-          </div>
-
-          <!-- Navegación entre lecciones -->
-          <div class="lesson-actions">
-            <a class="btn" href="#">Anterior</a>
-            <a class="btn btn--outline" href="#">Siguiente</a>
-            <button class="btn" type="button">Marcar como completada</button>
-            <a class="btn" href="../Perfil-Estudiante/evaluacion.html">Hacer Evaluación</a>
-          </div>
-
-          <p class="lesson-hint">Continúa con la lección 6 o comprueba lo aprendido en el quiz del módulo.</p>
-        </section>
-
-      </div>
+      <h1 id="titulo">Cargando…</h1>
+      <p class="meta" id="meta"></p>
     </div>
-  </main>
+
+    <div class="lesson-layout">
+
+      <aside class="lesson-sidebar" aria-label="Contenido del curso">
+        <h2>Contenido del curso</h2>
+
+        <div class="lesson-progress">
+          <small id="progresoTexto"></small>
+          <div class="progress" id="barra" role="progressbar"
+               aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+        <div id="menuModulos"></div>
+
+        <p class="legend">
+          <span>✓ Completada</span>
+          <span>○ Pendiente</span>
+        </p>
+      </aside>
+
+      <section class="lesson-content">
+        <div class="viewer" id="visor"></div>
+
+        <div class="download-bar" id="barraDescarga" hidden>
+          <span>Material del módulo · PDF</span>
+          <a class="btn btn--outline" id="btnDescargar" href="#">Descargar PDF</a>
+        </div>
+
+        <div class="lesson-actions">
+          <a class="btn" id="btnAnterior" href="#">Anterior</a>
+          <a class="btn btn--outline" id="btnSiguiente" href="#">Siguiente</a>
+          <button class="btn" id="btnCompletar" type="button">Marcar como completada</button>
+          <a class="btn" id="btnEvaluacion" href="#">Hacer Evaluación</a>
+          
+        </div>
+
+        <p class="lesson-hint" id="pista"></p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script src="/js/auth.js"></script>
+<script src="/js/leccion.js"></script>
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">

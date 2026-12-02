@@ -8,5 +8,7 @@ public class AppDbContext : DbContext
     public DbSet<Estudiante> Estudiantes => Set<Estudiante>();
     public DbSet<Profesor> Profesores => Set<Profesor>();
     public DbSet<Curso> Cursos => Set<Curso>();
-    public DbSet<Quiz> Quizzes => Set<Quiz>();
+public DbSet<Pregunta> Preguntas => Set<Pregunta>();
+public DbSet<Evaluacion> Evaluaciones => Set<Evaluacion>();
+    public DbSet<Progreso> Progresos => Set<Progreso>();
 }

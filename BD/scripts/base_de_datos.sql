@@ -69,25 +69,14 @@ CREATE TABLE dbo.progreso (
     idUsuario INT NOT NULL,
     idCurso INT NOT NULL,
     leccion INT NOT NULL DEFAULT 1,
-    fechaActualizacion DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+    
     CONSTRAINT PK_progreso PRIMARY KEY (idUsuario, idCurso),
     CONSTRAINT FK_progreso_estudiante FOREIGN KEY (idUsuario) REFERENCES dbo.estudiante(idUsuario),
     CONSTRAINT FK_progreso_curso FOREIGN KEY (idCurso) REFERENCES dbo.curso(idCurso)
 );
 GO
 
-IF OBJECT_ID('dbo.quizzes', 'U') IS NULL
-CREATE TABLE dbo.quizzes (
-  quiz        NVARCHAR(100) PRIMARY KEY,
-  idCurso     INT NOT NULL,
-  nombre      NVARCHAR(120) NOT NULL,
-  descripcion NVARCHAR(MAX),
-  enunciado   NVARCHAR(MAX) NOT NULL,
-  respuesta   NVARCHAR(255) NOT NULL,
-  puntaje     DECIMAL(5,2) NOT NULL DEFAULT 1,
-  FOREIGN KEY (idCurso) REFERENCES dbo.curso(idCurso) ON DELETE CASCADE
-);
-GO
+
 
 IF OBJECT_ID('dbo.preguntas', 'U') IS NULL
 CREATE TABLE dbo.preguntas (

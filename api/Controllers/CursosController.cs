@@ -37,6 +37,7 @@ public async Task<IActionResult> Detalle(int id)
         where c.IdCurso == id
         select new
         {
+            
             id = c.IdCurso,
             titulo = c.Materia,
             subtitulo = c.Subtitulo,
@@ -44,6 +45,7 @@ public async Task<IActionResult> Detalle(int id)
             imagen = c.Imagen,
             disponibilidad = c.Disponibilidad,
             contenido = c.ContenidoDidactico,
+            tienePdf = c.Modulo != null,
             tutor = p.Nombre,
             categoria = p.Especialidad
         }).FirstOrDefaultAsync();
@@ -51,12 +53,24 @@ public async Task<IActionResult> Detalle(int id)
     if (curso == null)
         return NotFound(new { mensaje = "Curso no encontrado" });
 
-    var quizzes = await _db.Quizzes
-        .Where(q => q.IdCurso == id)
-        .OrderBy(q => q.Id)
-        .Select(q => new { id = q.Id, nombre = q.Nombre, descripcion = q.Descripcion })
-        .ToListAsync();
+    var preguntas = _db.Preguntas.Where(p => p.IdCurso == id);
+        var totalPreguntas = await preguntas.CountAsync();
+    var puntajeTotal = totalPreguntas == 0 ? 0 : await preguntas.SumAsync(p => p.Puntaje);
 
-    return Ok(new { curso, quizzes });
+return Ok(new { curso, totalPreguntas, puntajeTotal });
+}
+[HttpGet("{id:int}/modulo")]
+public async Task<IActionResult> Modulo(int id, [FromQuery] bool descargar = false)
+{
+    var bytes = await _db.Cursos
+        .Where(c => c.IdCurso == id)
+        .Select(c => c.Modulo)
+        .FirstOrDefaultAsync();
+
+    if (bytes == null || bytes.Length == 0) return NotFound();
+
+    return descargar
+        ? File(bytes, "application/pdf", $"curso-{id}.pdf")
+        : File(bytes, "application/pdf");
 }
 }

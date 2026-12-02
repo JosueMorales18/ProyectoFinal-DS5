@@ -27,57 +27,42 @@
   </header>
 
   <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container">
+<main>
+  <div class="container">
 
-      <!-- Título -->
-      <div class="page-head">
-        <div class="crumb">Quiz / Módulo 3</div>
-        <h1>Comprueba lo aprendido</h1>
-        <p class="meta">Prevención de riesgos naturales · Selecciona una respuesta por pregunta.</p>
+    <div class="page-head">
+      <div class="crumb">
+        <a id="crumbCurso" href="/Inicio/cursos.html">Curso</a> / Evaluación
       </div>
-
-      <!-- Pregunta actual -->
-      <form class="quiz-card" action="../Perfil-Estudiante/resultado.html">
-        <strong>Pregunta 2 de 6</strong>
-        <div class="progress" style="--value: 33%" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="6"></div>
-
-        <h2>¿Qué elemento es imprescindible en un kit de emergencia para las primeras 72 horas?</h2>
-
-        <fieldset class="quiz-options">
-          <legend hidden>Opciones de respuesta</legend>
-
-          <label class="quiz-option">
-            <input type="radio" name="respuesta" value="A" checked>
-            Agua potable y alimentos no perecederos
-          </label>
-
-          <label class="quiz-option">
-            <input type="radio" name="respuesta" value="B">
-            Únicamente documentos personales
-          </label>
-
-          <label class="quiz-option">
-            <input type="radio" name="respuesta" value="C">
-            Solo ropa y artículos de entretenimiento
-          </label>
-
-          <label class="quiz-option">
-            <input type="radio" name="respuesta" value="D">
-            Herramientas de jardinería
-          </label>
-        </fieldset>
-
-        <div class="quiz-footer">
-          <small>Una pregunta a la vez · Puedes avanzar al elegir una opción.</small>
-          <button class="btn" type="submit" id="siguiente">Siguiente</button>
-        </div>
-      </form>
-
-      <p class="quiz-note">Vista de ejemplo: pregunta intermedia del cuestionario.</p>
-
+      <h1>Comprueba lo aprendido</h1>
+      <p class="meta" id="meta">Selecciona una respuesta por pregunta.</p>
     </div>
-  </main>
+
+    <form class="quiz-card" id="formQuiz">
+      <strong id="contador"></strong>
+      <div class="progress" id="barra" role="progressbar"
+           aria-valuenow="0" aria-valuemin="0" aria-valuemax="1"></div>
+
+      <h2 id="enunciado"></h2>
+
+      <fieldset class="quiz-options" id="opciones">
+        <legend hidden>Opciones de respuesta</legend>
+      </fieldset>
+
+      <div class="quiz-footer">
+        <small>Una pregunta a la vez · Elige una opción para continuar.</small>
+        <button class="btn" type="submit" id="siguiente">Siguiente</button>
+      </div>
+    </form>
+
+    <p class="lesson-hint" id="mensaje" hidden></p>
+
+  </div>
+</main>
+
+<script src="/js/auth.js"></script>
+<script src="/js/intentos.js"></script>
+<script src="/js/evaluacion.js"></script>
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">

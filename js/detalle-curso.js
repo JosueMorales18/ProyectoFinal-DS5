@@ -1,4 +1,5 @@
-const idCurso = new URLSearchParams(location.search).get("id");
+// Solo el número del id: si la URL viene sucia, igual toma el curso correcto
+const idCurso = (new URLSearchParams(location.search).get("id") ?? "").match(/^\d+/)?.[0];
 
 const el = (id) => document.getElementById(id);
 
@@ -33,7 +34,7 @@ function leerModulos(texto) {
       return;
     }
 
-    const m = l.match(/^(\d+)\.\s*(.+)$/);
+    const m = l.match(/^(\d+)\s*[.)\-]\s*(.+)$/);
     if (m) {
       if (!actual) {
         actual = { titulo: "Contenido", lecciones: [] };
@@ -46,34 +47,30 @@ function leerModulos(texto) {
   return modulos;
 }
 
-// PENDIENTE: definir de dónde salen las lecciones completadas
-async function obtenerCompletadas(usuario, idCurso) {
-  return new Set();
+// Número de la última lección completada por el usuario en este curso (0 si ninguna)
+async function obtenerUltimaLeccion(usuario, idCurso) {
+  try {
+    const res = await fetch(`${API}/progreso/${usuario.id}/${idCurso}`);
+    if (!res.ok) return 0;
+    return (await res.json()).leccion ?? 0;
+  } catch {
+    return 0;
+  }
 }
 
-function pintarQuizzes(quizzes) {
-  const cont = el("quizzes");
-  cont.innerHTML = "";
-  if (!quizzes.length) return;
 
-  const h2 = document.createElement("h2");
-  h2.className = "content-title";
-  h2.textContent = "Quizzes del curso";
 
-  const sec = document.createElement("section");
-  sec.className = "module";
-  const ul = document.createElement("ul");
-  quizzes.forEach(q => {
-    const li = document.createElement("li");
-    li.textContent = q.descripcion ? `${q.nombre} — ${q.descripcion}` : q.nombre;
-    ul.appendChild(li);
-  });
-  sec.appendChild(ul);
+// Botón lateral: para estudiantes con sesión lleva a las lecciones
+function pintarBoton(c, usuario, ultimaHecha) {
+  const btn = el("btnInscribir");
+  if (!btn || !usuario) return;
+  if (String(usuario.rol).toLowerCase() !== "estudiante") return;
 
-  cont.append(h2, sec);
+  btn.href = `/Perfil-Estudiante/leccion.html?id=${c.id}`;
+  btn.textContent = ultimaHecha > 0 ? "Seguir con el curso" : "Inscribirme";
 }
 
-async function pintarCurso(c, quizzes) {
+async function pintarCurso(c)  {
   document.title = `${c.titulo} | EduCitas`;
   el("titulo").textContent = c.titulo;
   el("crumbCat").textContent = c.categoria ?? "Curso";
@@ -81,6 +78,7 @@ async function pintarCurso(c, quizzes) {
   el("tutorNombre").textContent = `Tu tutor/a: ${c.tutor}`;
   el("tutorDesc").textContent = c.categoria ?? "";
 
+  // Imagen
   const ph = el("ph");
   const inicial = c.titulo.charAt(0).toUpperCase();
   const src = urlImagen(c.imagen);
@@ -95,25 +93,32 @@ async function pintarCurso(c, quizzes) {
     ph.textContent = inicial;
   }
 
-  // ✓ solo si hay sesión
+  // Progreso (el ✓ solo aparece con sesión)
   const usuario = usuarioActual();
-  const completadas = usuario ? await obtenerCompletadas(usuario, c.id) : new Set();
+  const ultimaHecha = usuario ? await obtenerUltimaLeccion(usuario, c.id) : 0;
+  const completadas = new Set(Array.from({ length: ultimaHecha }, (_, i) => i + 1));
 
+  pintarBoton(c, usuario, ultimaHecha);
+
+  // Módulos y lecciones
   const modulos = leerModulos(c.contenido);
   const total = modulos.reduce((s, m) => s + m.lecciones.length, 0);
 
-  el("meta").textContent = [
-    c.categoria,
-    `${total} ${total === 1 ? "lección" : "lecciones"}`,
-    quizzes.length ? `${quizzes.length} ${quizzes.length === 1 ? "quiz" : "quizzes"}` : null
-  ].filter(Boolean).join(" · ");
+ el("meta").textContent = [
+  c.categoria,
+  `${modulos.length} ${modulos.length === 1 ? "módulo" : "módulos"}`,
+  `${total} ${total === 1 ? "lección" : "lecciones"}`
+].filter(Boolean).join(" · ");
 
   const cont = el("modulos");
   cont.innerHTML = "";
 
   if (modulos.length === 0) {
     const p = document.createElement("p");
-    p.textContent = "El contenido de este curso estará disponible pronto.";
+    p.style.whiteSpace = "pre-line";
+    p.textContent = c.contenido?.trim()
+      ? c.contenido
+      : "El contenido de este curso estará disponible pronto.";
     cont.appendChild(p);
   }
 
@@ -139,18 +144,17 @@ async function pintarCurso(c, quizzes) {
     cont.appendChild(sec);
   });
 
-  pintarQuizzes(quizzes);
 }
 
 async function cargarCurso() {
   if (!idCurso) return mostrarError("No se indicó qué curso mostrar");
 
   try {
-    const res = await fetch(`${API}/cursos/${encodeURIComponent(idCurso)}`);
+    const res = await fetch(`${API}/cursos/${idCurso}`);
     if (res.status === 404) return mostrarError("Este curso no existe");
     if (!res.ok) throw new Error();
     const data = await res.json();
-    await pintarCurso(data.curso ?? data, data.quizzes ?? []);
+    await pintarCurso(data.curso ?? data);
   } catch (err) {
     console.error(err);
     mostrarError("No se pudo cargar el curso");

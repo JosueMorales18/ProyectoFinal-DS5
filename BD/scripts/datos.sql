@@ -112,8 +112,8 @@ BEGIN
    N'https://drive.google.com/file/d/11yKWv0r9-6vV8VcPkfNLWnXuSlzdjGeu/view?usp=sharing'),
 
   (3, 7, N'Matemática',
-   N'Estudio de las figuras geométricas, sus áreas, volúmenes y propiedades. Se repasan los teoremas fundamentales de la geometría plana.' + NCHAR(10) + NCHAR(10) +
-   N'Se introduce la trigonometría: razones trigonométricas, círculo unitario y resolución de triángulos.',
+    N'Estudio de las figuras geométricas, sus áreas, volúmenes y propiedades. Se repasan los teoremas fundamentales de la geometría plana.' + NCHAR(10) + NCHAR(10) +
+    N'Se introduce la trigonometría: razones trigonométricas, círculo unitario y resolución de triángulos.',
    '2026-02-02', '2026-04-03', 20,
    N'## 1. Figuras geométricas
 1. Propiedades de las figuras planas
@@ -269,26 +269,6 @@ GO
 -- quizzes (5): preguntas de aprendizaje. La tabla no tiene columna
 -- "opciones", por eso van dentro del enunciado.
 -- ---------------------------------------------------------------------
-IF NOT EXISTS (SELECT 1 FROM dbo.quizzes)
-INSERT INTO dbo.quizzes (quiz, idCurso, nombre, descripcion, enunciado, respuesta, puntaje) VALUES
-  (N'Q01', 1, N'Quiz 1: Derivadas',
-   N'Práctica de aprendizaje sobre derivadas básicas.',
-   N'¿Cuál es la derivada de 2x?  a) 2   b) x   c) 2x   d) x²', N'2', 2.00),
-  (N'Q02', 3, N'Quiz 2: Trigonometría',
-   N'Práctica de aprendizaje sobre razones trigonométricas.',
-   N'¿Cuánto vale cos(0°)?  a) 0   b) 1   c) -1   d) 1/2', N'1', 2.00),
-  (N'Q03', 5, N'Quiz 3: El Canal de Panamá',
-   N'Práctica de aprendizaje sobre la historia del Canal.',
-   N'¿En qué año asumió Panamá el control total del Canal?  a) 1903   b) 1977   c) 1999   d) 2016', N'1999', 2.00),
-  (N'Q04', 7, N'Quiz 4: Kit de emergencia',
-   N'Práctica de aprendizaje sobre preparación ante sismos.',
-   N'¿Qué debe contener un kit de emergencia?  a) Agua, linterna y botiquín   b) Solo ropa   c) Videojuegos   d) Muebles',
-   N'Agua, linterna y botiquín', 2.00),
-  (N'Q05', 9, N'Quiz 5: Fogatas seguras',
-   N'Práctica de aprendizaje sobre prevención de incendios forestales.',
-   N'¿Qué se debe hacer antes de abandonar una fogata?  a) Dejarla encendida   b) Apagarla con agua y verificar   c) Cubrirla con hojas secas   d) Taparla con papel',
-   N'Apagarla con agua y verificar', 2.00);
-GO
 
 -- ---------------------------------------------------------------------
 -- evaluaciones (15): fecha dentro del rango del curso; puntaje <= 10
@@ -319,19 +299,39 @@ BEGIN
 END
 GO
 
--- ---------------------------------------------------------------------
--- asistencias (10): fecha dentro del rango del curso
--- ---------------------------------------------------------------------
-IF NOT EXISTS (SELECT 1 FROM dbo.asistencias)
-INSERT INTO dbo.asistencias (idCurso, idUsuario, fecha, total) VALUES
-  (1, 1, '2026-03-09', 9),
-  (1, 2, '2026-03-09', 6),
-  (2, 3, '2026-05-11', 8),
-  (3, 4, '2026-03-30', 7),
-  (3, 5, '2026-03-30', 4),
-  (5, 2, '2026-03-16', 7),
-  (5, 3, '2026-03-16', 3),
-  (7, 5, '2026-04-06', 9),
-  (8, 2, '2026-06-08', 5),
-  (9, 3, '2026-04-27', 8);
-GO
+
+-- -----------------------------------------------------
+-- progreso: progreso del curso por estudiante
+-- -----------------------------------------------------
+
+  IF NOT EXISTS (SELECT 1 FROM dbo.progreso)
+  BEGIN
+      INSERT INTO dbo.progreso (idUsuario, idCurso, leccion)
+      VALUES
+      -- Estudiante 1
+      (1, 1, 7),  -- Matemática: Integrales y derivadas (Aprobado)
+      (1, 4, 6),  -- Matemática: Probabilidad y estadística (Aprobado)
+      (1, 7, 5),  -- Prevención: Sismos y planes de evacuación (Aprobado)
+
+      -- Estudiante 2
+      (2, 1, 4),  -- Matemática: Integrales y derivadas (No aprobado)
+      (2, 5, 7),  -- Historia: Historia de Panamá y el Canal (Aprobado)
+      (2, 8, 3),  -- Prevención: Inundaciones y deslizamientos (No aprobado)
+
+      -- Estudiante 3
+      (3, 2, 5),  -- Matemática: Matrices y sistemas de ecuaciones (Aprobado)
+      (3, 5, 4),  -- Historia: Historia de Panamá y el Canal (No aprobado)
+      (3, 9, 5),  -- Prevención: Incendios forestales (Aprobado)
+
+      -- Estudiante 4
+      (4, 3, 6),  -- Matemática: Geometría y trigonometría (Aprobado)
+      (4, 6, 6),  -- Historia: Civilizaciones antiguas (Aprobado)
+      (4, 9, 5),  -- Prevención: Incendios forestales (Aprobado)
+
+      -- Estudiante 5
+      (5, 3, 3),  -- Matemática: Geometría y trigonometría (No aprobado)
+      (5, 7, 5),  -- Prevención: Sismos y planes de evacuación (Aprobado)
+      (5, 10, 6); -- Prevención: Primeros auxilios (Aprobado)
+  END
+  GO
+

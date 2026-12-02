@@ -48,6 +48,7 @@ function el(tag, clase, texto) {
 function agruparPorMateria(p) {
   const materias = [...new Set(p.cursos.map(c => c.materia))];
   const idsHechos = new Set(p.cursos.map(c => c.idCurso));
+const aprobados = new Set(p.cursos.filter(c => c.aprobado).map(c => c.idCurso));   // nueva
 
   return materias.map(materia => {
     const modulos = p.modulos
@@ -55,7 +56,8 @@ function agruparPorMateria(p) {
       .sort((a, b) => a.diaInicio.localeCompare(b.diaInicio));
 
     const hechos = modulos.filter(m => idsHechos.has(m.idCurso)).length;
-    const proximo = modulos.find(m => !idsHechos.has(m.idCurso)) || null;
+    const enCurso = modulos.find(m => idsHechos.has(m.idCurso) && !aprobados.has(m.idCurso));
+    const proximo = enCurso || modulos.find(m => !idsHechos.has(m.idCurso)) || null;
     const tutores = [...new Set(p.cursos.filter(c => c.materia === materia).map(c => c.tutor))];
 
     return {
@@ -110,7 +112,7 @@ function crearTarjetaMateria(g) {
   if (g.proximo) {
     lado.appendChild(el("h3", "", `Próximo módulo: ${g.proximo.subtitulo ?? g.materia}`));
     const btn = el("a", "btn", "Continuar aprendiendo");
-    btn.href = `/Inicio/curso.html?id=${g.proximo.idCurso}`;
+    btn.href = `/Perfil-Estudiante/leccion.html?id=${g.proximo.idCurso}`;
     lado.appendChild(btn);
   } else {
     lado.appendChild(el("h3", "", "Completaste todos los módulos"));

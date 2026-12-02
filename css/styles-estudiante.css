@@ -417,8 +417,20 @@
 .result-actions .btn {
   width: 220px;
 }
+/* Siguiente bloqueado */
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
+/* Lección actual en el menú lateral */
+.lesson-module li.active { font-weight: 700; }
 
+/* Por si no lo tienes ya: respeta el atributo hidden */
+[hidden] { display: none !important; }
+.quiz-footer .btn:not(:disabled) {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.btn[hidden] { display: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .my-course,

@@ -14,41 +14,42 @@
 
 <body>
 
-  <!-- ===== Encabezado ===== -->
+<!-- ===== Encabezado ===== -->
   <header class="header">
-    <a class="logo" href="../home.html">EduCitas</a>
+  <a class="logo" href="../home.html">EduCitas</a>
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
-  <!-- ===== Contenido principal ===== -->
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
+ <!-- ===== Contenido principal ===== -->
   <main>
     <div class="container">
 
       <!-- Título -->
       <div class="page-head">
-        <div class="crumb">Quiz / Módulo 3 / Resultado</div>
+        <div class="crumb" id="crumb">Quiz / Resultado</div>
         <h1>Resultado del quiz</h1>
-        <p class="meta">Prevención de riesgos naturales · Prepararnos para actuar</p>
+        <p class="meta" id="metaCurso">Cargando…</p>
       </div>
 
       <!-- Puntaje -->
       <section class="score-box" aria-label="Puntaje">
         <div>
-          <p class="score">5 de 6</p>
-          <p class="status">83 % · Aprobado</p>
+          <p class="score" id="puntaje">—</p>
+          <p class="status" id="estado"></p>
+          <p class="meta" id="intentosInfo"></p>
         </div>
 
         <div>
-          <h2>¡Buen trabajo!</h2>
-          <p>
-            Has comprendido cómo preparar a tu hogar. Revisa la pregunta 4 y vuelve a intentarlo
-            si quieres mejorar tu resultado.
-          </p>
+          <h2 id="mensajeTitulo"></h2>
+          <p id="mensajeTexto"></p>
         </div>
       </section>
 
@@ -56,47 +57,22 @@
       <section>
         <h2>Retroalimentación por pregunta</h2>
 
-        <ol class="feedback-list" style="margin-top:20px">
-          <li class="feedback-item">
-            <h3>1. Anticipar el riesgo</h3>
-            <p>Correcta · Prevenir reduce la vulnerabilidad de tu comunidad.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>2. Kit de emergencia</h3>
-            <p>Correcta · Agua y alimentos deben cubrir al menos 72 horas.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>3. Documentos importantes</h3>
-            <p>Correcta · Guarda copias protegidas y accesibles.</p>
-          </li>
-
-          <li class="feedback-item is-wrong">
-            <h3>4. Revisión del kit</h3>
-            <p>Incorrecta · Elegiste “cada dos años”. Lo recomendado: cada seis meses.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>5. Punto de encuentro</h3>
-            <p>Correcta · Debe ser seguro y conocido por toda la familia.</p>
-          </li>
-
-          <li class="feedback-item">
-            <h3>6. Necesidades especiales</h3>
-            <p>Correcta · Incluye medicamentos y suministros personales.</p>
-          </li>
-        </ol>
+        <ol class="feedback-list" id="listaFeedback" style="margin-top:20px"></ol>
       </section>
 
       <!-- Acciones -->
       <div class="result-actions">
-        <a class="btn btn--outline" href="../Perfil-Estudiante/resultado.html">Intentar de nuevo</a>
-        <a class="btn" href="../Perfil-Estudiante/leccion.html">Volver a la lección</a>
+        <a class="btn btn--outline" id="btnReintentar" href="/Perfil-Estudiante/evaluacion.html" hidden>Intentar de nuevo</a>
+        <a class="btn" id="btnLeccion" href="/Perfil-Estudiante/leccion.html">Volver a la lección</a>
       </div>
 
     </div>
   </main>
+
+<!-- Antes de </body>, en este orden -->
+<script src="/js/auth.js"></script>
+<script src="/js/intentos.js"></script>
+<script src="/js/resultado.js"></script>
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">
