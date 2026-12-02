@@ -22,7 +22,9 @@
   stroke-linejoin: round;
   flex-shrink: 0;
 }
-
+  .h1{
+font-family:'Times New Roman', Times, serif;
+}
 .btn--auto {
   width: auto;
   padding: 12px 20px;

@@ -9,102 +9,106 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../css/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
+  <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <a href="https://www.google.com" class="topbar-search"
+           target="_blank" rel="noopener noreferrer" aria-label="Buscar en Google">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <line x1="15.5" y1="15.5" x2="21" y2="21"/>
+            </svg>
+        </a>
 
-  <!-- ===== Encabezado ===== -->
-   <header class="header">
-    <a class="logo" href="home.html">EduCitas</a>
+        <div class="topbar-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">in</a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+        </div>
+    </div>
 
-    <nav class="nav">
-      <a href="Inicio/cursos.html">Cursos</a>
-      <a href="acerca.html">Acerca de</a>
-    </nav>
+  <header class="header">
+    <a class="logo" href="home.html">
+  <img src="/img/a.png" alt="Logo EduCitas" class="logo-img">
+  EduCitas
+</a>
+  
 
-    <a class="auth" href="Inicio/login.html">log in / sign up</a>
-  </header>
+  <nav class="nav">
+      <a href="home.html">Home</a>
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
+
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
   <!-- ===== Contenido principal ===== -->
-  <main>
-    <div class="container home">
+  <!-- NOTICIAS -->
+<section class="home-section news-section">
+    <div class="home-section-head">
+        <h2>Noticias y novedades</h2>
+    </div>
 
-      <!-- Sección principal -->
-      <section class="hero">
-        <div>
-          <p class="hero-eyebrow">Clases virtuales + tutorías</p>
-          <h1 class="hero-title">Aprende a tu ritmo.<br>Avanza acompañado.</h1>
-          <p class="hero-text">Cursos para aprender y tutores para resolver tus dudas.</p>
-          <a class="btn" href="cursos.html">Ver cursos</a>
-        </div>
+    <div class="news-grid">
 
-        <div class="ph">X</div>
-      </section>
+        <!-- Artículo 1 -->
+        <article class="news-card">
+            <div class="news-thumb">
+                <img src="img/Artitulo1.png" alt="Imagen de la noticia 1">
+                <span class="news-tag">Artículo</span>
+            </div>
+            <div class="news-body">
+                <h3>Aprendizaje en linea en 2025: ¿que es y como funciona?</h3>
+                <p>Gracias al rápido avance de la tecnología, el aprendizaje en línea es una parte fundamental de la oferta de cursos en muchas instituciones alrededor del mundo. Aprende más sobre su funcionamiento en este artículo.</p>
+                <a href="https://www.educations.es/study-guides/study-online" class="news-link"
+                   target="_blank" rel="noopener noreferrer">Leer en la fuente →</a>
+            </div>
+        </article>
 
-      <!-- Cursos destacados -->
-      <section class="home-section">
-        <div class="home-section-head">
-          <h2>Cursos destacados</h2>
-          <a href="Inicio/cursos.html">Ver catálogo</a>
-        </div>
+        <!-- Artículo 2 -->
+        <article class="news-card">
+            <div class="news-thumb">
+                <img src="img/Articulo2.png" alt="Imagen de la noticia 2">
+                <span class="news-tag">Artículo</span>
+            </div>
+            <div class="news-body">
+                <h3>La Ibero y CNN Academy lanzan una disruptiva formación de narradores con foco en la IA</h3>
+                <p>Noventa y cinco participantes de 8 países han formado parte del primer programa de simulación desarrollado en Ciudad de México en el marco de una colaboración sin precedentes entre la Universidad Iberoamericana y CNN Academy, la división académica de la compañía líder de noticias.</p>
+                <a href="https://academy.cnn.com/la-ibero-y-cnn-academy-lanzan-una-disruptiva-formacion-de-narradores-con-foco-en-la-ia/" class="news-link"
+                   target="_blank" rel="noopener noreferrer">Leer en la fuente →</a>
+            </div>
+        </article>
 
-        <div class="grid">
-          <a class="course" href="Inicio/curso.html">
-            <div class="ph">X</div>
-            <h3>Prevención de riesgos naturales</h3>
-            <p>Tutor: Ana Torres</p>
-            <p class="meta">Ciencias naturales · 5 módulos</p>
-          </a>
-
-          <a class="course" href="Inicio/curso.html">
-            <div class="ph">X</div>
-            <h3>Álgebra desde cero</h3>
-            <p>Tutor: Luis Mendoza</p>
-            <p class="meta">Matemáticas · 5 módulos</p>
-          </a>
-
-          <a class="course" href="Inicio/curso.html">
-            <div class="ph">X</div>
-            <h3>Lectura y escritura académica</h3>
-            <p>Tutor: Marta Ruiz</p>
-            <p class="meta">Lengua · 5 módulos</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- Encuentra a tu tutor -->
-      <section class="home-section">
-        <h2>Encuentra a tu tutor</h2>
-
-        <div class="tutor-grid">
-          <a class="tutor-card" href="Perfil-tutor/perfil-tutor.html">
-            <div class="ph">X</div>
-            <h3>Ana Torres</h3>
-            <p>Ciencias naturales</p>
-          </a>
-
-          <a class="tutor-card" href="Perfil-tutor/perfil-tutor.html">
-            <div class="ph">X</div>
-            <h3>Luis Mendoza</h3>
-            <p>Matemáticas</p>
-          </a>
-
-          <a class="tutor-card" href="Perfil-tutor/perfil-tutor.html">
-            <div class="ph">X</div>
-            <h3>Marta Ruiz</h3>
-            <p>Lengua</p>
-          </a>
-
-          <a class="tutor-card" href="Perfil-tutor/perfil-tutor.html">
-            <div class="ph">X</div>
-            <h3>Diego Silva</h3>
-            <p>Historia</p>
-          </a>
-        </div>
-      </section>
+        <!-- Video -->
+        <article class="news-card">
+            <div class="news-thumb news-video">
+                <iframe src="https://www.youtube.com/embed/m9bheVP7wCY"
+                        title="Título del video"
+                        loading="lazy"
+                        allowfullscreen></iframe>
+                <span class="news-tag news-tag-video">Video</span>
+            </div>
+            <div class="news-body">
+                <h3>Título del video</h3>
+                <p>Como comenzar tu curso en linea</p>
+                <a href="https://www.youtube.com/watch?v=ID_DEL_VIDEO" class="news-link"
+                   target="_blank" rel="noopener noreferrer">Ver en YouTube →</a>
+            </div>
+        </article>
 
     </div>
-  </main>
+</section>
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">
@@ -118,5 +122,6 @@
   </footer>
 
 </body>
-
+<script src="/js/auth.js"></script>
+<script src="/js/cursos.js"></script>
 </html>

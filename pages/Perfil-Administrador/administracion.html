@@ -1,30 +1,50 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel de administración · EduCitas</title>
 
+  <!-- Fuente de títulos (opcional, si ya la importas en el CSS puedes quitar esto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- AJUSTA esta ruta a la de tu archivo CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
-
 <body>
 
+  <!-- ===== Barra superior ===== -->
+  <div class="topbar">
+    <div class="topbar-social">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">in</a>
+      <a href="#" aria-label="X">x</a>
+    </div>
+    <a href="mailto:contacto@educitas.com">contacto@educitas.com</a>
+  </div>
+
   <!-- ===== Encabezado ===== -->
-    <header class="header">
-<a class="logo" href="../home.html">EduCitas</a>
+   <header class="header"> 
+    <a class="logo" href="../home.html">
+  <img src="/img/a.png" alt="Logo EduCitas" class="logo-img">
+  EduCitas
+</a>
+  
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+      <a href="../home.html">Home</a>
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
+
 
   <!-- ===== Contenido principal ===== -->
   <main>
@@ -33,48 +53,43 @@
       <h1>Panel de administración</h1>
       <p class="lead">Consulta de información del sitio · Tablas de solo lectura.</p>
 
-      <!-- Pestañas: llevan a cada tabla -->
-      <nav class="admin-tabs" aria-label="Secciones de administración">
-        <a href="#usuarios" aria-current="page">Usuarios</a>
-        <a href="#tutores">Tutores</a>
-        <a href="#cursos">Cursos</a>
-      </nav>
+    
 
-      <!-- Usuarios -->
-      <section class="section" id="usuarios">
-        <h2 class="section-title">Usuarios</h2>
+      <!-- Buscador -->
+      <div class="filters">
+        <label for="materia">Buscador</label>
+        <div class="row">
+          <select id="materia" aria-label="Filtrar por materia">
+            <option value="">Todas las materias</option>
+          </select>
+          <input id="q" type="text" placeholder="Escribe el nombre de un estudiante" aria-label="Nombre del estudiante">
+        </div>
+      </div>
+
+      <!-- Estudiantes -->
+      <section class="section" id="estudiantes">
+        <h2 class="section-title">Estudiantes</h2>
 
         <div class="table-scroll">
           <table class="data-table">
             <colgroup>
               <col style="width: 310px">
               <col style="width: 480px">
-              <col style="width: 260px">
               <col>
             </colgroup>
             <thead>
               <tr>
                 <th>Nombre</th>
                 <th>Correo</th>
-                <th>Rol</th>
-                <th>Estado</th>
+                <th>Cedula</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Lucía Pérez</td>
-                <td>lucia.perez@correo.com</td>
-                <td>Estudiante</td>
-                <td>Activo</td>
-              </tr>
-              <tr>
-                <td>Carlos López</td>
-                <td>carlos.lopez@correo.com</td>
-                <td>Estudiante</td>
-                <td>Activo</td>
-              </tr>
-            </tbody>
+            <tbody id="tbodyEstudiantes"></tbody>
           </table>
+        </div>
+        <div class="table-empty" id="vacioEstudiantes" hidden>
+          <h3>Sin resultados</h3>
+          <p>No hay estudiantes que coincidan con la búsqueda.</p>
         </div>
       </section>
 
@@ -96,19 +111,12 @@
                 <th>Materias</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Ana Torres</td>
-                <td>ana.torres@educitas.com</td>
-                <td>Ciencias naturales</td>
-              </tr>
-              <tr>
-                <td>Luis Mendoza</td>
-                <td>luis.mendoza@educitas.com</td>
-                <td>Matemáticas</td>
-              </tr>
-            </tbody>
+            <tbody id="tbodyTutores"></tbody>
           </table>
+        </div>
+        <div class="table-empty" id="vacioTutores" hidden>
+          <h3>Sin resultados</h3>
+          <p>No hay tutores para la materia seleccionada.</p>
         </div>
       </section>
 
@@ -121,7 +129,6 @@
             <colgroup>
               <col style="width: 510px">
               <col style="width: 260px">
-              <col style="width: 300px">
               <col>
             </colgroup>
             <thead>
@@ -129,52 +136,34 @@
                 <th>Título</th>
                 <th>Tutor</th>
                 <th>Materia</th>
-                <th>Estado</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Prevención de riesgos naturales</td>
-                <td>Ana Torres</td>
-                <td>Ciencias naturales</td>
-                <td>Publicado</td>
-              </tr>
-              <tr>
-                <td>Álgebra desde cero</td>
-                <td>Luis Mendoza</td>
-                <td>Matemáticas</td>
-                <td>Publicado</td>
-              </tr>
-              <tr>
-                <td>Ecosistemas y biodiversidad</td>
-                <td>Ana Torres</td>
-                <td>Ciencias naturales</td>
-                <td>Borrador</td>
-              </tr>
-            </tbody>
+            <tbody id="tbodyCursos"></tbody>
           </table>
         </div>
+        <div class="table-empty" id="vacioCursos" hidden>
+          <h3>Sin resultados</h3>
+          <p>No hay cursos para la materia seleccionada.</p>
+        </div>
       </section>
-
-      <!-- Ejemplo de estado vacío (añade el atributo hidden para ocultarlo) -->
-      <div class="table-empty">
-        <h3>No hay registros para mostrar</h3>
-        <p>Estado de tabla vacía: aquí aparecerán los datos cuando estén disponibles.</p>
-      </div>
     </div>
   </main>
 
   <!-- ===== Pie de página ===== -->
   <footer class="footer">
-    <div>EduCitas &nbsp;/&nbsp; Aprende a tu ritmo. Conecta con tu tutor.</div>
-
+    <div>© 2026 EduCitas. Todos los derechos reservados.</div>
     <div class="links">
-      <a href="#">Ayuda</a>·
-      <a href="#">Privacidad</a>·
-      <span>© 2026 EduCitas</span>
+      <a href="#">Términos</a>
+      <span>·</span>
+      <a href="#">Privacidad</a>
+      <span>·</span>
+      <a href="#">Contacto</a>
     </div>
   </footer>
 
-</body>
 
+<script src="/js/auth.js"></script>
+<script src="/js/admin.js"></script>  
+ 
+</body>
 </html>

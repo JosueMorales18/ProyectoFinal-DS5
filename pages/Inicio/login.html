@@ -14,21 +14,30 @@
 <body>
 
   <!-- ===== Encabezado ===== -->
-  <header class="header">
-   <a class="logo" href="../home.html">EduCitas</a>
+  <header class="header"> 
+    <a class="logo" href="../home.html">
+  <img src="/img/a.png" alt="Logo EduCitas" class="logo-img">
+  EduCitas
+</a>
+  
 
-    <nav class="nav">
-      <a href="../Inicio/cursos.html">Cursos</a>
-      <a href="../acerca.html">Acerca de</a>
-    </nav>
+  <nav class="nav">
+      <a href="../home.html">Home</a>
+    <a href="../Inicio/cursos.html">Cursos</a>
+    <a href="../acerca.html">Acerca de</a>
+  </nav>
 
-    <a class="auth" href="../Inicio/login.html">log in / sign up</a>
-  </header>
+  <div class="auth-box">
+    <a class="auth" id="btnPerfil" href="#" hidden>Perfil</a>
+    <a class="auth" id="btnAuth" href="/Inicio/login.html">Log in / Sign up</a>
+  </div>
+</header>
+
 
   <!-- ===== Contenido principal ===== -->
  <main>
   <form id="formLogin" class="card-form">
-    <h1>Bienvenido a EduCitas</h1>
+    <h1 class="h1">Bienvenido a EduCitas</h1>
     <p class="lead">Ingresa para continuar con tu aprendizaje.</p>
 
     <label for="email" style="--mt: 43px">Correo electrónico</label>

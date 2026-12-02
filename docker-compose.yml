@@ -10,6 +10,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+      - /img:/app/img
     env_file:
       - .env
     depends_on:

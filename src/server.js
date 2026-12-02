@@ -11,6 +11,7 @@ app.use(express.static(path.join(__dirname, "../pages")));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 app.use("/js", express.static(path.join(__dirname, "../js")));
 app.use("/data", express.static(path.join(__dirname, "../data")));
+app.use("/img", express.static(path.join(__dirname, "../img")));
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../pages/home.html"));

@@ -1,13 +1,19 @@
 const API = "http://localhost:5000/api";
 
-// Ajusta estas dos rutas a cómo Node sirve tus páginas
+// Ajusta estas rutas a cómo Node sirve tus páginas
 // (pruébalas pegándolas en el navegador, con http://localhost:3000 delante)
 const RUTA_LOGIN = "/Inicio/login.html";
 const RUTA_HOME  = "/Inicio/cursos.html";
+const RUTA_ADMIN = "/Perfil-Administrador/administracion.html"; // pon aquí tu página real del administrador
+
 
 // ---------- Sesión ----------
 function usuarioActual() {
   return JSON.parse(sessionStorage.getItem("usuario") || "null");
+}
+
+function rolDe(u) {
+  return String(u?.rol ?? u?.Rol ?? "").toLowerCase();
 }
 
 function cerrarSesion() {
@@ -24,6 +30,17 @@ function requerirSesion() {
   }
   return u;
 }
+
+// Para páginas restringidas a ciertos roles. Ejemplo: requerirRol("administrador");
+function requerirRol(...roles) {
+  const u = usuarioActual();
+  if (!u || !roles.includes(rolDe(u))) {
+    location.href = RUTA_LOGIN;
+    return null;
+  }
+  return u;
+}
+
 
 // ---------- Login ----------
 async function login(correo, password) {
@@ -55,8 +72,9 @@ if (form) {
     const password = document.getElementById("password").value;
 
     try {
-      await login(correo, password);
-      location.href = RUTA_HOME;
+      const u = await login(correo, password);
+      // El administrador va a su panel; los demás a la lista de cursos
+      location.href = rolDe(u) === "administrador" ? RUTA_ADMIN : RUTA_HOME;
     } catch (err) {
       mensajeError.textContent =
         err instanceof TypeError ? "No se pudo conectar con el servidor." : err.message;
@@ -64,11 +82,14 @@ if (form) {
     }
   });
 }
+
+
 // ---------- Botón "Log in / Cerrar sesión" ----------
 // Rol -> página de perfil (las rutas respetan mayúsculas de tus carpetas)
 const PERFILES = {
   estudiante: "/Perfil-Estudiante/perfil-estudiante.html",
-  profesor:   "/Perfil-Tutor/perfil-tutor.html"
+  profesor:   "/Perfil-Tutor/perfil-tutor.html",
+  administrador: "/Perfil-Administrador/administracion.html"
 };
 
 // ---------- Botones "Perfil" y "Log in / Cerrar sesión" ----------
@@ -82,8 +103,7 @@ function actualizarBotonAuth() {
   if (u) {
     // Perfil según el rol
     if (btnPerfil) {
-      const rol = String(u.rol ?? u.Rol ?? "").toLowerCase();
-      const destino = PERFILES[rol];
+      const destino = PERFILES[rolDe(u)];
       btnPerfil.hidden = !destino;
       if (destino) btnPerfil.href = destino;
     }
