@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 public class EvaluacionController : ControllerBase
 {
     private const decimal NotaMinima = 0.6m;   // 60 % para aprobar
-
+    private const int MaxIntentos = 100;   // intentos permitidos por curso
     private readonly AppDbContext _db;
     public EvaluacionController(AppDbContext db) => _db = db;
 
@@ -17,18 +17,27 @@ public class EvaluacionController : ControllerBase
         catch { return Array.Empty<string>(); }
     }
 
-    // Acepta que "respuesta" sea el texto de la opción, su letra (A, B...) o su número (1, 2...)
-    static bool EsCorrecta(Pregunta p, int indice)
-    {
-        var opciones = LeerOpciones(p.Opciones);
-        if (indice < 0 || indice >= opciones.Length) return false;
+    // Índice de la opción correcta (-1 si no se puede determinar).
+// Prioridad: texto exacto de la opción > letra (A, B...) > número desde 1
+static int IndiceCorrecto(Pregunta p, string[] opciones)
+{
+    var r = p.Respuesta.Trim();
 
-        var r = p.Respuesta.Trim();
-        var letra = ((char)('A' + indice)).ToString();
-        return string.Equals(r, opciones[indice].Trim(), StringComparison.OrdinalIgnoreCase)
-            || string.Equals(r, letra, StringComparison.OrdinalIgnoreCase)
-            || r == (indice + 1).ToString();
+    for (int i = 0; i < opciones.Length; i++)
+        if (string.Equals(r, opciones[i].Trim(), StringComparison.OrdinalIgnoreCase))
+            return i;
+
+    if (r.Length == 1 && char.IsLetter(r[0]))
+    {
+        int i = char.ToUpperInvariant(r[0]) - 'A';
+        if (i >= 0 && i < opciones.Length) return i;
     }
+
+    if (int.TryParse(r, out var n) && n >= 1 && n <= opciones.Length)
+        return n - 1;
+
+    return -1;
+}
 
     // Preguntas del curso, SIN la respuesta correcta
     [HttpGet("{idCurso:int}")]
@@ -66,7 +75,7 @@ public class EvaluacionController : ControllerBase
     // Corrige, guarda en "evaluaciones" y devuelve el resultado
     [HttpPost("{idCurso:int}/enviar")]
     public async Task<IActionResult> Enviar(int idCurso, EnviarDto dto)
-    {
+    {       
         var curso = await _db.Cursos
             .Where(c => c.IdCurso == idCurso)
             .Select(c => new { c.Materia, c.Subtitulo })
@@ -79,20 +88,34 @@ public class EvaluacionController : ControllerBase
         var preguntas = await _db.Preguntas.Where(p => p.IdCurso == idCurso).ToListAsync();
         if (preguntas.Count == 0)
             return BadRequest(new { mensaje = "Este curso no tiene preguntas" });
-
+        var previos = await _db.Evaluaciones
+            .CountAsync(e => e.IdCurso == idCurso && e.IdUsuario == dto.IdUsuario);
+        if (previos >= MaxIntentos)
+            return BadRequest(new { mensaje = $"Ya usaste tus {MaxIntentos} intentos en esta evaluación" });
         decimal obtenido = 0, total = 0;
         int aciertos = 0;
         var detalle = new List<object>();
 
-        foreach (var p in preguntas.OrderBy(p => p.Id))
-        {
-            total += p.Puntaje;
-            var elegida = dto.Respuestas.FirstOrDefault(r => r.IdPregunta == p.Id);
-            bool ok = elegida != null && EsCorrecta(p, elegida.Indice);
-            if (ok) { obtenido += p.Puntaje; aciertos++; }
-            detalle.Add(new { id = p.Id, correcta = ok });
-        }
+      foreach (var p in preguntas.OrderBy(p => p.Id))
+{
+    total += p.Puntaje;
+    var opciones = LeerOpciones(p.Opciones);
+    var elegida = dto.Respuestas.FirstOrDefault(r => r.IdPregunta == p.Id);
+    int idx = elegida?.Indice ?? -1;
+    int correctaIdx = IndiceCorrecto(p, opciones);
 
+    bool ok = idx >= 0 && idx == correctaIdx;
+    if (ok) { obtenido += p.Puntaje; aciertos++; }
+
+    detalle.Add(new
+    {
+        id = p.Id,
+        enunciado = p.Enunciado,
+        correcta = ok,
+        elegida = idx >= 0 && idx < opciones.Length ? opciones[idx] : null,
+        respuestaCorrecta = correctaIdx >= 0 ? opciones[correctaIdx] : p.Respuesta
+    });
+}
         bool aprobado = total > 0 && obtenido / total >= NotaMinima;
 
         var nombre = curso.Subtitulo is null ? $"Evaluación de {curso.Materia}" : $"Evaluación: {curso.Subtitulo}";
@@ -109,15 +132,17 @@ public class EvaluacionController : ControllerBase
         });
         await _db.SaveChangesAsync();
 
-        return Ok(new
-        {
-            puntajeObtenido = obtenido,
-            puntajeTotal = total,
-            porcentaje = total > 0 ? Math.Round(obtenido / total * 100, 0) : 0,
-            aprobado,
-            aciertos,
-            totalPreguntas = preguntas.Count,
-            detalle
-        });
+       return Ok(new
+{
+    puntajeObtenido = obtenido,
+    puntajeTotal = total,
+    porcentaje = total > 0 ? Math.Round(obtenido / total * 100, 0) : 0,
+    aprobado,
+    aciertos,
+    totalPreguntas = preguntas.Count,
+    intentosUsados = previos + 1,
+    maxIntentos = MaxIntentos,
+    detalle
+});
     }
 }

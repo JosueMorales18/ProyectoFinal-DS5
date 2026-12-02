@@ -59,14 +59,16 @@ function leerResultado(bruto) {
   }));
 
   return {
-    idCurso: Number(bruto.idCurso),
-    curso: bruto.curso ?? "",
-    obtenido,
-    total,
-    porcentaje,
-    aprobado,
-    detalle
-  };
+  idCurso: Number(bruto.idCurso),
+  curso: bruto.curso ?? "",
+  obtenido,
+  total,
+  porcentaje,
+  aprobado,
+  intentosUsados: num(bruto.intentosUsados),
+  maxIntentos: num(bruto.maxIntentos) || 1,
+  detalle
+};
 }
 
 function mensajeFinal(aprobado, restantes) {
@@ -82,7 +84,7 @@ function mensajeFinal(aprobado, restantes) {
       texto: `Aún tienes ${restantes} ${restantes === 1 ? "intento" : "intentos"} más. ` +
              "Revisa las preguntas incorrectas y vuelve a intentarlo: tú puedes lograrlo."
     };
-  }
+  } 
   return {
     titulo: "Agotaste tus intentos",
     texto: "No tienes otro intento, pero cada paso cuenta. Repasa la lección con calma " +
@@ -92,19 +94,19 @@ function mensajeFinal(aprobado, restantes) {
 
 // ---------- Pintar el resultado ----------
 function mostrar(r) {
-  const usados = intentosUsados(idUsuario, r.idCurso);
-  const restantes = Math.max(0, MAX_INTENTOS - usados);
+const usados = r.intentosUsados;
+const restantes = Math.max(0, r.maxIntentos - usados);
 
   porId("crumb").textContent = `Quiz / ${r.curso} / Resultado`;
   porId("metaCurso").textContent = r.curso;
-
+   
   porId("puntaje").textContent = r.total > 0 ? `${r.obtenido} de ${r.total}` : `${r.porcentaje} %`;
   porId("estado").textContent = `${r.porcentaje} % · ${r.aprobado ? "Aprobado" : "No aprobado"}`;
 
   const msg = mensajeFinal(r.aprobado, restantes);
   porId("mensajeTitulo").textContent = msg.titulo;
   porId("mensajeTexto").textContent = msg.texto;
-  porId("intentosInfo").textContent = `Intento ${Math.min(usados, MAX_INTENTOS)} de ${MAX_INTENTOS}`;
+porId("intentosInfo").textContent = `Intento ${Math.min(usados, r.maxIntentos)} de ${r.maxIntentos}`;
 
    // Retroalimentación por pregunta
   const lista = porId("listaFeedback");
